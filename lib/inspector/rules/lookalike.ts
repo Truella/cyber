@@ -83,7 +83,7 @@ export const lookalikeOfOfficial: Rule = (ctx) => {
       return {
         id: 'lookalikeOfOfficial',
         severity: 'high',
-        message: `The real domain ${reg} uses ${officialBase} with the wrong ending. The official domain is ${official}.`,
+        message: `This link places ${officialBase} inside a domain that is not official. The real domain is ${reg}, not ${official}.`,
         evidence: reg,
       };
     }
