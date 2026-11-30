@@ -1,7 +1,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { Logout01Icon } from '@hugeicons/core-free-icons';
 import { createClient } from '@/lib/supabase/client';
+import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
 
 export default function SignOutButton() {
   const router = useRouter();
@@ -11,11 +14,8 @@ export default function SignOutButton() {
     router.push('/');
   }
   return (
-    <button
-      onClick={onSignOut}
-      className="min-h-[44px] rounded-md border border-zinc-300 px-4 py-2 text-base font-semibold"
-    >
-      Sign out
-    </button>
+    <Button variant="secondary" onClick={onSignOut} className="w-full">
+      <Icon icon={Logout01Icon} size={18} strokeWidth={2} /> Sign out
+    </Button>
   );
 }

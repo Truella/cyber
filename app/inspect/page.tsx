@@ -1,48 +1,25 @@
 'use client';
 
 import { useState } from 'react';
+import { ArrowRight01Icon, Link01Icon, LockKeyIcon, ScanIcon } from '@hugeicons/core-free-icons';
 import type { InspectResult } from '@/lib/inspector';
-
-function VerdictBadge({ verdict }: { verdict: InspectResult['verdict'] }) {
-  if (verdict === 'red_flags') {
-    return (
-      <p role="status" className="flex items-center gap-2 rounded-md bg-red-100 px-3 py-2 text-base font-semibold text-red-900">
-        <span aria-hidden="true">⚠</span>
-        <span>Red flags found — do not enter details</span>
-      </p>
-    );
-  }
-  if (verdict === 'unknown') {
-    return (
-      <p role="status" className="flex items-center gap-2 rounded-md bg-yellow-100 px-3 py-2 text-base font-semibold text-yellow-900">
-        <span aria-hidden="true">?</span>
-        <span>Unclear destination — treat with caution</span>
-      </p>
-    );
-  }
-  return (
-    <p role="status" className="flex items-center gap-2 rounded-md bg-green-100 px-3 py-2 text-base font-semibold text-green-900">
-      <span aria-hidden="true">✓</span>
-      <span>No red flags found</span>
-    </p>
-  );
-}
+import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
+import { Card, PageHeader } from '@/components/ui/Card';
+import { VerdictBadge, SeverityPill } from '@/components/ui/Verdict';
+import { Alert, Skeleton } from '@/components/ui/Field';
+import { Confetti } from '@/components/ui/Confetti';
 
 function HighlightedHost({ host, registeredDomain }: { host: string; registeredDomain: string | null }) {
   if (!registeredDomain || !host.toLowerCase().includes(registeredDomain.toLowerCase())) {
-    return <code className="break-all font-mono text-sm">{host}</code>;
+    return <code className="font-mono text-sm break-all">{host}</code>;
   }
-  const lowerHost = host.toLowerCase();
-  const lowerReg = registeredDomain.toLowerCase();
-  const idx = lowerHost.indexOf(lowerReg);
-  const before = host.slice(0, idx);
-  const match = host.slice(idx, idx + registeredDomain.length);
-  const after = host.slice(idx + registeredDomain.length);
+  const idx = host.toLowerCase().indexOf(registeredDomain.toLowerCase());
   return (
-    <code className="break-all font-mono text-sm">
-      <span>{before}</span>
-      <mark className="rounded bg-yellow-200 px-1 font-bold">{match}</mark>
-      <span>{after}</span>
+    <code className="text-sm break-all">
+      <span className="font-mono">{host.slice(0, idx)}</span>
+      <mark className="rounded bg-amber-200 px-1 font-mono font-bold text-slate-900">{host.slice(idx, idx + registeredDomain.length)}</mark>
+      <span className="font-mono">{host.slice(idx + registeredDomain.length)}</span>
     </code>
   );
 }
@@ -52,12 +29,14 @@ export default function InspectPage() {
   const [result, setResult] = useState<InspectResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [celebrate, setCelebrate] = useState(false);
 
   async function onCheck(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError(null);
     setResult(null);
+    setCelebrate(false);
     try {
       const res = await fetch('/api/inspect-link', {
         method: 'POST',
@@ -69,6 +48,7 @@ export default function InspectPage() {
         setError(data.error ?? 'Something went wrong. Try again.');
       } else {
         setResult(data as InspectResult);
+        if ((data as InspectResult).verdict === 'no_red_flags') setCelebrate(true);
       }
     } catch {
       setError('Network error. Check your connection and try again.');
@@ -78,79 +58,101 @@ export default function InspectPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-md px-4 py-6">
-      <h1 className="text-2xl font-bold">Link inspector</h1>
-      <p className="mt-1 text-sm text-zinc-600">
-        Paste a suspicious link. We show the real domain and explain red flags.
-      </p>
-      <p className="mt-1 text-sm font-medium text-zinc-700">
-        Privacy: we do not visit or store this link. Checks run on text only.
-      </p>
+    <div className="py-6">
+      <PageHeader
+        kicker="Link inspector"
+        title="Is this link what it claims?"
+        lede="Paste a suspicious link. We reveal the real domain and explain every trick — free, no sign-in."
+      />
 
-      <form onSubmit={onCheck} className="mt-4 flex flex-col gap-3">
-        <label htmlFor="link-input" className="text-sm font-semibold">
-          Link to check
-        </label>
-        <input
-          id="link-input"
-          type="text"
-          inputMode="url"
-          autoComplete="off"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="https://..."
-          maxLength={2048}
-          className="min-h-[44px] w-full rounded-md border border-zinc-300 px-3 py-2 text-base"
-        />
-        <button
-          type="submit"
-          disabled={loading}
-          className="min-h-[44px] rounded-md bg-black px-4 py-2 text-base font-semibold text-white disabled:opacity-50"
-        >
-          {loading ? 'Checking…' : 'Check link'}
-        </button>
-      </form>
+      <Card className="mt-4 p-4 sm:p-5">
+        <form onSubmit={onCheck} className="flex flex-col gap-3">
+          <label htmlFor="link-input" className="text-sm font-bold text-slate-800">
+            Link to check
+          </label>
+          <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-100">
+            <Icon icon={Link01Icon} size={19} className="shrink-0 text-slate-400" />
+            <input
+              id="link-input"
+              type="text"
+              inputMode="url"
+              autoComplete="off"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="https://…"
+              maxLength={2048}
+              className="min-h-[48px] w-full bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400"
+            />
+          </div>
+          <Button type="submit" loading={loading} className="min-h-[48px]">
+            <Icon icon={ScanIcon} size={19} strokeWidth={2.2} />
+            {loading ? 'Inspecting…' : 'Check link'}
+          </Button>
+        </form>
+        <p className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold text-slate-500">
+          <Icon icon={LockKeyIcon} size={15} />
+          Private by design — we never visit or store this link. Checks run on text only.
+        </p>
+      </Card>
+
+      {loading && (
+        <Card className="mt-3 p-4" aria-label="Inspecting">
+          <Skeleton className="h-16 w-full" />
+          <Skeleton className="mt-2 h-4 w-2/3" />
+          <Skeleton className="mt-2 h-4 w-1/2" />
+        </Card>
+      )}
 
       {error && (
-        <p role="alert" className="mt-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-900">
-          {error}
-        </p>
+        <div className="mt-3"><Alert>{error}</Alert></div>
       )}
 
       {result && (
-        <section aria-live="polite" className="mt-4 rounded-lg border border-zinc-200 p-4">
+        <section aria-live="polite" className="animate-rise mt-3">
           <VerdictBadge verdict={result.verdict} />
-          <div className="mt-3">
-            <p className="text-sm font-semibold">Real domain: {result.registeredDomain ?? 'could not be determined'}</p>
+          <Card className="mt-3 p-4 sm:p-5">
+            <p className="text-xs font-bold tracking-[0.1em] text-slate-500 uppercase">Real domain</p>
+            <p className="mt-1 text-lg font-extrabold text-slate-900">
+              {result.registeredDomain ?? 'could not be determined'}
+            </p>
             {result.host && (
-              <div className="mt-1 rounded bg-zinc-50 p-2">
+              <div className="mt-2 rounded-xl bg-slate-50 p-3 ring-1 ring-inset ring-slate-200">
                 <HighlightedHost host={result.host} registeredDomain={result.registeredDomain} />
+                <p className="mt-1.5 text-xs text-slate-500">Highlighted = the part that actually controls where you go.</p>
               </div>
             )}
-          </div>
-          {result.flags.length > 0 && (
-            <ul className="mt-3 flex flex-col gap-2">
-              {result.flags.map((f) => (
-                <li key={f.id} className="rounded-md border border-zinc-200 px-3 py-2 text-sm">
-                  <span className="font-semibold">[{f.severity}] </span>
-                  <span>{f.message}</span>
-                  {f.evidence && (
-                    <span className="mt-1 block break-all font-mono text-xs text-zinc-600">{f.evidence}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          <div className="mt-3 border-t pt-3">
-            <p className="text-sm font-semibold">What to do next</p>
-            <ul className="mt-1 flex list-disc flex-col gap-1 pl-5 text-sm">
-              {result.notes.map((n, i) => (
-                <li key={i}>{n}</li>
-              ))}
-            </ul>
-          </div>
+            {celebrate && <div className="mt-2"><Confetti pieces={12} /></div>}
+
+            {result.flags.length > 0 && (
+              <ul className="mt-3 flex flex-col gap-2">
+                {result.flags.map((f) => (
+                  <li key={f.id} className="rounded-xl bg-slate-50 px-3 py-2.5 text-sm ring-1 ring-inset ring-slate-200">
+                    <SeverityPill severity={f.severity} />
+                    <span className="mt-1 block leading-6 text-slate-800">{f.message}</span>
+                    {f.evidence && (
+                      <span className="mt-1 block font-mono text-xs break-all text-slate-500">{f.evidence}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-4 border-t border-slate-200 pt-3">
+              <p className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+                What to do next <Icon icon={ArrowRight01Icon} size={16} strokeWidth={2.4} />
+              </p>
+              <ul className="mt-1.5 flex flex-col gap-1.5">
+                {result.notes.map((n, i) => (
+                  <li key={i} className="flex gap-2 text-sm leading-6 text-slate-700">
+                    <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                    {n}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Card>
         </section>
       )}
-    </main>
+    </div>
   );
 }

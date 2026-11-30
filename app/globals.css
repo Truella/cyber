@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #0f1e33;
+  --ink-soft: #3d4f6b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --brand: #1d4ed8;
+  --brand-dark: #1e40af;
+  --brand-soft: #dbeafe;
+  --good: #047857;
+  --good-soft: #d1fae5;
+  --warn: #92400e;
+  --warn-soft: #fef3c7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --radius-card: 1.25rem;
+  --radius-control: 0.85rem;
+  --shadow-card: 0 1px 2px rgb(15 30 51 / 0.06), 0 10px 28px -16px rgb(15 30 51 / 0.22);
+  --shadow-raised: 0 2px 0 rgb(15 30 51 / 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--brand-soft);
+}
+
+/* Visible keyboard focus everywhere */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Tactile press for touch targets */
+.press {
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+}
+.press:active {
+  transform: translateY(2px);
+  filter: brightness(0.97);
+}
+
+/* Entrance + feedback motion (purposeful only) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise 220ms ease-out both; }
+
+@keyframes pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.animate-pop { animation: pop 320ms ease-out both; }
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.animate-shake { animation: shake-x 280ms ease 2; }
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.animate-shimmer { animation: shimmer 1.4s ease-in-out infinite; }
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-4px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(44px) rotate(220deg); opacity: 0; }
+}
+.confetti-piece {
+  display: inline-block;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confetti-fall 850ms ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise, .animate-pop, .animate-shake, .animate-shimmer, .confetti-piece {
+    animation: none;
+  }
+  .press, .press:active { transform: none; }
+  * { transition-duration: 0.01ms !important; }
 }

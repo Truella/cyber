@@ -1,8 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { GoogleIcon, LockKeyIcon } from '@hugeicons/core-free-icons';
 import { createClient } from '@/lib/supabase/client';
+import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Alert, Field, TextInput } from '@/components/ui/Field';
 
 export default function SignInPage() {
   const router = useRouter();
@@ -37,49 +43,30 @@ export default function SignInPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-md px-4 py-6">
-      <h1 className="text-2xl font-bold">Sign in</h1>
-      <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
-        <label className="flex flex-col gap-1 text-sm font-semibold">
-          Email
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="min-h-[44px] rounded-md border border-zinc-300 px-3 py-2 text-base font-normal"
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm font-semibold">
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className="min-h-[44px] rounded-md border border-zinc-300 px-3 py-2 text-base font-normal"
-          />
-        </label>
-        {error && (
-          <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-900">
-            {error}
-          </p>
-        )}
-        <button
-          type="submit"
-          disabled={loading}
-          className="min-h-[44px] rounded-md bg-black px-4 py-2 text-base font-semibold text-white disabled:opacity-50"
-        >
-          {loading ? 'Signing in…' : 'Sign in'}
-        </button>
-        <button
-          type="button"
-          onClick={onGoogle}
-          className="min-h-[44px] rounded-md border border-zinc-300 px-4 py-2 text-base font-semibold"
-        >
-          Continue with Google
-        </button>
-      </form>
-    </main>
+    <div className="py-6">
+      <Card className="p-5 sm:p-6">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+          <Icon icon={LockKeyIcon} size={22} strokeWidth={1.9} />
+        </span>
+        <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900">Welcome back</h1>
+        <p className="mt-1 text-sm text-slate-600">Sign in to continue your training.</p>
+        <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3">
+          <Field label="Email">
+            <TextInput type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+          </Field>
+          <Field label="Password">
+            <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+          </Field>
+          {error && <Alert>{error}</Alert>}
+          <Button type="submit" loading={loading}>Sign in</Button>
+          <Button type="button" variant="secondary" onClick={onGoogle}>
+            <Icon icon={GoogleIcon} size={18} /> Continue with Google
+          </Button>
+        </form>
+        <p className="mt-4 text-center text-sm text-slate-600">
+          New here? <Link href="/sign-up" className="font-bold text-blue-800 underline underline-offset-2">Create an account</Link>
+        </p>
+      </Card>
+    </div>
   );
 }

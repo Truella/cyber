@@ -1,25 +1,94 @@
 import Link from 'next/link';
+import {
+  ArrowRight01Icon,
+  BookOpen01Icon,
+  CheckmarkCircle02Icon,
+  Clock01Icon,
+  ScanIcon,
+  ShieldCheckIcon,
+  Target01Icon,
+} from '@hugeicons/core-free-icons';
+import { Icon } from '@/components/ui/Icon';
+import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+
+const STEPS = [
+  {
+    icon: BookOpen01Icon,
+    title: 'Learn in minutes',
+    body: 'Bite-size lessons on links, grants, pressure tactics and OTP scams — built from real LASU survey findings.',
+  },
+  {
+    icon: Target01Icon,
+    title: 'Practise for real',
+    body: 'WhatsApp, SMS, email, call and link scenarios with instant explanations for every answer.',
+  },
+  {
+    icon: ScanIcon,
+    title: 'Inspect any link',
+    body: 'Paste a suspicious link to reveal its real domain and the exact tricks it uses. No sign-in needed.',
+  },
+];
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 py-10">
-      <h1 className="text-3xl font-bold">PhishWise</h1>
-      <p className="text-base text-zinc-600">
-        Short, practical anti-phishing training for LASU students. Start by checking a link.
-      </p>
-      <Link
-        href="/inspect"
-        className="flex min-h-[44px] items-center justify-center rounded-md bg-black px-5 py-3 text-base font-semibold text-white"
-      >
-        Check a link
-      </Link>
-      <Link
-        href="/modules"
-        className="flex min-h-[44px] items-center justify-center rounded-md border border-zinc-300 px-5 py-3 text-base font-semibold"
-      >
-        Browse modules
-      </Link>
-      <p className="text-sm text-zinc-600">Free. No sign-in needed to inspect a link.</p>
-    </main>
+    <div className="py-6">
+      <section className="overflow-hidden rounded-[1.5rem] bg-slate-900 text-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
+        <div className="p-6 sm:p-8" style={{ background: 'radial-gradient(120% 90% at 85% 0%, #1d4ed8 0%, transparent 55%)' }}>
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold tracking-wide uppercase ring-1 ring-white/20">
+            <Icon icon={ShieldCheckIcon} size={14} strokeWidth={2.2} />
+            LASU anti-phishing training
+          </p>
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Spot the phish before it spots you.
+          </h1>
+          <p className="mt-2 max-w-md text-[15px] leading-6 text-slate-300">
+            Short, practical lessons and realistic scenarios that teach you to read links,
+            resist pressure and verify before you tap.
+          </p>
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+            <Link href="/modules" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-bold text-slate-900">
+              Start learning
+              <Icon icon={ArrowRight01Icon} size={18} strokeWidth={2.2} />
+            </Link>
+            <Link href="/inspect" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-base font-bold text-white ring-1 ring-white/30">
+              <Icon icon={ScanIcon} size={18} strokeWidth={2} />
+              Check a link
+            </Link>
+          </div>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-semibold text-slate-300">
+            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} /> Free</li>
+            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} /> No sign-in to inspect</li>
+            <li className="inline-flex items-center gap-1.5"><Icon icon={Clock01Icon} size={15} strokeWidth={2} /> 5–10 min sessions</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-label="How it works" className="mt-4 grid gap-3 sm:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <Card key={s.title} className="p-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+              <Icon icon={s.icon} size={21} strokeWidth={2} />
+            </span>
+            <p className="mt-3 text-sm font-bold text-blue-700">Step {i + 1}</p>
+            <h2 className="text-base font-extrabold text-slate-900">{s.title}</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600">{s.body}</p>
+          </Card>
+        ))}
+      </section>
+
+      <Card className="mt-3 flex items-center gap-3 p-4">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800">
+          <Icon icon={Target01Icon} size={22} strokeWidth={2} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-base font-extrabold text-slate-900">Know your starting level</p>
+          <p className="text-sm text-slate-600">Take the 5-question baseline check — about 5 minutes.</p>
+        </div>
+        <Link href="/assessment">
+          <Button variant="secondary" className="min-h-[44px] text-sm whitespace-nowrap">Take pre-test</Button>
+        </Link>
+      </Card>
+    </div>
   );
 }

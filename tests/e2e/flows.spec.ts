@@ -8,9 +8,9 @@ test('signup -> pre-test -> module -> inspect flow', async ({ page }) => {
 
   await page.goto('/modules');
   await expect(page.getByRole('heading', { name: 'Modules' })).toBeVisible();
-  await page.getByRole('link', { name: 'Open' }).first().click();
+  await page.getByRole('link', { name: /M1/ }).first().click();
   await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
 
   await page.goto('/practice');
-  await expect(page.getByRole('heading', { name: 'Practice scenarios' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Spot it in the wild' })).toBeVisible();
 });

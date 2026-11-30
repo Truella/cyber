@@ -2,7 +2,12 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ArrowLeft01Icon, ArrowRight01Icon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
 import type { Lesson } from '@/lib/content';
+import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Confetti } from '@/components/ui/Confetti';
 
 function localKey(lessonId: string) {
   return `phishwise:lesson:${lessonId}`;
@@ -12,9 +17,9 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
   const [lessonIdx, setLessonIdx] = useState(0);
   const [blockIdx, setBlockIdx] = useState(0);
   const [done, setDone] = useState(false);
+  const [saving, setSaving] = useState(false);
   const lesson = lessons[lessonIdx] ?? null;
 
-  // Restore position: server API when signed in, else localStorage.
   const lessonId = lesson?.id;
   const blockCount = lesson?.blocks.length ?? 0;
   useEffect(() => {
@@ -30,45 +35,49 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
             return;
           }
         }
-      } catch {
-        // fall through to localStorage
-      }
+      } catch { /* offline fallback below */ }
       const saved = window.localStorage.getItem(localKey(lessonId));
       if (!cancelled && saved !== null) {
         const n = Number(saved);
-        if (Number.isInteger(n) && n >= 0) {
-          setBlockIdx(Math.min(n, blockCount - 1));
-        }
+        if (Number.isInteger(n) && n >= 0) setBlockIdx(Math.min(n, blockCount - 1));
       }
     })();
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [lessonId, blockCount]);
 
-  const savePosition = useCallback(
-    (lessonId: string, idx: number) => {
-      window.localStorage.setItem(localKey(lessonId), String(idx));
-      fetch('/api/lesson-position', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lesson_id: lessonId, block_index: idx }),
-      }).catch(() => {});
-    },
-    []
-  );
+  const savePosition = useCallback((id: string, idx: number) => {
+    window.localStorage.setItem(localKey(id), String(idx));
+    fetch('/api/lesson-position', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lesson_id: id, block_index: idx }),
+    }).catch(() => {});
+  }, []);
+
+  // Mark module seen when a lesson opens
+  useEffect(() => {
+    fetch('/api/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ module_id: moduleId, status: 'in_progress' }),
+    }).catch(() => {});
+  }, [moduleId, lessonIdx]);
 
   if (!lesson) {
     return (
-      <div>
-        <Link href="/modules" className="text-sm font-semibold underline">
-          ← Modules
+      <div className="py-6">
+        <Link href="/modules" className="inline-flex items-center gap-1 text-sm font-bold text-blue-800">
+          <Icon icon={ArrowLeft01Icon} size={17} strokeWidth={2.4} /> Modules
         </Link>
-        <h1 className="mt-2 text-2xl font-bold">{moduleId}</h1>
-        <p className="mt-2 text-sm text-zinc-600">
-          Lessons for this module are coming soon. M0 and M8 are covered by the pre/post
-          assessments in F7.
-        </p>
+        <h1 className="mt-2 text-2xl font-extrabold text-slate-900">{moduleId}</h1>
+        <Card className="mt-3 p-4">
+          <p className="text-sm leading-6 text-slate-600">
+            Lessons for this module arrive with the assessment flow — try the practice scenarios instead.
+          </p>
+          <Link href="/practice" className="mt-3 block">
+            <Button variant="secondary" className="w-full">Open practice</Button>
+          </Link>
+        </Card>
       </div>
     );
   }
@@ -87,6 +96,7 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
       setLessonIdx(lessonIdx + 1);
       setBlockIdx(0);
       savePosition(next.id, 0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
@@ -104,70 +114,88 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
   }
 
   async function markComplete() {
+    setSaving(true);
     window.localStorage.setItem(`phishwise:module:${moduleId}`, 'completed');
     await fetch('/api/progress', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ module_id: moduleId, status: 'completed' }),
     }).catch(() => {});
+    setSaving(false);
     setDone(true);
   }
 
   return (
-    <div>
-      <Link href="/modules" className="text-sm font-semibold underline">
-        ← Modules
+    <div className="py-6">
+      <Link href="/modules" className="inline-flex items-center gap-1 text-sm font-bold text-blue-800">
+        <Icon icon={ArrowLeft01Icon} size={17} strokeWidth={2.4} /> Modules
       </Link>
-      <h1 className="mt-2 text-2xl font-bold">{moduleId}</h1>
+      <p className="mt-2 text-xs font-bold tracking-[0.12em] text-blue-700 uppercase">{moduleId}</p>
+      <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{lesson.title}</h1>
+
+      <div className="mt-3 flex items-center gap-2" aria-label={`Lesson ${lessonIdx + 1} of ${lessons.length}`}>
+        <span className="text-xs font-bold text-slate-500">Lesson {lessonIdx + 1}/{lessons.length}</span>
+        <div className="flex flex-1 gap-1" aria-hidden="true">
+          {lessons.map((l, i) => (
+            <span key={l.id} className={`h-1.5 flex-1 rounded-full ${i < lessonIdx ? 'bg-emerald-500' : i === lessonIdx ? 'bg-blue-600' : 'bg-slate-200'}`} />
+          ))}
+        </div>
+      </div>
+
       {lessons.length > 1 && (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Lessons">
           {lessons.map((l, i) => (
             <button
               key={l.id}
-              onClick={() => {
-                setLessonIdx(i);
-                setBlockIdx(0);
-              }}
-              className={`min-h-[44px] rounded-md border px-3 py-2 text-sm font-semibold ${i === lessonIdx ? 'bg-black text-white' : 'border-zinc-300'}`}
+              role="tab"
+              aria-selected={i === lessonIdx}
+              onClick={() => { setLessonIdx(i); setBlockIdx(0); }}
+              className={`press min-h-[44px] shrink-0 rounded-xl border px-3 py-2 text-sm font-bold ${i === lessonIdx ? 'border-blue-700 bg-blue-700 text-white' : 'border-slate-300 bg-white text-slate-700'}`}
             >
-              {l.title}
+              {i + 1}. {l.title}
             </button>
           ))}
         </div>
       )}
-      <div className="mt-3 rounded-lg border border-zinc-200 p-4">
-        <p className="text-sm text-zinc-600">
-          Lesson {lessonIdx + 1} of {lessons.length}: {lesson.title} — block {blockIdx + 1} of{' '}
-          {lesson.blocks.length}
-        </p>
-        <h2 className="mt-2 text-xl font-bold">{block.heading}</h2>
-        <p className="mt-2 text-base leading-7">{block.body}</p>
-        <div className="mt-4 flex gap-2">
-          <button
-            onClick={goBack}
-            disabled={lessonIdx === 0 && blockIdx === 0}
-            className="min-h-[44px] flex-1 rounded-md border border-zinc-300 px-4 py-2 text-base font-semibold disabled:opacity-40"
-          >
-            Back
-          </button>
-          <button
-            onClick={goNext}
-            disabled={isLastBlock && isLastLesson}
-            className="min-h-[44px] flex-1 rounded-md bg-black px-4 py-2 text-base font-semibold text-white disabled:opacity-40"
-          >
-            Next
-          </button>
-        </div>
+
+      <Card key={`${lesson.id}-${blockIdx}`} className="animate-rise mt-3 p-5">
+        <p className="text-xs font-bold text-slate-500">Part {blockIdx + 1} of {lesson.blocks.length}</p>
+        <h2 className="mt-1 text-xl font-extrabold text-slate-900">{block.heading}</h2>
+        <p className="mt-2 text-[15px] leading-7 text-slate-700">{block.body}</p>
+      </Card>
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Button variant="secondary" onClick={goBack} disabled={lessonIdx === 0 && blockIdx === 0}>
+          <Icon icon={ArrowLeft01Icon} size={18} strokeWidth={2.4} /> Back
+        </Button>
+        <Button onClick={goNext} disabled={isLastBlock && isLastLesson}>
+          {isLastBlock && !isLastLesson ? 'Next lesson' : 'Next'} <Icon icon={ArrowRight01Icon} size={18} strokeWidth={2.4} />
+        </Button>
       </div>
-      <button
-        onClick={markComplete}
-        className="mt-3 min-h-[44px] w-full rounded-md border border-zinc-300 px-4 py-2 text-base font-semibold"
-      >
-        {done ? '✓ Marked complete' : 'Mark module complete'}
-      </button>
-      <p className="mt-2 text-sm text-zinc-600">
-        Position saves automatically. Leave mid-lesson, sign in later, and you resume here.
-      </p>
+
+      {(!isLastBlock || !isLastLesson) ? null : (
+        <Card className="mt-3 border-emerald-200 bg-emerald-50/60 p-4 text-center">
+          {done ? (
+            <div className="animate-pop">
+              <p className="flex items-center justify-center gap-2 text-base font-extrabold text-emerald-800">
+                <Icon icon={CheckmarkCircle02Icon} size={22} strokeWidth={2.2} /> Module complete — well done
+              </p>
+              <Confetti pieces={18} />
+              <Link href="/practice" className="mt-3 block">
+                <Button className="w-full">Practise what you learned</Button>
+              </Link>
+            </div>
+          ) : (
+            <>
+              <p className="text-sm font-bold text-slate-800">Finished every part? Lock it in.</p>
+              <Button onClick={markComplete} loading={saving} className="mt-2 w-full !bg-emerald-600 shadow-[0_3px_0_#065f46] hover:!bg-emerald-500">
+                Mark module complete
+              </Button>
+            </>
+          )}
+        </Card>
+      )}
+      <p className="mt-2 text-center text-xs text-slate-500">Your place saves automatically — leave and resume anytime.</p>
     </div>
   );
 }
