@@ -141,7 +141,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
 
             <div className="p-3.5">
               <div className="relative space-y-3 pl-6">
-                <div aria-hidden="true" className="absolute top-3 bottom-6 left-[7px] w-[2px] bg-slate-200" />
+                <div aria-hidden="true" className="absolute top-5 bottom-2 left-[7px] w-[2px] bg-slate-200" />
                 {Array.from({ length: rows }).map((_, r) => {
                   const lesson = s.lessons[r];
                   const drill = s.practice[r];
@@ -150,7 +150,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                     <div key={r} className="relative">
                       <span
                         aria-hidden="true"
-                        className={`absolute top-3 -left-6 z-10 h-3.5 w-3.5 -translate-x-[7px] rounded-[3px] ring-4 ring-white ${
+                        className={`absolute top-3 -left-6 z-10 h-3.5 w-3.5 translate-x-[1px] rounded-[3px] ring-4 ring-white ${
                           lesson?.done ? 'bg-teal-500' : isNextLesson ? 'bg-blue-600 ring-blue-100' : 'bg-slate-300'
                         }`}
                       />
