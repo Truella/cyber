@@ -294,48 +294,6 @@
     "explanation": "Official charges are published on the LASU portal and paid through approved channels, never into a personal account. The mismatched domain plus payment pressure and a PIN request mark this as fraud."
   },
   {
-    "id": "S-M7-002",
-    "module": "M7",
-    "channel": "whatsapp",
-    "difficulty": 2,
-    "is_phishing": true,
-    "form": "practice",
-    "content": {
-      "sender": "+234 905 111 2233 (photo: coursemate Ada)",
-      "messages": [
-        "Hi! I changed my number. Please send me your lecture PDF notes.",
-        "Also mum is in hospital, please urgently send N15,000 to Opay 705 111 2233. I will pay back tomorrow morning."
-      ]
-    },
-    "question": "A 'coursemate' with a new number asks for money urgently. What do you do?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Send the money now; hospitals cannot wait.",
-        "correct": false,
-        "feedback": "No. Hijacked contacts and new-number tricks rely on exactly this sympathy rush."
-      },
-      {
-        "id": "b",
-        "text": "Pause, verify Ada through her known number or in person, and do not send money yet.",
-        "correct": true,
-        "feedback": "Correct. Emotional urgency plus a new number plus a different payment account means verify through another channel first."
-      },
-      {
-        "id": "c",
-        "text": "Ask for Ada's ATM PIN to confirm it is really her.",
-        "correct": false,
-        "feedback": "No. Never request or share PINs; verify identity through a channel you already trust."
-      }
-    ],
-    "red_flags": [
-      "new number claiming to be a known contact",
-      "emotional urgency",
-      "payment to unfamiliar Opay account"
-    ],
-    "explanation": "Contact impersonation is common: a stranger borrows a familiar name and photo, then adds an emergency. Break the spell by calling the known number or asking Ada face to face in the faculty before any transfer."
-  },
-  {
     "id": "S-M7-003",
     "module": "M7",
     "channel": "sms",
@@ -371,45 +329,6 @@
     ],
     "red_flags": [],
     "explanation": "The notice matches the academic calendar, the link domain is the official LASU domain, nothing sensitive is requested, and a physical enquiry point is given. Cross-check on the faculty board if you want extra assurance."
-  },
-  {
-    "id": "S-M7-004",
-    "module": "M7",
-    "channel": "url",
-    "difficulty": 3,
-    "is_phishing": false,
-    "form": "practice",
-    "content": {
-      "sender": "Printed LASU admission letter",
-      "messages": [
-        "Check your admission status on the official portal:",
-        "https://lasu.edu.ng/admissions/check?ref=2026-owing",
-        "Type the address yourself if you were not expecting this letter."
-      ]
-    },
-    "question": "You must confirm this admission link before logging in. What shows it is the genuine portal?",
-    "options": [
-      {
-        "id": "a",
-        "text": "The registered domain is lasu.edu.ng with HTTPS, and it matches the official-domain list.",
-        "correct": true,
-        "feedback": "Correct. Scheme plus exact registered domain match is the decisive check; the path alone proves nothing."
-      },
-      {
-        "id": "b",
-        "text": "The link contains the word 'lasu' somewhere, so it must be genuine.",
-        "correct": false,
-        "feedback": "No. Attackers can place 'lasu' in a subdomain or path, e.g. lasu.edu.ng.evil.com."
-      },
-      {
-        "id": "c",
-        "text": "The link is long and has a reference code, so it is genuine.",
-        "correct": false,
-        "feedback": "No. Length and codes are easy to copy; only the verified registered domain counts."
-      }
-    ],
-    "red_flags": [],
-    "explanation": "Parsing the URL gives host lasu.edu.ng over HTTPS, and that registered domain appears on the official-domain allowlist with no userinfo or look-alike tricks. For final assurance, type the address from the admission letter yourself."
   },
   {
     "id": "S-M7-005",

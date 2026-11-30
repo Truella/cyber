@@ -35,7 +35,7 @@ school wording so nothing reads as a real LASU communication.
 | M8 | Final check and certificate | Post-test | 03 | 8 min |
 
 Per-module content target: 2–3 micro-lessons (current M1–M3 seeded; M4–M7 lessons
-are backlog — practice scenarios already exist for all modules) + max 5 curated
+are backlog — practice scenarios already exist for all modules) + max 3 curated
 drills per module (drill set under rework — see below), mixed genuine +
 fraudulent everywhere (done:
 32 phishing / 12 genuine).

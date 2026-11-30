@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  Alert02Icon,
   ArrowRight01Icon,
   BookOpen01Icon,
   BoltIcon,
@@ -227,7 +226,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
 
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
                 <p className="flex min-w-0 items-center gap-1 text-[11px] text-slate-500">
-                  <Icon icon={Alert02Icon} size={14} className="shrink-0 text-blue-600" />
+                  <Icon icon={ArrowRight01Icon} size={14} className="shrink-0 text-blue-600" />
                   <span className="truncate">
                     {complete ? 'Module complete — review anytime' : s.nextUp ? `Next: ${s.nextUp.label}` : `${s.estMinutes} min module`}
                   </span>

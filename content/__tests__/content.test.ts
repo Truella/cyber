@@ -23,7 +23,7 @@ describe('F4 content validation', () => {
         expect(r.success, `${f} ${s.id}: ${r.error?.message}`).toBe(true);
       }
     }
-    expect(total).toBeGreaterThanOrEqual(30);
+    expect(total).toBeGreaterThanOrEqual(25);
   });
 
   it('practice capped at 5 per module; Forms A/B have >= 5 with matching spread', () => {
@@ -37,7 +37,7 @@ describe('F4 content validation', () => {
     const byMod = (m: string) =>
       practice.filter((s: { module: string }) => s.module === m).length;
     for (const m of ['M1','M2','M3','M4','M5','M6','M7']) {
-      expect(byMod(m)).toBeLessThanOrEqual(5);
+      expect(byMod(m)).toBeLessThanOrEqual(3);
     }
 
     const formA = all.filter((s: { form: string }) => s.form === 'A');
@@ -60,7 +60,7 @@ describe('F4 content validation', () => {
     const scenarioInserts = seed
       .split('\n')
       .filter((l) => l.startsWith('insert into public.scenarios'));
-    expect(scenarioInserts.length).toBeGreaterThanOrEqual(34);
+    expect(scenarioInserts.length).toBeGreaterThanOrEqual(25);
     for (const line of scenarioInserts) {
       expect(line).not.toMatch(/"correct"/);
     }

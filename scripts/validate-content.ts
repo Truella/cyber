@@ -51,7 +51,7 @@ console.log(`Practice M2=${count('M2')} M3=${count('M3')} M4=${count('M4')} tota
 console.log(`Form A=${formA.length} Form B=${formB.length} total=${all.length}`);
 
 for (const m of ['M1','M2','M3','M4','M5','M6','M7']) {
-  if (count(m) > 5) fail(`${m} has more than 5 practice drills (cap)`);
+  if (count(m) > 3) fail(`${m} has more than 3 practice drills (cap)`);
 }
 if (formA.length < 5) fail('Form A needs >= 5 scenarios');
 if (formB.length < 5) fail('Form B needs >= 5 scenarios');
