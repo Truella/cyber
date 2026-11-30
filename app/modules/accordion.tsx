@@ -46,16 +46,6 @@ export interface ModuleSection {
   nextUp: { kind: 'lesson'; ref: string; label: string } | null;
 }
 
-const TILE: Record<string, string> = {
-  M1: 'bg-teal-500',
-  M2: 'bg-emerald-600',
-  M3: 'bg-amber-500',
-  M4: 'bg-sky-600',
-  M5: 'bg-indigo-600',
-  M6: 'bg-violet-600',
-  M7: 'bg-rose-600',
-};
-
 const TILE_ICON: Record<string, typeof BookOpen01Icon> = {
   M1: BookOpen01Icon,
   M2: Link01Icon,
@@ -102,7 +92,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
               aria-expanded={false}
               className="press flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left"
             >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${TILE[s.id] ?? 'bg-slate-600'}`}>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
                 <Icon icon={TILE_ICON[s.id] ?? BookOpen01Icon} size={19} strokeWidth={2} />
               </span>
               <span className="min-w-0 flex-1">
@@ -121,7 +111,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
           <section key={s.id} aria-label={`Module ${mi + 1}: ${s.title}`} className="overflow-hidden rounded-2xl border-2 border-blue-600 bg-white">
             <div className="flex items-center justify-between gap-2 border-b border-slate-100 p-3.5 pb-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${TILE[s.id] ?? 'bg-slate-600'}`}>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
                   <Icon icon={TILE_ICON[s.id] ?? BookOpen01Icon} size={19} strokeWidth={2} />
                 </span>
                 <div className="min-w-0">
