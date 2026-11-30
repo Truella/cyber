@@ -58,7 +58,7 @@ export function HeroSlideshow() {
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-slate-900/60 to-transparent" />
       </div>
       {/* Slide dots */}
-      <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5" role="group" aria-label="Hero images">
+      <div className="absolute bottom-5 left-0 right-0 flex justify-center gap-1.5" role="group" aria-label="Hero images">
         {SLIDES.map((s, i) => (
           <button
             key={s.src}

@@ -34,14 +34,14 @@ const STEPS = [
 export default function Home() {
   return (
     <div className="py-6">
-      <section className="relative overflow-hidden rounded-[1.5rem] text-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
+      <section className="relative left-1/2 flex min-h-[92svh] w-screen -translate-x-1/2 items-center overflow-hidden text-white shadow-[0_1px_2px_rgb(15_30_51/0.06)]">
         <HeroSlideshow />
-        <div className="relative p-6 pb-10 sm:p-8 sm:pb-12">
+        <div className="relative mx-auto w-full max-w-2xl px-4 py-16 pb-20 sm:pb-24">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase ring-1 ring-white/30 backdrop-blur-sm">
             <Icon icon={ShieldCheckIcon} size={14} strokeWidth={2.2} />
             Anti-phishing training
           </p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Spot the phish before it spots you.
           </h1>
           <p className="mt-2 max-w-md text-[15px] leading-6 text-slate-200">
