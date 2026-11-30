@@ -1,7 +1,8 @@
 import { createClient } from '@/lib/supabase/server';
 import { getModules, getLessons } from '@/lib/content';
 import { getPracticeScenarios } from '@/lib/scenarios';
-import { ModulesAccordion, type ModuleSection } from './accordion';
+import type { ModuleSection } from './accordion';
+import { ModulesView } from './modules-view';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,17 +78,8 @@ export default async function ModulesPage() {
     };
   });
 
-  const totalSteps = sections.reduce((n, s) => n + s.lessons.length + s.practice.length, 0);
-  const doneSteps = sections.reduce(
-    (n, s) => n + s.lessons.filter((l) => l.done).length + s.practice.filter((p) => p.attempted).length,
-    0
-  );
-  const pct = totalSteps === 0 ? 0 : Math.round((doneSteps / totalSteps) * 100);
-  const defaultOpen = sections.find((s) => s.status !== 'completed')?.id ?? sections[0]?.id;
-
   return (
     <div className="py-4">
-      {/* Dark course hero (SoloLearn-style) */}
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
         <div className="p-4 sm:p-5">
           <div className="min-w-0">
@@ -96,16 +88,10 @@ export default async function ModulesPage() {
               Spot real campus scams: fake portals, bursary lures, OTP calls and malicious links.
             </p>
           </div>
-          <div className="mt-4 flex items-center border-t border-slate-100 pt-3 text-xs">
-            <p className="flex items-center gap-1.5 text-slate-600">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>Cleared: <strong className="font-bold text-slate-900">{doneSteps}/{totalSteps} ({pct}%)</strong></span>
-            </p>
-          </div>
         </div>
       </section>
 
-      <ModulesAccordion sections={sections} defaultOpenId={defaultOpen} />
+      <ModulesView initial={sections} />
     </div>
   );
 }

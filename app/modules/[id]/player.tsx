@@ -64,6 +64,7 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
   const [blockIdx, setBlockIdx] = useState(0);
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const lesson = lessons[lessonIdx] ?? null;
 
   const lessonId = lesson?.id;
@@ -92,7 +93,10 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
   }, [lessonId, blockCount]);
 
   const savePosition = useCallback((id: string, idx: number) => {
-    window.localStorage.setItem(localKey(id), String(idx));
+    try {
+      window.localStorage.setItem(localKey(id), String(idx));
+      window.dispatchEvent(new Event('phishwise:progress'));
+    } catch { /* private mode */ }
     fetch('/api/lesson-position', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -161,15 +165,27 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
 
   async function markComplete() {
     setSaving(true);
-    window.localStorage.setItem(`phishwise:module:${moduleId}`, 'completed');
+    setSaveError(null);
+    try {
+      window.localStorage.setItem(`phishwise:module:${moduleId}`, 'completed');
+      window.dispatchEvent(new Event('phishwise:progress'));
+    } catch { /* private mode */ }
     addXP(20);
-    await fetch('/api/progress', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ module_id: moduleId, status: 'completed' }),
-    }).catch(() => {});
-    setSaving(false);
-    setDone(true);
+    try {
+      const res = await fetch('/api/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ module_id: moduleId, status: 'completed' }),
+      });
+      if (!res.ok) {
+        setSaveError('Could not save to your account (are you signed in?). Kept on this device only.');
+      }
+    } catch {
+      setSaveError('Could not reach the server. Kept on this device only — sign in to sync it.');
+    } finally {
+      setSaving(false);
+      setDone(true);
+    }
   }
 
   return (
@@ -242,6 +258,11 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
               <Button onClick={markComplete} loading={saving} className="mt-2 w-full !bg-emerald-600 shadow-[0_3px_0_#065f46] hover:!bg-emerald-500">
                 Mark module complete
               </Button>
+              {saveError && (
+                <p role="status" className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-inset ring-amber-200">
+                  {saveError}
+                </p>
+              )}
             </>
           )}
         </Card>
