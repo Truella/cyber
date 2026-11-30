@@ -103,9 +103,46 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-rise, .animate-pop, .animate-shake, .animate-shimmer, .confetti-piece {
+  .animate-rise, .animate-pop, .animate-shake, .animate-shimmer, .confetti-piece,
+  .fx-draw-circle, .fx-draw-check, .fx-ring, .fx-burst span {
     animation: none;
   }
+  .fx-draw-circle, .fx-draw-check { stroke-dashoffset: 0; }
   .press, .press:active { transform: none; }
   * { transition-duration: 0.01ms !important; }
 }
+
+/* Celebration: drawing check, radiating rings, falling pieces */
+@keyframes fx-draw {
+  to { stroke-dashoffset: 0; }
+}
+.fx-draw-circle {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: fx-draw 0.7s ease-out forwards;
+}
+.fx-draw-check {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: fx-draw 0.45s ease-out 0.55s forwards;
+}
+@keyframes fx-ring {
+  0% { transform: scale(0.45); opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.fx-ring {
+  animation: fx-ring 1.2s ease-out 0.4s both;
+}
+.fx-ring-2 { animation-delay: 0.65s; }
+@keyframes fx-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(72px) rotate(340deg); opacity: 0; }
+}
+.fx-burst span {
+  display: inline-block;
+  width: 9px;
+  height: 13px;
+  border-radius: 2px;
+  animation: fx-fall 1.15s ease-in forwards;
+}
+.fx-burst span:nth-child(3n) { border-radius: 50%; }

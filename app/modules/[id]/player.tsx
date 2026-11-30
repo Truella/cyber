@@ -8,7 +8,7 @@ import { addXP } from '@/lib/xp';
 import { Icon } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Confetti } from '@/components/ui/Confetti';
+import { Celebration } from '@/components/ui/Celebration';
 
 function localKey(lessonId: string) {
   return `phishwise:lesson:${lessonId}`;
@@ -196,24 +196,22 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
       <p className="mt-2 text-xs font-bold tracking-[0.12em] text-blue-700 uppercase">{moduleId}</p>
       <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{lesson.title}</h1>
 
-      <div className="mt-3 flex items-center gap-2" aria-label={`Lesson ${lessonIdx + 1} of ${lessons.length}`}>
-        <span className="text-xs font-bold text-slate-500">Lesson {lessonIdx + 1}/{lessons.length}</span>
-        <div className="flex flex-1 gap-1" aria-hidden="true">
-          {lessons.map((l, i) => (
-            <span key={l.id} className={`h-1.5 flex-1 rounded-full ${i < lessonIdx ? 'bg-emerald-500' : i === lessonIdx ? 'bg-blue-600' : 'bg-slate-200'}`} />
-          ))}
-        </div>
+      <div
+        className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200"
+        role="progressbar"
+        aria-valuenow={Math.round(((blockIdx + 1) / lesson.blocks.length) * 100)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={`Progress in ${lesson.title}`}
+      >
+        <div
+          className="h-full rounded-full bg-blue-600 transition-[width] duration-500 ease-out"
+          style={{ width: `${((blockIdx + 1) / lesson.blocks.length) * 100}%` }}
+        />
       </div>
 
-      {lessons.length > 1 && (
-        <p className="mt-3 text-sm font-bold text-slate-500" aria-label={`Lesson ${lessonIdx + 1} of ${lessons.length}`}>
-          Part {lessonIdx + 1}: {lesson.title}
-        </p>
-      )}
-
       <Card key={`${lesson.id}-${blockIdx}`} className="animate-rise mt-3 p-5">
-        <p className="text-xs font-bold text-slate-500">Part {blockIdx + 1} of {lesson.blocks.length}</p>
-        <h2 className="mt-1 text-xl font-extrabold text-slate-900">{block.heading}</h2>
+        <h2 className="text-xl font-extrabold text-slate-900">{block.heading}</h2>
         {block.type === 'checkpoint' ? (
           <CheckpointBlock key={block.question} block={block} />
         ) : (
@@ -233,11 +231,11 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
       {(!isLastBlock || !isLastLesson) ? null : (
         <Card className="mt-3 border-emerald-200 bg-emerald-50/60 p-4 text-center">
           {done ? (
-            <div className="animate-pop">
-              <p className="flex items-center justify-center gap-2 text-base font-extrabold text-emerald-800">
-                <Icon icon={CheckmarkCircle02Icon} size={22} strokeWidth={2.2} /> Module complete — well done
+            <div>
+              <Celebration pieces={30} />
+              <p className="animate-pop mt-1 text-base font-extrabold text-emerald-800">
+                Module complete — well done
               </p>
-              <Confetti pieces={18} />
               <Link href="/practice" className="mt-3 block">
                 <Button className="w-full">Practise what you learned</Button>
               </Link>
@@ -257,7 +255,6 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
           )}
         </Card>
       )}
-      <p className="mt-2 text-center text-xs text-slate-500">Your place saves automatically — leave and resume anytime.</p>
       {lesson.sources.length > 0 && (
         <details className="mt-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
           <summary className="cursor-pointer text-sm font-extrabold text-slate-800">
