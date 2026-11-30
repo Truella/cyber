@@ -21,7 +21,7 @@ export async function buildCertificatePdf(opts: {
   page.drawText(`Score: ${opts.score}`, { x: 60, y: 278, size: 12, font: regular });
   page.drawText(`Date: ${opts.date}`, { x: 60, y: 260, size: 12, font: regular });
   page.drawText(`Code: ${opts.code}`, { x: 60, y: 242, size: 12, font: regular });
-  page.drawText('Certificate of completion, non-credit, not accredited by LASU.', {
+  page.drawText('Certificate of completion, non-credit, not accredited by any institution.', {
     x: 60,
     y: 210,
     size: 10,

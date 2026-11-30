@@ -25,7 +25,7 @@ function HighlightedHost({ host, registeredDomain }: { host: string; registeredD
 }
 
 export default function InspectPage() {
-  const [input, setInput] = useState('https://lasu.edu.ng.account-check.com/login');
+  const [input, setInput] = useState('https://example.edu.account-check.com/login');
   const [result, setResult] = useState<InspectResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

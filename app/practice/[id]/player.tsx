@@ -72,7 +72,7 @@ function ChannelView({ scenario }: { scenario: ScenarioPublic }) {
         <div className="mt-2.5 rounded-xl bg-amber-50 p-3 text-sm ring-1 ring-inset ring-amber-200">
           <p className="font-bold text-amber-900">Try the inspector on it</p>
           {(() => {
-            const r = inspect(c.url as string, ['lasu.edu.ng']);
+            const r = inspect(c.url as string, ['example.edu']);
             return (
               <p className="mt-0.5 text-amber-900">
                 Real domain: <span className="font-mono font-bold">{r.registeredDomain ?? 'unknown'}</span>{' '}

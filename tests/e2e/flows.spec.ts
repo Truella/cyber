@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('signup -> pre-test -> module -> inspect flow', async ({ page }) => {
   await page.goto('/inspect');
-  await page.getByLabel('Link to check').fill('https://lasu.edu.ng.account-check.com/login');
+  await page.getByLabel('Link to check').fill('https://example.edu.account-check.com/login');
   await page.getByRole('button', { name: 'Check link' }).click();
   await expect(page.getByText('Red flags found', { exact: false })).toBeVisible();
 

@@ -1,7 +1,7 @@
 import dataset from '../lib/inspector/__tests__/dataset.json';
 import { inspect } from '../lib/inspector/index';
 
-const ALLOW = ['lasu.edu.ng'];
+const ALLOW = ['example.edu'];
 type Row = { input: string; registeredDomain: string | null; verdict: string };
 
 let correct = 0;

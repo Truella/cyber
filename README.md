@@ -1,6 +1,6 @@
 # PhishWise
 
-Self-paced anti-phishing training for LASU students. See `docs/PRD.md`, `docs/SCOPE_PLAN.md`, `docs/BUILD_PLAN.md`.
+Self-paced anti-phishing training for students. See `docs/PRD.md`, `docs/SCOPE_PLAN.md`, `docs/BUILD_PLAN.md`.
 
 ## Quickstart
 

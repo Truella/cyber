@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "PhishWise",
-  description: "Self-paced anti-phishing training for LASU students",
+  description: "Self-paced anti-phishing training for students",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/feedback" className="font-semibold underline underline-offset-2">Feedback</Link>
           </nav>
           <p className="mx-auto mt-2 w-full max-w-2xl text-xs text-slate-500">
-            PhishWise · LASU student training · Non-credit, non-accredited
+            PhishWise · Student training · Non-credit, non-accredited
           </p>
         </footer>
         <BottomNav />

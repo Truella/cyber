@@ -14,7 +14,7 @@ import { deepSubdomains } from './rules/deepSubdomains';
 import { noHttps } from './rules/noHttps';
 import { onAllowlist } from './rules/onAllowlist';
 
-export const DEFAULT_OFFICIAL_DOMAINS = ['lasu.edu.ng'];
+export const DEFAULT_OFFICIAL_DOMAINS = ['example.edu'];
 
 const RULES = [
   officialNameAsSubdomain,

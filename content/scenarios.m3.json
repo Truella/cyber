@@ -88,7 +88,7 @@
     "form": "practice",
     "content": {
       "sender": "Cousin Blessing (forwarded)",
-      "message": "Jumia Anniversary Giveaway!! I just won iPhone 15 + N100,000. Only 200 slots left for LASU students. Register with your student login + ATM card to confirm delivery: https://jumia-anniversary-giveaway.com.ng-winner.xyz/lasu. My own don land o, hurry!"
+      "message": "Jumia Anniversary Giveaway!! I just won iPhone 15 + N100,000. Only 200 slots left for students. Register with your student login + ATM card to confirm delivery: https://jumia-anniversary-giveaway.com.ng-winner.xyz/claim. My own don land o, hurry!"
     },
     "question": "A relative forwards this giveaway link. How do you handle it?",
     "options": [
@@ -127,9 +127,9 @@
     "is_phishing": true,
     "form": "practice",
     "content": {
-      "from": "LASU Scholarship Board <lasu-scholarshipdesk@gmail.com>",
-      "subject": "Congratulations! NNPC/LASU Scholarship 2026 - Pay processing fee",
-      "body": "Dear Student, You have been shortlisted for the NNPC/LASU Scholarship worth N200,000/year. To release your award letter, pay a refundable processing fee of N5,000 to Acct 0123456789 (GTB, A. Musa) and reply with your matric number, password and receipt. Deadline: 24 hours."
+      "from": "Scholarship Board <example-scholarshipdesk@gmail.com>",
+      "subject": "Congratulations! NNPC Scholarship 2026 - Pay processing fee",
+      "body": "Dear Student, You have been shortlisted for the NNPC Scholarship worth N200,000/year. To release your award letter, pay a refundable processing fee of N5,000 to Acct 0123456789 (GTB, A. Musa) and reply with your matric number, password and receipt. Deadline: 24 hours."
     },
     "question": "This email says you won a scholarship but must pay N5,000 first. What is true?",
     "options": [
@@ -141,13 +141,13 @@
       },
       {
         "id": "b",
-        "text": "This is a fee-first lure: verify on lasu.edu.ng instead of paying or replying.",
+        "text": "This is a fee-first lure: verify on example.edu instead of paying or replying.",
         "correct": true,
         "feedback": "Correct. Advance-fee plus password request plus a Gmail sender posing as the university gives it away."
       },
       {
         "id": "c",
-        "text": "It is genuine because it mentions NNPC, LASU and your matric number.",
+        "text": "It is genuine because it mentions NNPC and your matric number.",
         "correct": false,
         "feedback": "Mentioning real names is cheap camouflage. Check the sender address and the payment demand, not the logos."
       }
@@ -158,7 +158,7 @@
       "Asks for your portal password by email",
       "24-hour deadline to stop you verifying"
     ],
-    "explanation": "Genuine scholarships publish shortlists on lasu.edu.ng and never ask for processing fees or passwords by email. Confirm any award through the student affairs office before paying anything."
+    "explanation": "Genuine scholarships publish shortlists on example.edu and never ask for processing fees or passwords by email. Confirm any award through the student affairs office before paying anything."
   },
   {
     "id": "S-M3-005",
@@ -168,22 +168,22 @@
     "is_phishing": true,
     "form": "practice",
     "content": {
-      "url": "https://lasu.edu.ng.bursary-claim.com/grant2026",
-      "context": "A flyer in a WhatsApp group says: LASU bursary N50,000 is out! Check if your matric number is on the list here. The page shows the LASU logo and a login form asking for matric number and portal password."
+      "url": "https://example.edu.bursary-claim.com/grant2026",
+      "context": "A flyer in a WhatsApp group says: School bursary N50,000 is out! Check if your matric number is on the list here. The page shows the school logo and a login form asking for matric number and portal password."
     },
-    "question": "The link shows lasu.edu.ng at the start. Can you enter your matric and password?",
+    "question": "The link shows example.edu at the start. Can you enter your matric and password?",
     "options": [
       {
         "id": "a",
-        "text": "Yes, it shows lasu.edu.ng and the LASU logo, so it is the school portal.",
+        "text": "Yes, it shows example.edu and the school logo, so it is the school portal.",
         "correct": false,
         "feedback": "The logo means nothing. Read the link from the right: the real domain is bursary-claim.com."
       },
       {
         "id": "b",
-        "text": "No. The real domain is bursary-claim.com; type lasu.edu.ng yourself instead.",
+        "text": "No. The real domain is bursary-claim.com; type example.edu yourself instead.",
         "correct": true,
-        "feedback": "Correct. lasu.edu.ng here is only a subdomain of bursary-claim.com, a classic look-alike trick."
+        "feedback": "Correct. example.edu here is only a subdomain of bursary-claim.com, a classic look-alike trick."
       },
       {
         "id": "c",
@@ -193,12 +193,12 @@
       }
     ],
     "red_flags": [
-      "Subdomain trick: lasu.edu.ng appears left of the real domain",
+      "Subdomain trick: example.edu appears left of the real domain",
       "Real domain is bursary-claim.com, newly made for this lure",
       "Login form harvesting portal passwords",
       "Arrived via WhatsApp flyer, not the official site"
     ],
-    "explanation": "Browsers go to the rightmost registered domain. Here that is bursary-claim.com, not LASU. For bursary news, type lasu.edu.ng into the browser yourself and navigate from there."
+    "explanation": "Browsers go to the rightmost registered domain. Here that is bursary-claim.com, not the school. For bursary news, type example.edu into the browser yourself and navigate from there."
   },
   {
     "id": "S-M3-006",
@@ -249,15 +249,15 @@
     "is_phishing": false,
     "form": "practice",
     "content": {
-      "from": "Bursary Department <bursary@lasu.edu.ng>",
+      "from": "Bursary Department <bursary@example.edu>",
       "subject": "2025/2026 Bursary Application: Portal Opens Monday",
-      "body": "Dear Students, Bursary applications for 2025/2026 open Monday 9am via the student portal at https://www.lasu.edu.ng (Student Portal > Bursary). No payment is required to apply. Deadline and criteria are published on the same page. Enquiries: visit the Bursary Office, Ojo campus, or call 01-234-5678 (Mon-Fri, 9am-4pm)."
+      "body": "Dear Students, Bursary applications for 2025/2026 open Monday 9am via the student portal at https://www.example.edu (Student Portal > Bursary). No payment is required to apply. Deadline and criteria are published on the same page. Enquiries: visit the Bursary Office, Ojo campus, or call 01-234-5678 (Mon-Fri, 9am-4pm)."
     },
     "question": "Is this bursary email legitimate?",
     "options": [
       {
         "id": "a",
-        "text": "Yes. It comes from the official domain, links to lasu.edu.ng, and asks for no fee.",
+        "text": "Yes. It comes from the official domain, links to example.edu, and asks for no fee.",
         "correct": true,
         "feedback": "Correct. Official sender, matching official link, no fee, and verifiable office contact all check out."
       },
@@ -275,7 +275,7 @@
       }
     ],
     "red_flags": [],
-    "explanation": "This notice lines up with how real bursary announcements behave: official lasu.edu.ng sender and link, no fee or password request, plus a physical office and phone line you can verify independently."
+    "explanation": "This notice lines up with how real bursary announcements behave: official example.edu sender and link, no fee or password request, plus a physical office and phone line you can verify independently."
   },
   {
     "id": "S-M3-008",

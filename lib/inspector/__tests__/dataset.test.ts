@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import dataset from './dataset.json';
 import { inspect } from '../index';
 
-const ALLOW = ['lasu.edu.ng'];
+const ALLOW = ['example.edu'];
 
 type Row = { input: string; registeredDomain: string | null; verdict: string };
 

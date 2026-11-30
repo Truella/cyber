@@ -73,11 +73,11 @@ export const lookalikeOfOfficial: Rule = (ctx) => {
       };
     }
 
-    // 2b. Same base with different suffix, e.g. lasu.edu.com vs lasu.edu.ng.
+    // 2b. Same base with different suffix, e.g. example.edu.com vs example.edu.
     const officialBase = official.split('.')[0];
     const regLabel = domainWithoutSuffix(regLower);
     // Host contains the official base as a full label but is not allowlisted,
-    // e.g. lasu.edu.com (registered edu.com, subdomain lasu).
+    // e.g. example.edu.com (registered edu.com, subdomain example).
     const hostLabels = ctx.host.toLowerCase().split('.');
     if (officialBase && hostLabels.includes(officialBase)) {
       return {
@@ -109,7 +109,7 @@ export const lookalikeOfOfficial: Rule = (ctx) => {
       };
     }
 
-    // 3. Official base + extra word, e.g. lasu-portal.com, lasusecure.com.
+    // 3. Official base + extra word, e.g. example-portal.com, examplesecure.com.
     if (officialBase && regLabel.includes(officialBase)) {
       const remainder = regLabel.replace(officialBase, '').replace(/^[-_]+|[-_]+$/g, '');
       if (remainder.length > 0) {

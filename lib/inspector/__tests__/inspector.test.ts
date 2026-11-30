@@ -3,18 +3,18 @@ import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { inspect } from '../index';
 
-const ALLOW = ['lasu.edu.ng'];
+const ALLOW = ['example.edu'];
 
 describe('F1 core test cases (PRD 7.4)', () => {
   const cases: Array<{ input: string; registeredDomain: string | null; verdict: string }> = [
-    { input: 'https://lasu.edu.ng.account-check.com/login', registeredDomain: 'account-check.com', verdict: 'red_flags' },
-    { input: 'https://lasu.edu.ng/', registeredDomain: 'lasu.edu.ng', verdict: 'no_red_flags' },
-    { input: 'https://lasu.edu.ng@evil.com', registeredDomain: 'evil.com', verdict: 'red_flags' },
-    { input: 'https://lasu-portal.com', registeredDomain: 'lasu-portal.com', verdict: 'red_flags' },
-    { input: 'https://xn--lsu-6cd.edu.ng/', registeredDomain: 'xn--lsu-6cd.edu.ng', verdict: 'red_flags' },
+    { input: 'https://example.edu.account-check.com/login', registeredDomain: 'account-check.com', verdict: 'red_flags' },
+    { input: 'https://example.edu/', registeredDomain: 'example.edu', verdict: 'no_red_flags' },
+    { input: 'https://example.edu@evil.com', registeredDomain: 'evil.com', verdict: 'red_flags' },
+    { input: 'https://example-portal.com', registeredDomain: 'example-portal.com', verdict: 'red_flags' },
+    { input: 'https://xn--exmple-4nf.edu/', registeredDomain: 'xn--exmple-4nf.edu', verdict: 'red_flags' },
     { input: 'http://bit.ly/abc123', registeredDomain: 'bit.ly', verdict: 'unknown' },
     { input: 'http://197.0.0.1/login', registeredDomain: null, verdict: 'red_flags' },
-    { input: 'lasu.edu.ng', registeredDomain: 'lasu.edu.ng', verdict: 'no_red_flags' },
+    { input: 'example.edu', registeredDomain: 'example.edu', verdict: 'no_red_flags' },
   ];
 
   for (const c of cases) {
@@ -33,10 +33,10 @@ describe('F1 guards', () => {
 
   it('never returns the word safe', () => {
     const inputs = [
-      'https://lasu.edu.ng/',
-      'https://lasu.edu.ng.account-check.com/login',
+      'https://example.edu/',
+      'https://example.edu.account-check.com/login',
       'http://bit.ly/abc123',
-      'lasu.edu.ng',
+      'example.edu',
       '',
       'not a url',
     ];
@@ -50,8 +50,8 @@ describe('F1 guards', () => {
   it('makes no network calls', () => {
     const fetchSpy = vi.fn(() => Promise.reject(new Error('no network')));
     vi.stubGlobal('fetch', fetchSpy);
-    inspect('https://lasu.edu.ng.account-check.com/login', ALLOW);
-    inspect('https://lasu.edu.ng/', ALLOW);
+    inspect('https://example.edu.account-check.com/login', ALLOW);
+    inspect('https://example.edu/', ALLOW);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -80,8 +80,8 @@ describe('F1 guards', () => {
   });
 
   it('highlights real domain for Item 15 URL', () => {
-    const r = inspect('https://lasu.edu.ng.account-check.com/login', ALLOW);
-    expect(r.host).toBe('lasu.edu.ng.account-check.com');
+    const r = inspect('https://example.edu.account-check.com/login', ALLOW);
+    expect(r.host).toBe('example.edu.account-check.com');
     expect(r.registeredDomain).toBe('account-check.com');
     expect(r.flags.some((f) => f.severity === 'high')).toBe(true);
   });

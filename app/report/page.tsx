@@ -36,8 +36,8 @@ export default function ReportPage() {
         ))}
       </ol>
       <Card className="mt-3 border-amber-200 bg-amber-50/70 p-4">
-        <p className="text-sm font-bold text-amber-900">LASU ICT contact</p>
-        <p className="mt-0.5 text-sm text-amber-900">Added here once confirmed by the ICT unit.</p>
+        <p className="text-sm font-bold text-amber-900">Your school&apos;s ICT contact</p>
+        <p className="mt-0.5 text-sm text-amber-900">Added here once confirmed by your school.</p>
       </Card>
       <Link href="/inspect" className="mt-3 block">
         <Button className="w-full min-h-[52px]"><Icon icon={ScanIcon} size={19} strokeWidth={2.2} /> Inspect the link first <Icon icon={ArrowRight01Icon} size={17} strokeWidth={2.4} /></Button>

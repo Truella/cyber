@@ -56,11 +56,8 @@ export function AppHeader() {
             <Icon icon={ShieldCheckIcon} size={19} strokeWidth={2.2} />
           </span>
           <span className="min-w-0">
-            <span className="flex items-center gap-1.5">
-              <span className="truncate text-[17px] font-extrabold tracking-tight text-slate-900">PhishWise</span>
-              <span className="rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-blue-800 uppercase">LASU</span>
-            </span>
-            <span className="block truncate text-[11px] font-medium text-slate-500">Lagos State University</span>
+            <span className="block truncate text-[17px] font-extrabold tracking-tight text-slate-900">PhishWise</span>
+            <span className="block truncate text-[11px] font-medium text-slate-500">Phishing awareness training</span>
           </span>
         </Link>
         <div className="flex shrink-0 items-center gap-2">

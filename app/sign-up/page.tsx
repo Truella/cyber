@@ -73,7 +73,7 @@ export default function SignUpPage() {
           <Icon icon={ShieldCheckIcon} size={22} strokeWidth={1.9} />
         </span>
         <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900">Create account</h1>
-        <p className="mt-1 text-sm text-slate-600">Free for LASU students. Takes a minute.</p>
+        <p className="mt-1 text-sm text-slate-600">Free for students. Takes a minute.</p>
 
         <div className="mt-3 rounded-2xl bg-slate-50 p-3.5 ring-1 ring-inset ring-slate-200">
           <p className="text-sm font-extrabold text-slate-900">Consent notice</p>

@@ -16,7 +16,7 @@ const STEPS = [
   {
     icon: BookOpen01Icon,
     title: 'Learn in minutes',
-    body: 'Bite-size lessons on links, grants, pressure tactics and OTP scams — built from real LASU survey findings.',
+    body: 'Bite-size lessons on links, grants, pressure tactics and OTP scams — built from real student survey findings.',
   },
   {
     icon: Target01Icon,
@@ -37,7 +37,7 @@ export default function Home() {
         <div className="p-6 sm:p-8" style={{ background: 'radial-gradient(120% 90% at 85% 0%, #1d4ed8 0%, transparent 55%)' }}>
           <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold tracking-wide uppercase ring-1 ring-white/20">
             <Icon icon={ShieldCheckIcon} size={14} strokeWidth={2.2} />
-            LASU anti-phishing training
+            Anti-phishing training
           </p>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
             Spot the phish before it spots you.

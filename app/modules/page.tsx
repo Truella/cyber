@@ -116,7 +116,7 @@ export default async function ModulesPage() {
               <span>Cleared: <strong className="font-bold text-white">{doneSteps}/{totalSteps} ({pct}%)</strong></span>
             </p>
             <span className="rounded border border-blue-400/30 bg-blue-600/30 px-2 py-0.5 text-[11px] font-semibold text-blue-200">
-              LASU student training
+              Free student training
             </span>
           </div>
         </div>

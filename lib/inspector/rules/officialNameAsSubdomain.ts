@@ -14,7 +14,7 @@ export const officialNameAsSubdomain: Rule = (ctx) => {
         evidence: host,
       };
     }
-    // Also catch official without dots used as full left label, e.g. lasu.edu.ng embedded.
+    // Also catch official without dots used as full left label, e.g. example.edu embedded.
     if (host.includes(official)) {
       return {
         id: 'officialNameAsSubdomain',

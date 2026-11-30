@@ -9,12 +9,12 @@
     "content": {
       "sender": "Unknown number +234 801 234 5678",
       "messages": [
-        "Hello dear, this is LASU ICT Unit.",
-        "Your student portal will be BLOCKED today unless you confirm your password here: http://lasu-portal-verify.com/login",
+        "Hello dear, this is the school ICT unit.",
+        "Your student portal will be BLOCKED today unless you confirm your password here: http://example-portal-verify.com/login",
         "Send it fast so we can keep your records active."
       ]
     },
-    "question": "This WhatsApp message claims to be from LASU ICT. What is the best response?",
+    "question": "This WhatsApp message claims to be from the school ICT unit. What is the best response?",
     "options": [
       {
         "id": "a",
@@ -24,7 +24,7 @@
       },
       {
         "id": "b",
-        "text": "Ignore the threat, do not click or reply, and verify through the LASU ICT office or official site.",
+        "text": "Ignore the threat, do not click or reply, and verify through the school ICT office or official site.",
         "correct": true,
         "feedback": "Correct. Phishing uses fear and urgency. Always verify through a known official channel instead of clicking."
       },
@@ -35,8 +35,8 @@
         "feedback": "No. Forwarding spreads the trap. Warn classmates without sharing the link, and report the number."
       }
     ],
-    "red_flags": ["urgency and threat of blocking", "password request on WhatsApp", "unofficial domain lasu-portal-verify.com"],
-    "explanation": "Phishing is a trick message that pretends to be from a trusted office to steal your details. Pressure, a password request, and an unofficial link together mean you should stop, ignore it, and confirm through the known LASU office."
+    "red_flags": ["urgency and threat of blocking", "password request on WhatsApp", "unofficial domain example-portal-verify.com"],
+    "explanation": "Phishing is a trick message that pretends to be from a trusted office to steal your details. Pressure, a password request, and an unofficial link together mean you should stop, ignore it, and confirm through the known school office."
   },
   {
     "id": "S-M1-002",
@@ -48,7 +48,7 @@
     "content": {
       "sender": "MTN-NG",
       "messages": [
-        "Congratulations! You won N500,000 in the LASU student raffle. Pay N2,000 processing fee to claim: bit.ly/lasu-raffle-2026"
+        "Congratulations! You won N500,000 in the school student raffle. Pay N2,000 processing fee to claim: bit.ly/example-raffle-2026"
       ]
     },
     "question": "You did not enter any raffle. How should you read this SMS?",
@@ -161,26 +161,26 @@
     "is_phishing": true,
     "form": "practice",
     "content": {
-      "sender": "LASU Support <support@lasu-password-reset.com>",
+      "sender": "Support Desk <support@example-password-reset.com>",
       "subject": "Password expired: reset within 24 hours",
       "messages": [
         "Dear student,",
-        "Your LASU email password has expired. Click below to reset now or lose access to lectures and results:",
-        "https://lasu.edu.ng.password-reset.com/reset?user=you",
+        "Your school email password has expired. Click below to reset now or lose access to lectures and results:",
+        "https://example.edu.password-reset.com/reset?user=you",
         "Use a password manager? Ignore that, just type your old password here first."
       ]
     },
-    "question": "This email pushes you to reset your LASU password. What should you do?",
+    "question": "This email pushes you to reset your school password. What should you do?",
     "options": [
       {
         "id": "a",
         "text": "Click the link and enter your old password as instructed.",
         "correct": false,
-        "feedback": "No. The link domain is password-reset.com, not lasu.edu.ng, and it discourages password-manager habits."
+        "feedback": "No. The link domain is password-reset.com, not example.edu, and it discourages password-manager habits."
       },
       {
         "id": "b",
-        "text": "Open the official LASU site yourself or use the password manager; do not use this link.",
+        "text": "Open the official school site yourself or use the password manager; do not use this link.",
         "correct": true,
         "feedback": "Correct. A genuine reset starts from the official site you type yourself, with a unique password stored in your manager."
       },
@@ -191,8 +191,8 @@
         "feedback": "No. Never send passwords by email reply; criminals read those replies."
       }
     ],
-    "red_flags": ["sender domain lasu-password-reset.com", "official name as subdomain of another domain", "urgency: lose access in 24 hours", "tells you to bypass password manager"],
-    "explanation": "The registered domain is password-reset.com, not the LASU domain, and pressure plus a request to skip good habits reveals the trap. For lock-down, always navigate to the known official site and review logins there."
+    "red_flags": ["sender domain example-password-reset.com", "official name as subdomain of another domain", "urgency: lose access in 24 hours", "tells you to bypass password manager"],
+    "explanation": "The registered domain is password-reset.com, not the school domain, and pressure plus a request to skip good habits reveals the trap. For lock-down, always navigate to the known official site and review logins there."
   },
   {
     "id": "S-M6-002",
@@ -202,16 +202,16 @@
     "is_phishing": false,
     "form": "practice",
     "content": {
-      "sender": "LASU ICT",
+      "sender": "ICT Unit",
       "messages": [
-        "LASU ICT: Protect your portal account. Turn on 2-step verification and review recent logins at https://lasu.edu.ng/ict/security. We will never ask for your password."
+        "School ICT: Protect your portal account. Turn on 2-step verification and review recent logins at https://example.edu/ict/security. We will never ask for your password."
       ]
     },
-    "question": "This SMS gives account security advice with a LASU link. How do you judge it?",
+    "question": "This SMS gives account security advice with a school link. How do you judge it?",
     "options": [
       {
         "id": "a",
-        "text": "Treat it as genuine advice, but still type lasu.edu.ng yourself rather than tapping blindly.",
+        "text": "Treat it as genuine advice, but still type example.edu yourself rather than tapping blindly.",
         "correct": true,
         "feedback": "Correct. The domain matches, nothing sensitive is requested, and typing the address yourself removes all doubt."
       },
@@ -229,7 +229,7 @@
       }
     ],
     "red_flags": [],
-    "explanation": "The link domain matches the official LASU domain, no password or code is requested, and the advice (2-step verification plus login review) matches taught lock-down steps. Confirm by typing the address yourself."
+    "explanation": "The link domain matches the official school domain, no password or code is requested, and the advice (2-step verification plus login review) matches taught lock-down steps. Confirm by typing the address yourself."
   },
   {
     "id": "S-M7-001",
@@ -239,7 +239,7 @@
     "is_phishing": true,
     "form": "practice",
     "content": {
-      "sender": "LASU Bursary <bursary@lasu-fees.com>",
+      "sender": "Bursary Office <bursary@example-fees.com>",
       "subject": "Pay school charges before midnight or lose hostel bed space",
       "messages": [
         "Dear student, hostel allocation closes tonight.",
@@ -257,7 +257,7 @@
       },
       {
         "id": "b",
-        "text": "Report it as phishing and confirm fees only on the official LASU portal or bursary office.",
+        "text": "Report it as phishing and confirm fees only on the official school portal or bursary office.",
         "correct": true,
         "feedback": "Correct. Wrong domain, personal account, midnight pressure, and a PIN request are four strong fraud signals."
       },
@@ -268,8 +268,8 @@
         "feedback": "No. Sharing receipts exposes another student's details and does not secure any space."
       }
     ],
-    "red_flags": ["sender domain lasu-fees.com, not lasu.edu.ng", "payment to personal account", "midnight deadline pressure", "asks for ATM PIN"],
-    "explanation": "Official charges are published on the LASU portal and paid through approved channels, never into a personal account. The mismatched domain plus payment pressure and a PIN request mark this as fraud."
+    "red_flags": ["sender domain example-fees.com, not example.edu", "payment to personal account", "midnight deadline pressure", "asks for ATM PIN"],
+    "explanation": "Official charges are published on the school portal and paid through approved channels, never into a personal account. The mismatched domain plus payment pressure and a PIN request mark this as fraud."
   },
   {
     "id": "S-M7-002",
@@ -317,16 +317,16 @@
     "is_phishing": false,
     "form": "practice",
     "content": {
-      "sender": "LASU",
+      "sender": "School Admin",
       "messages": [
-        "LASU: 2nd semester lectures begin Monday 9am, Faculty of Science. Check timetable at https://lasu.edu.ng/timetable. Enquiries: ICT Centre, Ojo campus."
+        "School: 2nd semester lectures begin Monday 9am, Faculty of Science. Check timetable at https://example.edu/timetable. Enquiries: ICT Centre, Ojo campus."
       ]
     },
-    "question": "This SMS announces resumption with a LASU link. How should you treat it?",
+    "question": "This SMS announces resumption with a school link. How should you treat it?",
     "options": [
       {
         "id": "a",
-        "text": "Accept it as genuine information, optionally confirming on lasu.edu.ng or at the faculty notice board.",
+        "text": "Accept it as genuine information, optionally confirming on example.edu or at the faculty notice board.",
         "correct": true,
         "feedback": "Correct. Expected announcement, matching official domain, no payment or password request, plus an offline contact."
       },
@@ -344,7 +344,7 @@
       }
     ],
     "red_flags": [],
-    "explanation": "The notice matches the academic calendar, the link domain is the official LASU domain, nothing sensitive is requested, and a physical enquiry point is given. Cross-check on the faculty board if you want extra assurance."
+    "explanation": "The notice matches the academic calendar, the link domain is the official school domain, nothing sensitive is requested, and a physical enquiry point is given. Cross-check on the faculty board if you want extra assurance."
   },
   {
     "id": "S-M7-004",
@@ -354,10 +354,10 @@
     "is_phishing": false,
     "form": "practice",
     "content": {
-      "sender": "Printed LASU admission letter",
+      "sender": "Printed school admission letter",
       "messages": [
         "Check your admission status on the official portal:",
-        "https://lasu.edu.ng/admissions/check?ref=2026-owing",
+        "https://example.edu/admissions/check?ref=2026-owing",
         "Type the address yourself if you were not expecting this letter."
       ]
     },
@@ -365,15 +365,15 @@
     "options": [
       {
         "id": "a",
-        "text": "The registered domain is lasu.edu.ng with HTTPS, and it matches the official-domain list.",
+        "text": "The registered domain is example.edu with HTTPS, and it matches the official-domain list.",
         "correct": true,
         "feedback": "Correct. Scheme plus exact registered domain match is the decisive check; the path alone proves nothing."
       },
       {
         "id": "b",
-        "text": "The link contains the word 'lasu' somewhere, so it must be genuine.",
+        "text": "The link contains the word 'example' somewhere, so it must be genuine.",
         "correct": false,
-        "feedback": "No. Attackers can place 'lasu' in a subdomain or path, e.g. lasu.edu.ng.evil.com."
+        "feedback": "No. Attackers can place 'example' in a subdomain or path, e.g. example.edu.evil.com."
       },
       {
         "id": "c",
@@ -383,6 +383,6 @@
       }
     ],
     "red_flags": [],
-    "explanation": "Parsing the URL gives host lasu.edu.ng over HTTPS, and that registered domain appears on the official-domain allowlist with no userinfo or look-alike tricks. For final assurance, type the address from the admission letter yourself."
+    "explanation": "Parsing the URL gives host example.edu over HTTPS, and that registered domain appears on the official-domain allowlist with no userinfo or look-alike tricks. For final assurance, type the address from the admission letter yourself."
   }
 ]
