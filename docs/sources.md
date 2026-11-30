@@ -1,0 +1,35 @@
+# Content Source Register
+
+Rule (from `docs/curriculum.md`): no lesson asserts a security fact without a
+source entry. Each lesson in `content/lessons.json` carries `sources[]` with a
+name, URL, and review date. Sources below are what each entry was checked
+against on 2026-11-30 — including what could and could not be verified from
+this environment (no live web search; single-page fetch only; no PDF support).
+
+## References
+
+| # | Source | Used for | URL | Verification status 2026-11-30 |
+|---|---|---|---|---|
+| S1 | Cisco Networking Academy, Introduction to Cybersecurity (free ~6h awareness course, Skills for All) | Fundamentals, sequencing (M1, M3) | https://skillsforall.com/course/introduction-to-cybersecurity | Existence + free format confirmed via NIST catalogue entry below; course text not re-read here |
+| S2 | CISA phishing guidance (general-security postcard + joint phishing guidance) | Phishing indicators, links, passwords, MFA, reporting (all lessons) | https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf · https://www.ic3.gov/CSA/2023/231018.pdf | Cited as reference; PDFs are not readable from this environment, full text not re-verified |
+| S3 | NIST NICE free/low-cost learning catalogue | Discovering further materials; corroborated S1 | https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content | Fetched and read in full; lists S1, educator resources, awareness training |
+| S4 | Google Jigsaw Phishing Quiz | Recognition-exercise design (M2) | https://phishingquiz.withgoogle.com/ | Cited; app is JS-rendered, content not re-read here |
+| S5 | OWASP web-security materials | URL/auth technical depth (M2) | https://owasp.org/ | Cited as reference; deep pages not re-read here |
+
+## Per-lesson mapping
+
+| Lesson | Sources |
+|---|---|
+| L-M1-1 Phishing in one sentence | S2, S1 |
+| L-M1-2 Social engineering cues | S2, S1 |
+| L-M2-1 The real domain | S2, S4, S5 |
+| L-M2-2 Common link tricks | S2, S4, S5 |
+| L-M3-1 Grants and giveaways | S2, S1 |
+| L-M3-2 Verify before you trust | S2, S1 |
+
+## Maintenance
+
+Re-review sources when lessons change or every 6 months, whichever comes first.
+Update the `reviewed` date in `lessons.json` and rebuild the seed
+(`npm run build:seed`). M4–M7 lessons are backlog: each new lesson must ship
+with its own `sources[]` entry or content validation fails.

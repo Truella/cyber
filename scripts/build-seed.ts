@@ -42,6 +42,7 @@ interface Lesson {
   title: string;
   blocks: unknown;
   minutes: number;
+  sources: unknown;
 }
 
 const modules = load<Array<{ id: string; title: string; order: number; est_minutes: number; published: boolean }>>('modules.json');
@@ -64,7 +65,7 @@ lines.push('');
 
 for (const l of lessons) {
   lines.push(
-    `insert into public.lessons (id, module_id, "order", title, blocks, minutes) values (${txt(l.id)}, ${txt(l.module)}, ${l.order}, ${txt(l.title)}, ${esc(l.blocks)}, ${l.minutes}) on conflict (id) do update set module_id = excluded.module_id, "order" = excluded."order", title = excluded.title, blocks = excluded.blocks, minutes = excluded.minutes;`
+    `insert into public.lessons (id, module_id, "order", title, blocks, minutes, sources) values (${txt(l.id)}, ${txt(l.module)}, ${l.order}, ${txt(l.title)}, ${esc(l.blocks)}, ${l.minutes}, ${esc(l.sources)}) on conflict (id) do update set module_id = excluded.module_id, "order" = excluded."order", title = excluded.title, blocks = excluded.blocks, minutes = excluded.minutes, sources = excluded.sources;`
   );
 }
 lines.push('');

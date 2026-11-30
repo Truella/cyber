@@ -33,6 +33,13 @@ export const ScenarioSchema = z.object({
   }
 });
 
+export const SourceSchema = z.object({
+  name: z.string().min(1).max(80),
+  url: z.string().url().max(300),
+  reviewed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  note: z.string().max(200).optional(),
+});
+
 export const LessonBlockSchema = z.object({
   heading: z.string().min(1).max(120),
   body: z.string().min(1).max(2000),
@@ -45,6 +52,7 @@ export const LessonSchema = z.object({
   title: z.string().min(1).max(120),
   blocks: z.array(LessonBlockSchema).min(1).max(10),
   minutes: z.number().int().min(1).max(30),
+  sources: z.array(SourceSchema).min(1).max(5),
 });
 
 export type Scenario = z.infer<typeof ScenarioSchema>;

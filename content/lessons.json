@@ -6,9 +6,32 @@
     "title": "Phishing in one sentence",
     "minutes": 3,
     "blocks": [
-      { "heading": "The trick", "body": "Phishing is a lie dressed as a familiar message. The sender pretends to be LASU, a bank, or a friend so you act without thinking." },
-      { "heading": "Why students", "body": "In our survey, 72.3% saw WhatsApp lures and 56.4% got bank-impersonation calls. Attackers use school fees, grants, and airtime because students care about them." },
-      { "heading": "Your habit", "body": "STOP (do not act under pressure). CHECK (the link, the sender, the claim). VERIFY (through a channel you find yourself)." }
+      {
+        "heading": "The trick",
+        "body": "Phishing is a lie dressed as a familiar message. The sender pretends to be LASU, a bank, or a friend so you act without thinking."
+      },
+      {
+        "heading": "Why students",
+        "body": "In our survey, 72.3% saw WhatsApp lures and 56.4% got bank-impersonation calls. Attackers use school fees, grants, and airtime because students care about them."
+      },
+      {
+        "heading": "Your habit",
+        "body": "STOP (do not act under pressure). CHECK (the link, the sender, the claim). VERIFY (through a channel you find yourself)."
+      }
+    ],
+    "sources": [
+      {
+        "name": "CISA phishing guidance",
+        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
+        "reviewed": "2026-11-30",
+        "note": "Cited as reference; PDFs not directly readable in this environment"
+      },
+      {
+        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
+        "reviewed": "2026-11-30",
+        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
+      }
     ]
   },
   {
@@ -18,8 +41,28 @@
     "title": "Social engineering cues",
     "minutes": 5,
     "blocks": [
-      { "heading": "Cues", "body": "Trust (a known logo), authority (HOD, bank officer), urgency (account closes today), fear (account blocked), reward (N50,000 grant)." },
-      { "heading": "Example", "body": "A message says: LASU bursary approved N50,000 for you. Forward to 5 groups and click to claim. That is three cues at once: authority, reward, pressure to forward." }
+      {
+        "heading": "Cues",
+        "body": "Trust (a known logo), authority (HOD, bank officer), urgency (account closes today), fear (account blocked), reward (N50,000 grant)."
+      },
+      {
+        "heading": "Example",
+        "body": "A message says: LASU bursary approved N50,000 for you. Forward to 5 groups and click to claim. That is three cues at once: authority, reward, pressure to forward."
+      }
+    ],
+    "sources": [
+      {
+        "name": "CISA phishing guidance",
+        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
+        "reviewed": "2026-11-30",
+        "note": "Cited as reference; PDFs not directly readable in this environment"
+      },
+      {
+        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
+        "reviewed": "2026-11-30",
+        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
+      }
     ]
   },
   {
@@ -29,8 +72,34 @@
     "title": "The real domain",
     "minutes": 4,
     "blocks": [
-      { "heading": "Read from the right", "body": "In lasu.edu.ng.account-check.com the real domain is account-check.com, not LASU. The browser sends you to the rightmost registered domain." },
-      { "heading": "Try it", "body": "Paste any school link into the link inspector. It highlights the real domain and explains each red flag in plain language." }
+      {
+        "heading": "Read from the right",
+        "body": "In lasu.edu.ng.account-check.com the real domain is account-check.com, not LASU. The browser sends you to the rightmost registered domain."
+      },
+      {
+        "heading": "Try it",
+        "body": "Paste any school link into the link inspector. It highlights the real domain and explains each red flag in plain language."
+      }
+    ],
+    "sources": [
+      {
+        "name": "CISA phishing guidance",
+        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
+        "reviewed": "2026-11-30",
+        "note": "Cited as reference; PDFs not directly readable in this environment"
+      },
+      {
+        "name": "Google Jigsaw Phishing Quiz",
+        "url": "https://phishingquiz.withgoogle.com/",
+        "reviewed": "2026-11-30",
+        "note": "Recognition-exercise design reference; app content is JS-rendered and was not re-read here"
+      },
+      {
+        "name": "OWASP Web Security materials",
+        "url": "https://owasp.org/",
+        "reviewed": "2026-11-30",
+        "note": "Technical depth reference for URLs and authentication"
+      }
     ]
   },
   {
@@ -40,10 +109,42 @@
     "title": "Common link tricks",
     "minutes": 6,
     "blocks": [
-      { "heading": "Subdomain trick", "body": "lasu.edu.ng is written as a subdomain of another site. The real owner is the site on the right." },
-      { "heading": "@ trick", "body": "In https://lasu.edu.ng@evil.com everything before @ is a username. You go to evil.com." },
-      { "heading": "Look-alikes", "body": "lasu-portal.com and 1asu.edu.ng add or change letters. The official domain is exactly lasu.edu.ng." },
-      { "heading": "Shorteners", "body": "bit.ly hides the destination. Ask the sender for the full link or type the official address yourself." }
+      {
+        "heading": "Subdomain trick",
+        "body": "lasu.edu.ng is written as a subdomain of another site. The real owner is the site on the right."
+      },
+      {
+        "heading": "@ trick",
+        "body": "In https://lasu.edu.ng@evil.com everything before @ is a username. You go to evil.com."
+      },
+      {
+        "heading": "Look-alikes",
+        "body": "lasu-portal.com and 1asu.edu.ng add or change letters. The official domain is exactly lasu.edu.ng."
+      },
+      {
+        "heading": "Shorteners",
+        "body": "bit.ly hides the destination. Ask the sender for the full link or type the official address yourself."
+      }
+    ],
+    "sources": [
+      {
+        "name": "CISA phishing guidance",
+        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
+        "reviewed": "2026-11-30",
+        "note": "Cited as reference; PDFs not directly readable in this environment"
+      },
+      {
+        "name": "Google Jigsaw Phishing Quiz",
+        "url": "https://phishingquiz.withgoogle.com/",
+        "reviewed": "2026-11-30",
+        "note": "Recognition-exercise design reference; app content is JS-rendered and was not re-read here"
+      },
+      {
+        "name": "OWASP Web Security materials",
+        "url": "https://owasp.org/",
+        "reviewed": "2026-11-30",
+        "note": "Technical depth reference for URLs and authentication"
+      }
     ]
   },
   {
@@ -53,8 +154,28 @@
     "title": "Grants and giveaways",
     "minutes": 5,
     "blocks": [
-      { "heading": "The pattern", "body": "Unsolicited reward plus a task: pay a fee, forward to groups, or enter your login to claim. Only 31.7% of surveyed students chose to verify a fake N50,000 grant message." },
-      { "heading": "Check", "body": "Real bursaries are announced on lasu.edu.ng and notice boards, not via forwarded WhatsApp messages with new domains." }
+      {
+        "heading": "The pattern",
+        "body": "Unsolicited reward plus a task: pay a fee, forward to groups, or enter your login to claim. Only 31.7% of surveyed students chose to verify a fake N50,000 grant message."
+      },
+      {
+        "heading": "Check",
+        "body": "Real bursaries are announced on lasu.edu.ng and notice boards, not via forwarded WhatsApp messages with new domains."
+      }
+    ],
+    "sources": [
+      {
+        "name": "CISA phishing guidance",
+        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
+        "reviewed": "2026-11-30",
+        "note": "Cited as reference; PDFs not directly readable in this environment"
+      },
+      {
+        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
+        "reviewed": "2026-11-30",
+        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
+      }
     ]
   },
   {
@@ -64,7 +185,24 @@
     "title": "Verify before you trust",
     "minutes": 5,
     "blocks": [
-      { "heading": "Verify", "body": "Call the unit with a number from the official site, or visit the office. Never use the phone number inside the suspicious message." }
+      {
+        "heading": "Verify",
+        "body": "Call the unit with a number from the official site, or visit the office. Never use the phone number inside the suspicious message."
+      }
+    ],
+    "sources": [
+      {
+        "name": "CISA phishing guidance",
+        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
+        "reviewed": "2026-11-30",
+        "note": "Cited as reference; PDFs not directly readable in this environment"
+      },
+      {
+        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
+        "reviewed": "2026-11-30",
+        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
+      }
     ]
   }
 ]

@@ -59,6 +59,9 @@ schema extension (see below), not a rewrite.
 
 Rule: every lesson records `sources[]` (name + review date). No lesson text
 asserts a security fact without a source entry. (Schema extension below.)
+Implemented: `sources[]` is required by `LessonSchema`, stored in
+`lessons.sources` (migration 0004), and registered in `docs/sources.md` with
+per-source verification status.
 
 ## Interaction catalog
 
