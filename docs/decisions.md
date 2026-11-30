@@ -1,0 +1,9 @@
+# Decisions Log
+
+Log every scope, stack, and content decision with the survey finding or supervisor comment behind it. Required by BUILD_PLAN F0.
+
+| Date | Decision | Reason / Evidence | Status |
+|------|----------|-------------------|--------|
+| 2026-11-30 | Stack: Next.js App Router + TypeScript + Tailwind + Supabase + Vitest + Playwright + tldts + zod | BUILD_PLAN suggested stack, F0 | decided |
+| 2026-11-30 | Project name: PhishWise (working title) | PRD Section 14 open decision | provisional |
+| 2026-11-30 | Inspector library framework-free in `lib/inspector` | PRD 10, BUILD_PLAN F1 acceptance: zero React/Next imports | decided |
