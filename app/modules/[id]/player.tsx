@@ -198,6 +198,23 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
         </Card>
       )}
       <p className="mt-2 text-center text-xs text-slate-500">Your place saves automatically — leave and resume anytime.</p>
+      {lesson.sources.length > 0 && (
+        <details className="mt-3 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+          <summary className="cursor-pointer text-sm font-extrabold text-slate-800">
+            Sources & further reading ({lesson.sources.length})
+          </summary>
+          <ul className="mt-2 flex flex-col gap-1.5">
+            {lesson.sources.map((s) => (
+              <li key={s.name} className="text-sm leading-6">
+                <a href={s.url} target="_blank" rel="noreferrer" className="font-bold text-blue-800 underline underline-offset-2">
+                  {s.name}
+                </a>
+                <span className="block text-xs text-slate-500">Reviewed {s.reviewed}{s.note ? ` — ${s.note}` : ''}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
