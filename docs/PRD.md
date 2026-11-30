@@ -1,4 +1,4 @@
-# PRD: PhishWise (working title)
+# PRD: Veyra
 
 **Self-paced anti-phishing training system for LASU students**
 Version 0.2 | Status: ready for build | Owner: project team
@@ -342,4 +342,4 @@ Reference baseline from Phase 1: 31.7% domain accuracy, mean 2.52/5.
 | AI explainer | Include, explain-only | Survey 2 Q6 and remaining time |
 | Certificate and pass mark | Include, 70% | Survey 2 Q7 and team |
 | Official LASU domain list | `lasu.edu.ng` placeholder | LASU ICT |
-| Project name | PhishWise (working) | Team |
+| Project name | Veyra | Team |

@@ -44,7 +44,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
         </div>
         <div className="p-5">
           <p className="text-xl font-extrabold text-slate-900">{profile?.display_name ?? '—'}</p>
-          <p className="mt-1 text-sm text-slate-600">Completed PhishWise anti-phishing training · {new Date(cert.issued_at).toDateString()}</p>
+          <p className="mt-1 text-sm text-slate-600">Completed Veyra anti-phishing training · {new Date(cert.issued_at).toDateString()}</p>
           <p className="mt-2 font-mono text-sm font-bold tracking-[0.2em] text-slate-500">{code}</p>
           <Link href="/inspect" className="mt-3 inline-flex min-h-[44px] items-center gap-1 text-sm font-bold text-blue-800">
             <Icon icon={ArrowLeft01Icon} size={16} strokeWidth={2.4} className="rotate-180" /> Inspect a link

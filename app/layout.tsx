@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PhishWise",
+  title: "Veyra",
   description: "Self-paced anti-phishing training for students",
 };
 

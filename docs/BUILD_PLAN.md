@@ -16,7 +16,7 @@ Size guide: **S** = a few focused sittings, **M** = about a week of part-time wo
 
 ### Suggested repo layout
 ```
-phishwise/
+veyra/
   app/                      # Next.js App Router pages and route handlers
     (public)/inspect/       # link inspector page (no sign-in)
     (auth)/                 # sign in, sign up

@@ -28,7 +28,7 @@ export async function GET(
   return new Response(pdf as any, {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="phishwise-${code}.pdf"`,
+      'Content-Disposition': `attachment; filename="veyra-${code}.pdf"`,
     },
   });
 }

@@ -10,7 +10,7 @@ export async function buildCertificatePdf(opts: {
   const page = doc.addPage([600, 400]);
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
   const regular = await doc.embedFont(StandardFonts.Helvetica);
-  page.drawText('PhishWise — Certificate of Completion', {
+  page.drawText('Veyra — Certificate of Completion', {
     x: 60,
     y: 340,
     size: 20,
