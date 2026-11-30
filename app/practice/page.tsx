@@ -32,8 +32,9 @@ export default function PracticePage() {
       <Card className="mt-4 border-amber-200 bg-amber-50/70 p-4">
         <p className="text-sm font-extrabold text-amber-900">Drills are being reworked</p>
         <p className="mt-0.5 text-sm leading-6 text-amber-900">
-          We are rebuilding the practice set to be sharper. Lessons, the inspector and
-          assessments all work — drills reopen here when ready.
+          Soon you will be able to drill realistic scenarios here — WhatsApp chats, emails,
+          calls and links with instant feedback. Lessons, the inspector and assessments
+          all work in the meantime.
         </p>
       </Card>
       {modules.map((m) => {
