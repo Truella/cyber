@@ -50,9 +50,9 @@ const count = (mod: string) =>
 console.log(`Practice M2=${count('M2')} M3=${count('M3')} M4=${count('M4')} total=${practice.length}`);
 console.log(`Form A=${formA.length} Form B=${formB.length} total=${all.length}`);
 
-if (count('M2') < 8) fail('M2 needs >= 8 practice scenarios');
-if (count('M3') < 8) fail('M3 needs >= 8 practice scenarios');
-if (count('M4') < 8) fail('M4 needs >= 8 practice scenarios');
+for (const m of ['M1','M2','M3','M4','M5','M6','M7']) {
+  if (count(m) > 5) fail(`${m} has more than 5 practice drills (cap)`);
+}
 if (formA.length < 5) fail('Form A needs >= 5 scenarios');
 if (formB.length < 5) fail('Form B needs >= 5 scenarios');
 

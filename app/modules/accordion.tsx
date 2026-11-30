@@ -44,7 +44,7 @@ export interface ModuleSection {
   status: string;
   lessons: LessonStep[];
   practice: PracticeStep[];
-  nextUp: { kind: 'lesson' | 'practice'; ref: string; label: string } | null;
+  nextUp: { kind: 'lesson'; ref: string; label: string } | null;
 }
 
 const TILE: Record<string, string> = {
@@ -147,13 +147,12 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                   const lesson = s.lessons[r];
                   const drill = s.practice[r];
                   const isNextLesson = s.nextUp?.kind === 'lesson' && s.nextUp.ref === lesson?.id;
-                  const isNextDrill = s.nextUp?.kind === 'practice' && s.nextUp.ref === drill?.id;
                   return (
                     <div key={r} className="relative">
                       <span
                         aria-hidden="true"
                         className={`absolute top-3 -left-6 z-10 h-3.5 w-3.5 -translate-x-[7px] rounded-[3px] ring-4 ring-white ${
-                          lesson?.done && (!drill || drill.attempted) ? 'bg-teal-500' : isNextLesson || isNextDrill ? 'bg-blue-600 ring-blue-100' : 'bg-slate-300'
+                          lesson?.done ? 'bg-teal-500' : isNextLesson ? 'bg-blue-600 ring-blue-100' : 'bg-slate-300'
                         }`}
                       />
                       <div className="grid grid-cols-2 gap-2.5">
@@ -190,39 +189,35 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                           </Link>
                         ) : <div aria-hidden="true" />}
                         {drill ? (
-                          <Link
-                            href={`/practice/${drill.id}`}
-                            aria-label={`Open practice drill ${drill.id}, ${drill.difficulty}`}
-                            className={`press flex min-h-[78px] flex-col justify-between rounded-xl border p-3 transition ${
-                              isNextDrill
-                                ? 'border-blue-300 bg-blue-50/70 ring-1 ring-blue-400/40'
-                                : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
-                            }`}
+                          <div
+                            role="img"
+                            aria-label={`Practice drill ${drill.id} — coming soon`}
+                            className="relative flex min-h-[78px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3"
                           >
-                            <div>
-                              <span className="flex items-center justify-between">
-                                <span className={`text-[10px] font-bold tracking-tight ${isNextDrill ? 'text-blue-600' : 'text-slate-400'}`}>
-                                  {mi + 1}.{s.lessons.length + r + 1} Practice
+                            <div aria-hidden="true" className="flex flex-col justify-between blur-[3px]">
+                              <div>
+                                <span className="flex items-center justify-between">
+                                  <span className="text-[10px] font-bold tracking-tight text-slate-400">
+                                    {mi + 1}.{s.lessons.length + r + 1} Practice
+                                  </span>
+                                  <span className="rounded-sm bg-amber-400 px-1.5 py-px text-[9px] font-extrabold text-amber-950">
+                                    {drill.difficulty.toUpperCase()}
+                                  </span>
                                 </span>
-                                <span className="rounded-sm bg-amber-400 px-1.5 py-px text-[9px] font-extrabold text-amber-950">
-                                  {drill.difficulty.toUpperCase()}
+                                <span className="mt-0.5 line-clamp-2 block text-xs leading-snug font-bold text-slate-800">
+                                  {(CHANNEL_META[drill.channel] ?? CHANNEL_META.sms).label} drill
                                 </span>
-                              </span>
-                              <span className={`mt-0.5 line-clamp-2 block text-xs leading-snug font-bold ${isNextDrill ? 'text-blue-950' : 'text-slate-800'}`}>
-                                {(CHANNEL_META[drill.channel] ?? CHANNEL_META.sms).label} drill
-                              </span>
+                              </div>
+                              <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1">
+                                <span className="rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-800">+10 XP</span>
+                              </div>
                             </div>
-                            <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1">
-                              <span className="rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-800">+10 XP</span>
-                              {drill.attempted ? (
-                                <NodeCheck done label="Attempted" />
-                              ) : isNextDrill ? (
-                                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-white" role="img" aria-label="Up next">
-                                  <Icon icon={PlayIcon} size={10} strokeWidth={3} />
-                                </span>
-                              ) : null}
-                            </div>
-                          </Link>
+                            <span className="absolute inset-0 flex items-center justify-center">
+                              <span className="rounded-full bg-slate-900/85 px-3 py-1 text-[11px] font-extrabold tracking-wide text-white uppercase">
+                                Coming soon
+                              </span>
+                            </span>
+                          </div>
                         ) : <div aria-hidden="true" />}
                       </div>
                     </div>

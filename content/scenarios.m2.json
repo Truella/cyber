@@ -35,7 +35,11 @@
         "feedback": "Forwarding spreads a link nobody has verified yet."
       }
     ],
-    "red_flags": ["shortened link hides real domain", "asks for portal password in chat", "pressure to act fast"],
+    "red_flags": [
+      "shortened link hides real domain",
+      "asks for portal password in chat",
+      "pressure to act fast"
+    ],
     "explanation": "Shortened links like bit.ly hide where you are really going. A hostel notice that asks for your password inside a group chat is suspicious. Type https://portal.lasu.edu.ng into your browser yourself and check for the same notice there."
   },
   {
@@ -71,7 +75,11 @@
         "feedback": "Logos can be copied into any email, so the logo proves nothing about the link."
       }
     ],
-    "red_flags": ["unofficial domain", "sender address not lasu.edu.ng", "threat of blocked registration"],
+    "red_flags": [
+      "unofficial domain",
+      "sender address not lasu.edu.ng",
+      "threat of blocked registration"
+    ],
     "explanation": "Read a link from right to left: the true domain here is lasu-portal.com, not lasu.edu.ng. The sender address uses the same fake domain. Log in only by typing https://portal.lasu.edu.ng yourself, then look for your receipt."
   },
   {
@@ -106,7 +114,11 @@
         "feedback": "Replying confirms your number is active and leaks account details."
       }
     ],
-    "red_flags": ["unofficial domain", "asks for ATM card details", "unexpected refund promise"],
+    "red_flags": [
+      "unofficial domain",
+      "asks for ATM card details",
+      "unexpected refund promise"
+    ],
     "explanation": "LASU bursary refunds are announced on https://portal.lasu.edu.ng, not through random links asking for ATM details. The domain lasu-bursary-claim.com belongs to anyone who registered it. Confirm physically or on the portal."
   },
   {
@@ -141,43 +153,12 @@
         "feedback": "The padlock only means the connection is encrypted, not that the owner is LASU."
       }
     ],
-    "red_flags": ["subdomain trick", "threat of lost registration", "QR code hides destination"],
-    "explanation": "Read the host from the right: account-check.com is the real domain, and lasu.edu.ng is just a label stuck in front. The genuine portal lives at https://portal.lasu.edu.ng. Type it yourself instead of scanning blindly."
-  },
-  {
-    "id": "S-M2-005",
-    "module": "M2",
-    "channel": "call",
-    "difficulty": 3,
-    "is_phishing": true,
-    "form": "practice",
-    "content": {
-      "caller": "0803-XXX-XXXX (claims to be GTB + LASU fees desk)",
-      "script": "Hello, I am calling from your bank and the LASU fees desk. Your school fees payment failed. Quickly visit lasu-portal-verification.com on your phone now and enter your BVN and OTP so we can fix it before the portal closes."
-    },
-    "question": "The caller asks you to open lasu-portal-verification.com and read out your BVN and OTP. What is the best move?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Open the site on the call and read out the BVN and OTP to fix the payment.",
-        "correct": false,
-        "feedback": "BVN and OTP give full control of your account to the caller."
-      },
-      {
-        "id": "b",
-        "text": "End the call, then check your payment yourself on https://portal.lasu.edu.ng or at the bank.",
-        "correct": true,
-        "feedback": "Correct. You broke the pressure of the call and chose to verify through a known channel."
-      },
-      {
-        "id": "c",
-        "text": "Ask the caller to send the link on WhatsApp so you can click it later.",
-        "correct": false,
-        "feedback": "The domain is still fake no matter which app delivers it."
-      }
+    "red_flags": [
+      "subdomain trick",
+      "threat of lost registration",
+      "QR code hides destination"
     ],
-    "red_flags": ["unofficial domain spoken on call", "asks for BVN and OTP", "urgency before portal closes", "caller ID can be faked"],
-    "explanation": "Banks and the bursary never ask for BVN or OTP on a call, and lasu-portal-verification.com is not a LASU address. End the call, then type https://portal.lasu.edu.ng yourself or visit the bank to confirm the payment."
+    "explanation": "Read the host from the right: account-check.com is the real domain, and lasu.edu.ng is just a label stuck in front. The genuine portal lives at https://portal.lasu.edu.ng. Type it yourself instead of scanning blindly."
   },
   {
     "id": "S-M2-006",
@@ -213,80 +194,5 @@
     ],
     "red_flags": [],
     "explanation": "The link reads exactly portal.lasu.edu.ng, the known student portal, and the message asks for no password or payment. That combination matches an ordinary maintenance notice. You can still type the address yourself to be extra careful."
-  },
-  {
-    "id": "S-M2-007",
-    "module": "M2",
-    "channel": "email",
-    "difficulty": 1,
-    "is_phishing": false,
-    "form": "practice",
-    "content": {
-      "from": "ict@lasu.edu.ng",
-      "subject": "How to reach the student portal",
-      "body": "Dear students, always access the student portal by typing https://portal.lasu.edu.ng into your browser. Our guides on https://lasu.edu.ng explain password resets. We will never ask for your password by email."
-    },
-    "question": "The email links to https://portal.lasu.edu.ng and https://lasu.edu.ng and asks for no password. What does that tell you?",
-    "options": [
-      {
-        "id": "a",
-        "text": "It matches LASU addresses: sender ends in lasu.edu.ng and both links use LASU domains.",
-        "correct": true,
-        "feedback": "Correct. Sender domain and link domains both line up with the known LASU addresses."
-      },
-      {
-        "id": "b",
-        "text": "It is fraud because it contains links.",
-        "correct": false,
-        "feedback": "Links alone do not decide it; the domains here match LASU exactly."
-      },
-      {
-        "id": "c",
-        "text": "It is fraud because the logo looks plain.",
-        "correct": false,
-        "feedback": "Design quality is not the test; the sender and link domains are."
-      }
-    ],
-    "red_flags": [],
-    "explanation": "Both links sit on lasu.edu.ng, and the sender is ict@lasu.edu.ng. The email also states it will never ask for your password. When sender, links, and message all agree, it matches a genuine ICT notice."
-  },
-  {
-    "id": "S-M2-008",
-    "module": "M2",
-    "channel": "whatsapp",
-    "difficulty": 3,
-    "is_phishing": true,
-    "form": "practice",
-    "content": {
-      "sender": "+234 80X XXX XXXX (coursemate)",
-      "messages": [
-        "Guy, LASU is doing free 5GB MTN data for students o!",
-        "I don collect my own. Just dash them your JAMB reg + portal password here: https://bit.ly/LASU-Free-Data-2026",
-        "Do am now, e go soon expire!"
-      ]
-    },
-    "question": "A coursemate shares bit.ly/LASU-Free-Data-2026 asking for JAMB number and portal password. What is the right call?",
-    "options": [
-      {
-        "id": "a",
-        "text": "Enter your details quickly since a friend sent it.",
-        "correct": false,
-        "feedback": "Friend accounts get hacked and then used to spread such links."
-      },
-      {
-        "id": "b",
-        "text": "Ask him in person and check https://lasu.edu.ng yourself; never submit passwords via a shortened link.",
-        "correct": true,
-        "feedback": "Correct. You refused the shortened link and chose face-to-face plus official-site confirmation."
-      },
-      {
-        "id": "c",
-        "text": "Send your JAMB number only, since that one is not secret.",
-        "correct": false,
-        "feedback": "The page also harvests your portal password, which controls your records and fees."
-      }
-    ],
-    "red_flags": ["shortened link hides real domain", "asks for portal password", "too-good-to-be-true freebie", "possibly hacked friend account"],
-    "explanation": "Free-data blasts with bit.ly links are a classic trick: the short link hides the true site, and no genuine LASU offer asks for your portal password in a form. Confirm with your friend in person and check https://lasu.edu.ng directly."
   }
 ]

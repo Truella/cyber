@@ -66,7 +66,6 @@ export default async function ModulesPage() {
       attempted: attempted.has(s.id) || statusByModule[m.id] === 'completed',
     }));
     const nextLesson = lessons.find((l) => !l.done);
-    const nextPractice = practice.find((p) => !p.attempted);
     return {
       id: m.id,
       title: m.title,
@@ -77,9 +76,7 @@ export default async function ModulesPage() {
       practice,
       nextUp: nextLesson
         ? { kind: 'lesson' as const, ref: nextLesson.id, label: `${nextLesson.title} · ${nextLesson.minutes} min` }
-        : nextPractice
-          ? { kind: 'practice' as const, ref: nextPractice.id, label: `Practice drill · ${nextPractice.difficulty}` }
-          : null,
+        : null,
     };
   });
 

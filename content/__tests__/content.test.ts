@@ -23,10 +23,10 @@ describe('F4 content validation', () => {
         expect(r.success, `${f} ${s.id}: ${r.error?.message}`).toBe(true);
       }
     }
-    expect(total).toBeGreaterThanOrEqual(34);
+    expect(total).toBeGreaterThanOrEqual(30);
   });
 
-  it('M2/M3/M4 have >= 8 practice each; Forms A/B have >= 5 with matching spread', () => {
+  it('practice capped at 5 per module; Forms A/B have >= 5 with matching spread', () => {
     const files = readdirSync(CONTENT_DIR).filter(
       (f) => f.startsWith('scenarios.') && f.endsWith('.json')
     );
@@ -36,9 +36,9 @@ describe('F4 content validation', () => {
     const practice = all.filter((s: { form: string }) => s.form === 'practice');
     const byMod = (m: string) =>
       practice.filter((s: { module: string }) => s.module === m).length;
-    expect(byMod('M2')).toBeGreaterThanOrEqual(8);
-    expect(byMod('M3')).toBeGreaterThanOrEqual(8);
-    expect(byMod('M4')).toBeGreaterThanOrEqual(8);
+    for (const m of ['M1','M2','M3','M4','M5','M6','M7']) {
+      expect(byMod(m)).toBeLessThanOrEqual(5);
+    }
 
     const formA = all.filter((s: { form: string }) => s.form === 'A');
     const formB = all.filter((s: { form: string }) => s.form === 'B');
