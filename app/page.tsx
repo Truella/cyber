@@ -42,11 +42,10 @@ export default function Home() {
             Anti-phishing training
           </p>
           <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Spot the phish before it spots you.
+            Think before you click.
           </h1>
           <p className="mt-2 max-w-md text-[15px] leading-6 text-slate-200">
-            Short, practical lessons and realistic scenarios that teach you to read links,
-            resist pressure and verify before you tap.
+            Learn to recognise phishing attempts, spot suspicious links and verify unexpected requests through short lessons and realistic scenarios.
           </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             <Link href="/modules" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-bold text-slate-900">
@@ -58,10 +57,10 @@ export default function Home() {
               Check a link
             </Link>
           </div>
-          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-semibold text-slate-200">
-            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-300" /> Free</li>
-            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-300" /> No sign-in to inspect</li>
-            <li className="inline-flex items-center gap-1.5"><Icon icon={Clock01Icon} size={15} strokeWidth={2} className="text-slate-300" /> 5–10 min sessions</li>
+          <ul className="mt-5 flex flex-col gap-2 text-[13px] font-semibold text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-1.5">
+            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-300" /> Free to use</li>
+            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-300" /> No sign-in required to inspect links</li>
+            <li className="inline-flex items-center gap-1.5"><Icon icon={Clock01Icon} size={15} strokeWidth={2} className="text-slate-300" /> 5–10 minute lessons</li>
           </ul>
         </div>
       </section>

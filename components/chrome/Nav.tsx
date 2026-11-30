@@ -48,6 +48,8 @@ export function BottomNav() {
 }
 
 export function AppHeader() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4">
@@ -63,12 +65,18 @@ export function AppHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <nav aria-label="Desktop" className="mr-1 hidden items-center gap-1 lg:flex">
             {TABS.slice(1).map((t) => (
-              <Link key={t.href} href={t.href} className="rounded-lg px-3 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+              <Link
+                key={t.href}
+                href={t.href}
+                aria-current={t.match(pathname) ? 'page' : undefined}
+                className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold ${t.match(pathname) ? 'bg-blue-50 text-blue-800' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
+              >
+                <Icon icon={t.icon} size={17} strokeWidth={t.match(pathname) ? 2.2 : 1.9} />
                 {t.label}
               </Link>
             ))}
           </nav>
-          <HeaderStats />
+          {!isHome && <HeaderStats />}
         </div>
       </div>
     </header>
