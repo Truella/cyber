@@ -64,20 +64,20 @@ export default async function DashboardPage() {
       </h1>
 
       <Card className="mt-4 overflow-hidden p-0">
-        <div className="bg-slate-900 p-4 text-white">
+        <div className="border-b border-slate-100 bg-blue-50/60 p-4">
           <ProgressBar value={completed.length} max={modules.length} label={`${completed.length} of ${modules.length} modules`} />
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-white/10 px-2 py-2.5">
-              <p className="text-[11px] font-bold tracking-wide text-slate-300 uppercase">Pre-test</p>
-              <p className="text-2xl font-extrabold">{pre ? `${pre.score}/5` : '–'}</p>
+            <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-inset ring-slate-200">
+              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Pre-test</p>
+              <p className="text-2xl font-extrabold text-slate-900">{pre ? `${pre.score}/5` : '–'}</p>
             </div>
-            <div className="rounded-xl bg-white/10 px-2 py-2.5">
-              <p className="text-[11px] font-bold tracking-wide text-slate-300 uppercase">Post-test</p>
-              <p className="text-2xl font-extrabold">{post ? `${post.score}/5` : '–'}</p>
+            <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-inset ring-slate-200">
+              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Post-test</p>
+              <p className="text-2xl font-extrabold text-slate-900">{post ? `${post.score}/5` : '–'}</p>
             </div>
-            <div className="rounded-xl bg-white/10 px-2 py-2.5">
-              <p className="text-[11px] font-bold tracking-wide text-slate-300 uppercase">Badges</p>
-              <p className="text-2xl font-extrabold">{completed.length}</p>
+            <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-inset ring-slate-200">
+              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Badges</p>
+              <p className="text-2xl font-extrabold text-slate-900">{completed.length}</p>
             </div>
           </div>
         </div>

@@ -91,28 +91,28 @@ export default async function ModulesPage() {
   return (
     <div className="py-4">
       {/* Dark course hero (SoloLearn-style) */}
-      <section className="overflow-hidden rounded-2xl bg-slate-900 text-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
         <div className="p-4 sm:p-5">
-          <Link href="/" className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-400 hover:text-white">
+          <Link href="/" className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 hover:text-slate-900">
             <Icon icon={ArrowLeft01Icon} size={15} strokeWidth={2.4} /> Back to home
           </Link>
           <div className="mt-3 flex items-start gap-3">
-            <div aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-xl font-black tracking-tight text-slate-900">
+            <div aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-xl font-black tracking-tight text-white">
               PW
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl font-extrabold leading-tight tracking-tight">Phishing Awareness</h1>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              <h1 className="text-xl font-extrabold leading-tight tracking-tight text-slate-900">Phishing Awareness</h1>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 Spot real campus scams: fake portals, bursary lures, OTP calls and malicious links.
               </p>
             </div>
           </div>
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
-            <p className="flex items-center gap-1.5 text-slate-300">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
-              <span>Cleared: <strong className="font-bold text-white">{doneSteps}/{totalSteps} ({pct}%)</strong></span>
+          <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+            <p className="flex items-center gap-1.5 text-slate-600">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span>Cleared: <strong className="font-bold text-slate-900">{doneSteps}/{totalSteps} ({pct}%)</strong></span>
             </p>
-            <span className="rounded border border-blue-400/30 bg-blue-600/30 px-2 py-0.5 text-[11px] font-semibold text-blue-200">
+            <span className="rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-800">
               Free student training
             </span>
           </div>
