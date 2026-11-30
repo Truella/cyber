@@ -1,0 +1,155 @@
+/* Scoped demo tokens. Only used under [data-theme] on /design. */
+
+.design-scope {
+  --radius: 1rem;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+[data-theme='coach'] {
+  --bg: #fffdf5;
+  --surface: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --primary: #58cc02;
+  --primary-dark: #46a302;
+  --accent: #ffc800;
+  --danger: #ff4b4b;
+  --danger-dark: #d33131;
+  --info: #1cb0f6;
+  --card-border: #e5e7eb;
+  --radius: 1.25rem;
+}
+
+[data-theme='campus'] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --primary: #3730a3;
+  --primary-dark: #2a257e;
+  --accent: #e0e7ff;
+  --danger: #b91c1c;
+  --danger-dark: #7f1d1d;
+  --info: #0284c7;
+  --card-border: #e2e8f0;
+  --radius: 0.9rem;
+}
+
+[data-theme='drill'] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --ink: #e6edf3;
+  --muted: #8b949e;
+  --primary: #00e676;
+  --primary-dark: #00a152;
+  --accent: #00e5ff;
+  --danger: #ff5252;
+  --danger-dark: #c62828;
+  --info: #40c4ff;
+  --card-border: #30363d;
+  --radius: 0.6rem;
+}
+
+.design-scope {
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.d-card {
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.d-muted { color: var(--muted); }
+.d-mono { font-family: var(--font-geist-mono), ui-monospace, monospace; }
+
+/* Chunky press button (coach) / calm (campus) / neon (drill) */
+.d-btn {
+  min-height: 44px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+.d-btn:active { transform: translateY(2px); }
+.d-btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+[data-theme='coach'] .d-btn-primary { box-shadow: 0 4px 0 var(--primary-dark); }
+[data-theme='coach'] .d-btn-primary:active { box-shadow: 0 1px 0 var(--primary-dark); }
+[data-theme='drill'] .d-btn-primary { color: #04120a; box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 55%, transparent); }
+.d-btn-ghost {
+  background: transparent;
+  border: 2px solid var(--card-border);
+  color: var(--ink);
+}
+
+/* Progress bar with animated fill */
+.d-progress {
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 25%, transparent);
+  overflow: hidden;
+}
+.d-progress > div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 500ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* Verdict badges keep icon+text, themed */
+.d-verdict { border-radius: 0.6rem; padding: 0.5rem 0.75rem; font-weight: 700; display: flex; gap: 0.5rem; align-items: center; }
+.d-verdict-bad { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger-dark); border: 1px solid var(--danger); }
+[data-theme='drill'] .d-verdict-bad { color: var(--danger); }
+.d-verdict-unknown { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--ink); border: 1px dashed var(--muted); }
+.d-verdict-ok { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--ink); border: 1px solid var(--primary); }
+
+/* Shake on wrong */
+@keyframes d-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.d-shake { animation: d-shake 300ms ease 2; }
+
+/* Badge pop */
+@keyframes d-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.d-pop { animation: d-pop 350ms ease; }
+
+/* Confetti burst (CSS pieces) */
+@keyframes d-fall {
+  0% { transform: translateY(-6px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(46px) rotate(200deg); opacity: 0; }
+}
+.d-confetti span {
+  display: inline-block;
+  width: 8px;
+  height: 12px;
+  margin-right: 6px;
+  animation: d-fall 800ms ease-in forwards;
+}
+.d-confetti span:nth-child(3n) { background: var(--primary); }
+.d-confetti span:nth-child(3n+1) { background: var(--accent); }
+.d-confetti span:nth-child(3n+2) { background: var(--danger); }
+
+/* Skeleton shimmer */
+@keyframes d-shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+.d-skeleton { animation: d-shimmer 1.4s ease-in-out infinite; background: color-mix(in srgb, var(--muted) 25%, transparent); border-radius: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d-btn, .d-progress > div { transition: none; }
+  .d-shake, .d-pop, .d-confetti span, .d-skeleton { animation: none; }
+}
