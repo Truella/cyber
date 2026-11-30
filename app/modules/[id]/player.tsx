@@ -206,19 +206,9 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
       </div>
 
       {lessons.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Lessons">
-          {lessons.map((l, i) => (
-            <button
-              key={l.id}
-              role="tab"
-              aria-selected={i === lessonIdx}
-              onClick={() => { setLessonIdx(i); setBlockIdx(0); }}
-              className={`press min-h-[44px] shrink-0 rounded-xl border px-3 py-2 text-sm font-bold ${i === lessonIdx ? 'border-blue-700 bg-blue-700 text-white' : 'border-slate-300 bg-white text-slate-700'}`}
-            >
-              {i + 1}. {l.title}
-            </button>
-          ))}
-        </div>
+        <p className="mt-3 text-sm font-bold text-slate-500" aria-label={`Lesson ${lessonIdx + 1} of ${lessons.length}`}>
+          Part {lessonIdx + 1}: {lesson.title}
+        </p>
       )}
 
       <Card key={`${lesson.id}-${blockIdx}`} className="animate-rise mt-3 p-5">
