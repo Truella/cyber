@@ -85,7 +85,7 @@ export default function AssessmentPage() {
       <PageHeader
         kicker={mode === 'pre' ? 'Baseline check' : 'Final check'}
         title="Assessment"
-        lede="Five questions, one form each. Answer everything, then submit — results are scored for you."
+        lede="Five questions, one form each. Items are fictional simulations — answer everything, then submit."
       />
       <div className="mt-3 grid grid-cols-2 gap-2" role="tablist" aria-label="Test type">
         {(['pre', 'post'] as const).map((m) => (

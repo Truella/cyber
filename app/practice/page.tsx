@@ -29,7 +29,7 @@ export default function PracticePage() {
       <PageHeader
         kicker="Practice"
         title="Spot it in the wild"
-        lede="Realistic messages with instant feedback. No scores are shared — this is your training ground."
+        lede="Realistic messages with instant feedback. Everything here is a fictional training simulation — real units never send these exact messages."
       />
       {modules.map((m) => {
         const items = getPracticeScenarios(m.id);

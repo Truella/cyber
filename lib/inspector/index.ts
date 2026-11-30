@@ -14,7 +14,9 @@ import { deepSubdomains } from './rules/deepSubdomains';
 import { noHttps } from './rules/noHttps';
 import { onAllowlist } from './rules/onAllowlist';
 
-export const DEFAULT_OFFICIAL_DOMAINS = ['example.edu'];
+// Demo institution impersonated across the training examples.
+// The real allowlist is managed in Admin (official_domains table).
+export const DEFAULT_OFFICIAL_DOMAINS = ['lasu.edu.ng'];
 
 const RULES = [
   officialNameAsSubdomain,

@@ -69,7 +69,7 @@ for (const l of lessons) {
 }
 lines.push('');
 
-lines.push(`insert into public.official_domains (domain, notes) values ('example.edu', 'Demo placeholder - manage the real list in Admin') on conflict (domain) do nothing;`);
+lines.push(`insert into public.official_domains (domain, notes) values ('lasu.edu.ng', 'Demo institution impersonated in training examples - replace with the confirmed list via Admin') on conflict (domain) do nothing;`);
 lines.push('');
 
 for (const s of scenarios) {

@@ -6,7 +6,7 @@
     "title": "Phishing in one sentence",
     "minutes": 3,
     "blocks": [
-      { "heading": "The trick", "body": "Phishing is a lie dressed as a familiar message. The sender pretends to be the school, a bank, or a friend so you act without thinking." },
+      { "heading": "The trick", "body": "Phishing is a lie dressed as a familiar message. The sender pretends to be LASU, a bank, or a friend so you act without thinking." },
       { "heading": "Why students", "body": "In our survey, 72.3% saw WhatsApp lures and 56.4% got bank-impersonation calls. Attackers use school fees, grants, and airtime because students care about them." },
       { "heading": "Your habit", "body": "STOP (do not act under pressure). CHECK (the link, the sender, the claim). VERIFY (through a channel you find yourself)." }
     ]
@@ -19,7 +19,7 @@
     "minutes": 5,
     "blocks": [
       { "heading": "Cues", "body": "Trust (a known logo), authority (HOD, bank officer), urgency (account closes today), fear (account blocked), reward (N50,000 grant)." },
-      { "heading": "Example", "body": "A message says: School bursary approved N50,000 for you. Forward to 5 groups and click to claim. That is three cues at once: authority, reward, pressure to forward." }
+      { "heading": "Example", "body": "A message says: LASU bursary approved N50,000 for you. Forward to 5 groups and click to claim. That is three cues at once: authority, reward, pressure to forward." }
     ]
   },
   {
@@ -29,7 +29,7 @@
     "title": "The real domain",
     "minutes": 4,
     "blocks": [
-      { "heading": "Read from the right", "body": "In example.edu.account-check.com the real domain is account-check.com, not the school. The browser sends you to the rightmost registered domain." },
+      { "heading": "Read from the right", "body": "In lasu.edu.ng.account-check.com the real domain is account-check.com, not LASU. The browser sends you to the rightmost registered domain." },
       { "heading": "Try it", "body": "Paste any school link into the link inspector. It highlights the real domain and explains each red flag in plain language." }
     ]
   },
@@ -40,9 +40,9 @@
     "title": "Common link tricks",
     "minutes": 6,
     "blocks": [
-      { "heading": "Subdomain trick", "body": "example.edu is written as a subdomain of another site. The real owner is the site on the right." },
-      { "heading": "@ trick", "body": "In https://example.edu@evil.com everything before @ is a username. You go to evil.com." },
-      { "heading": "Look-alikes", "body": "example-portal.com and 1xample.edu.ng add or change letters. The official domain is exactly example.edu." },
+      { "heading": "Subdomain trick", "body": "lasu.edu.ng is written as a subdomain of another site. The real owner is the site on the right." },
+      { "heading": "@ trick", "body": "In https://lasu.edu.ng@evil.com everything before @ is a username. You go to evil.com." },
+      { "heading": "Look-alikes", "body": "lasu-portal.com and 1asu.edu.ng add or change letters. The official domain is exactly lasu.edu.ng." },
       { "heading": "Shorteners", "body": "bit.ly hides the destination. Ask the sender for the full link or type the official address yourself." }
     ]
   },
@@ -54,7 +54,7 @@
     "minutes": 5,
     "blocks": [
       { "heading": "The pattern", "body": "Unsolicited reward plus a task: pay a fee, forward to groups, or enter your login to claim. Only 31.7% of surveyed students chose to verify a fake N50,000 grant message." },
-      { "heading": "Check", "body": "Real bursaries are announced on example.edu and notice boards, not via forwarded WhatsApp messages with new domains." }
+      { "heading": "Check", "body": "Real bursaries are announced on lasu.edu.ng and notice boards, not via forwarded WhatsApp messages with new domains." }
     ]
   },
   {
