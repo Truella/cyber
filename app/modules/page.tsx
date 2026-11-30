@@ -96,16 +96,11 @@ export default async function ModulesPage() {
           <Link href="/" className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-500 hover:text-slate-900">
             <Icon icon={ArrowLeft01Icon} size={15} strokeWidth={2.4} /> Back to home
           </Link>
-          <div className="mt-3 flex items-start gap-3">
-            <div aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-700 text-xl font-black tracking-tight text-white">
-              PW
-            </div>
-            <div className="min-w-0">
-              <h1 className="text-xl font-extrabold leading-tight tracking-tight text-slate-900">Phishing Awareness</h1>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Spot real campus scams: fake portals, bursary lures, OTP calls and malicious links.
-              </p>
-            </div>
+          <div className="mt-3 min-w-0">
+            <h1 className="text-xl font-extrabold leading-tight tracking-tight text-slate-900">Phishing Awareness</h1>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Spot real campus scams: fake portals, bursary lures, OTP calls and malicious links.
+            </p>
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
             <p className="flex items-center gap-1.5 text-slate-600">
