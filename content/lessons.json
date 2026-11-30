@@ -3,66 +3,33 @@
     "id": "L-M1-1",
     "module": "M1",
     "order": 1,
-    "title": "Phishing in one sentence",
+    "title": "Phishing in plain language",
     "minutes": 3,
-    "blocks": [
-      {
-        "heading": "The trick",
-        "body": "Phishing is a lie dressed as a familiar message. The sender pretends to be LASU, a bank, or a friend so you act without thinking."
-      },
-      {
-        "heading": "Why students",
-        "body": "In our survey, 72.3% saw WhatsApp lures and 56.4% got bank-impersonation calls. Attackers use school fees, grants, and airtime because students care about them."
-      },
-      {
-        "heading": "Your habit",
-        "body": "STOP (do not act under pressure). CHECK (the link, the sender, the claim). VERIFY (through a channel you find yourself)."
-      }
-    ],
     "sources": [
-      {
-        "name": "CISA phishing guidance",
-        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
-        "reviewed": "2026-11-30",
-        "note": "Cited as reference; PDFs not directly readable in this environment"
-      },
-      {
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
-        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
-        "reviewed": "2026-11-30",
-        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
-      }
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "Start with a familiar situation", "body": "You receive a message that appears to come from a bank, delivery company, university office or friend. It asks you to confirm information, claim a benefit, pay a fee or open a link. The message may look ordinary. The important question is not only who it appears to come from, but what it is asking you to do and whether the request can be independently confirmed."},
+      {"type": "text", "heading": "What phishing means", "body": "Phishing is a deceptive attempt to obtain information, access or an action by pretending to be a person or organisation the recipient may trust. A phishing attempt can arrive through email, text message, messaging apps, social media, phone calls or a website. It may ask for a password, bank details, an OTP, a payment, a download or a sign-in."},
+      {"type": "text", "heading": "Social engineering", "body": "Social engineering is the broader use of manipulation to influence someone into revealing information, bypassing a safeguard or taking an action. Phishing is one common form. Attackers may exploit trust, familiarity, authority, urgency, fear, curiosity or the promise of a reward."}
     ]
   },
   {
     "id": "L-M1-2",
     "module": "M1",
     "order": 2,
-    "title": "Social engineering cues",
+    "title": "What attackers want, and your first response",
     "minutes": 5,
-    "blocks": [
-      {
-        "heading": "Cues",
-        "body": "Trust (a known logo), authority (HOD, bank officer), urgency (account closes today), fear (account blocked), reward (N50,000 grant)."
-      },
-      {
-        "heading": "Example",
-        "body": "A message says: LASU bursary approved N50,000 for you. Forward to 5 groups and click to claim. That is three cues at once: authority, reward, pressure to forward."
-      }
-    ],
     "sources": [
-      {
-        "name": "CISA phishing guidance",
-        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
-        "reviewed": "2026-11-30",
-        "note": "Cited as reference; PDFs not directly readable in this environment"
-      },
-      {
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
-        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
-        "reviewed": "2026-11-30",
-        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
-      }
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "What the attacker wants", "body": "The goal is not always to steal a password immediately. A message may try to make you transfer money, share a verification code, install an app, approve a login, disclose personal information or forward a message to other people."},
+      {"type": "text", "heading": "The first response", "body": "Use STOP, CHECK, VERIFY. Pause. Inspect what is being requested and where any link leads. Then contact the organisation or person using a channel you already know or independently locate — not the contact details supplied in the suspicious message."},
+      {"type": "text", "heading": "A grant lure, dissected", "body": "A WhatsApp message says you were selected for a student support grant of ₦50,000 if you submit details today and forward it to five classmates. It uses a familiar university context and a reward. Do not open the link or forward it. Check whether the grant is announced on an independently reached official channel."},
+      {"type": "checkpoint", "heading": "Check yourself", "question": "Which statement best describes phishing?", "options": ["Any message containing a link.", "A deceptive attempt to obtain information, access, money or an action by impersonating a trusted source.", "Only emails sent with spelling mistakes."], "answer": 1, "explanation": "A is too broad: legitimate messages can contain links. C is too narrow: phishing can be polished and can arrive through many channels. Phishing is defined by deception and the action or information being sought, not by one visual clue."}
     ]
   },
   {
@@ -71,35 +38,15 @@
     "order": 1,
     "title": "The real domain",
     "minutes": 4,
-    "blocks": [
-      {
-        "heading": "Read from the right",
-        "body": "In lasu.edu.ng.account-check.com the real domain is account-check.com, not LASU. The browser sends you to the rightmost registered domain."
-      },
-      {
-        "heading": "Try it",
-        "body": "Paste any school link into the link inspector. It highlights the real domain and explains each red flag in plain language."
-      }
-    ],
     "sources": [
-      {
-        "name": "CISA phishing guidance",
-        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
-        "reviewed": "2026-11-30",
-        "note": "Cited as reference; PDFs not directly readable in this environment"
-      },
-      {
-        "name": "Google Jigsaw Phishing Quiz",
-        "url": "https://phishingquiz.withgoogle.com/",
-        "reviewed": "2026-11-30",
-        "note": "Recognition-exercise design reference; app content is JS-rendered and was not re-read here"
-      },
-      {
-        "name": "OWASP Web Security materials",
-        "url": "https://owasp.org/",
-        "reviewed": "2026-11-30",
-        "note": "Technical depth reference for URLs and authentication"
-      }
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Google Jigsaw Phishing Quiz", "url": "https://phishingquiz.withgoogle.com/", "reviewed": "2026-11-30", "note": "Recognition-exercise design reference; app content is JS-rendered and was not re-read here"},
+      {"name": "OWASP web-security materials", "url": "https://owasp.org/", "reviewed": "2026-11-30", "note": "Technical depth reference for URLs and authentication"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "A link is an address, not a guarantee", "body": "A URL tells a browser where to go. The visible text in a message may differ from the actual destination. On a computer, hovering can reveal a destination; on a phone, use the app's link-preview or copy-link feature only when safe and available. Do not open a suspicious link just to inspect it."},
+      {"type": "text", "heading": "Read the hostname from right to left", "body": "In a hostname such as portal.example.com, the registered domain is example.com and portal is a subdomain. In lasu.edu.ng.account-check.com, the registered domain is account-check.com; lasu.edu.ng appears only as text to the left of it. A brand or institution name inside a longer hostname does not make that organisation the domain owner."},
+      {"type": "text", "heading": "Domain, subdomain and path", "body": "Consider https://portal.example.com/students/login. The scheme is https. The hostname is portal.example.com. The registered domain is example.com. The path is /students/login. The path is content on the host; it does not change who controls the domain."}
     ]
   },
   {
@@ -108,43 +55,16 @@
     "order": 2,
     "title": "Common link tricks",
     "minutes": 6,
-    "blocks": [
-      {
-        "heading": "Subdomain trick",
-        "body": "lasu.edu.ng is written as a subdomain of another site. The real owner is the site on the right."
-      },
-      {
-        "heading": "@ trick",
-        "body": "In https://lasu.edu.ng@evil.com everything before @ is a username. You go to evil.com."
-      },
-      {
-        "heading": "Look-alikes",
-        "body": "lasu-portal.com and 1asu.edu.ng add or change letters. The official domain is exactly lasu.edu.ng."
-      },
-      {
-        "heading": "Shorteners",
-        "body": "bit.ly hides the destination. Ask the sender for the full link or type the official address yourself."
-      }
-    ],
     "sources": [
-      {
-        "name": "CISA phishing guidance",
-        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
-        "reviewed": "2026-11-30",
-        "note": "Cited as reference; PDFs not directly readable in this environment"
-      },
-      {
-        "name": "Google Jigsaw Phishing Quiz",
-        "url": "https://phishingquiz.withgoogle.com/",
-        "reviewed": "2026-11-30",
-        "note": "Recognition-exercise design reference; app content is JS-rendered and was not re-read here"
-      },
-      {
-        "name": "OWASP Web Security materials",
-        "url": "https://owasp.org/",
-        "reviewed": "2026-11-30",
-        "note": "Technical depth reference for URLs and authentication"
-      }
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Google Jigsaw Phishing Quiz", "url": "https://phishingquiz.withgoogle.com/", "reviewed": "2026-11-30", "note": "Recognition-exercise design reference; app content is JS-rendered and was not re-read here"},
+      {"name": "OWASP web-security materials", "url": "https://owasp.org/", "reviewed": "2026-11-30", "note": "Technical depth reference for URLs and authentication"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "HTTPS is not a trust badge", "body": "HTTPS encrypts the connection between the browser and the website. It does not prove that the website is honest, officially affiliated with a brand, or safe to enter credentials into. A phishing website can also use HTTPS."},
+      {"type": "text", "heading": "Other structures to notice", "body": "Be cautious with unexpected URL shorteners, misspelled or look-alike names, IP-address hosts, confusing extra subdomains, and URLs containing user information before an @ symbol. Internationalised domain names can use characters that resemble Latin letters. These are inspection cues, not proof by themselves."},
+      {"type": "text", "heading": "Use the inspector carefully", "body": "Our inspector parses the URL locally with deterministic static parsing, displays the hostname and registered domain, and explains structural red flags. It never fetches the submitted page. Its result is not a malware scan, reputation check or safety guarantee."},
+      {"type": "checkpoint", "heading": "Check yourself", "question": "In https://lasu.edu.ng.account-check.com/login, what is the registered domain?", "options": ["lasu.edu.ng", "account-check.com", "/login"], "answer": 1, "explanation": "The hostname ends in account-check.com. The text lasu.edu.ng is a subdomain label controlled within that hostname, not proof of a LASU-controlled domain. /login is a path. HTTPS only describes the connection encryption; it does not establish legitimacy."}
     ]
   },
   {
@@ -153,29 +73,14 @@
     "order": 1,
     "title": "Grants and giveaways",
     "minutes": 5,
-    "blocks": [
-      {
-        "heading": "The pattern",
-        "body": "Unsolicited reward plus a task: pay a fee, forward to groups, or enter your login to claim. Only 31.7% of surveyed students chose to verify a fake N50,000 grant message."
-      },
-      {
-        "heading": "Check",
-        "body": "Real bursaries are announced on lasu.edu.ng and notice boards, not via forwarded WhatsApp messages with new domains."
-      }
-    ],
     "sources": [
-      {
-        "name": "CISA phishing guidance",
-        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
-        "reviewed": "2026-11-30",
-        "note": "Cited as reference; PDFs not directly readable in this environment"
-      },
-      {
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
-        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
-        "reviewed": "2026-11-30",
-        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
-      }
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "Why verification matters", "body": "A suspicious message can be false, but the subject it mentions may be real. A grant, timetable, payment or account notice could exist independently of the message. The safest approach is to verify the claim through a channel that does not depend on the message."},
+      {"type": "text", "heading": "What independent means", "body": "Do not use the phone number, email address, link or QR code provided in the message as your only route to confirmation. Instead, open the organisation's known app, type a trusted website address yourself, use a previously saved contact, or ask the person through a separate conversation you already use."},
+      {"type": "text", "heading": "Verify the request, not just the sender name", "body": "Ask: is this request expected? Is this the normal process? Is the amount, deadline or action consistent with what the organisation normally communicates? Does an independently reached official source confirm it?"}
     ]
   },
   {
@@ -184,25 +89,142 @@
     "order": 2,
     "title": "Verify before you trust",
     "minutes": 5,
-    "blocks": [
-      {
-        "heading": "Verify",
-        "body": "Call the unit with a number from the official site, or visit the office. Never use the phone number inside the suspicious message."
-      }
-    ],
     "sources": [
-      {
-        "name": "CISA phishing guidance",
-        "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf",
-        "reviewed": "2026-11-30",
-        "note": "Cited as reference; PDFs not directly readable in this environment"
-      },
-      {
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
-        "url": "https://skillsforall.com/course/introduction-to-cybersecurity",
-        "reviewed": "2026-11-30",
-        "note": "Existence and free 6-hour awareness format confirmed via NIST catalogue entry; course text not re-read here"
-      }
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "When the message appears to come from someone you know", "body": "A familiar account can be compromised or impersonated. Contact the person using a different, previously known channel. Do not rely on the same account that sent the unusual request."},
+      {"type": "text", "heading": "What to do after checking", "body": "If the request is confirmed through a trusted channel, continue through that channel rather than the message link. If it cannot be confirmed, do not share information, send money or forward it. Report it through the messaging platform or the organisation's published reporting route where available. A classmate forwarding a grant message plus social proof ('several people registered already') still needs independent checking."},
+      {"type": "checkpoint", "heading": "Check yourself", "question": "A message claims your account will be suspended unless you call the number in the message. What is the safest verification step?", "options": ["Call the supplied number and ask if the warning is real.", "Reply and ask the sender to prove their identity.", "Contact the organisation using a number or website you independently know is genuine."], "answer": 2, "explanation": "The supplied number and reply channel are controlled by the sender and may connect you to the impersonator. Independent verification uses a separate trusted route."}
+    ]
+  },
+  {
+    "id": "L-M4-1",
+    "module": "M4",
+    "order": 1,
+    "title": "How pressure works",
+    "minutes": 4,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "The pressure is part of the message", "body": "A phishing message often tries to shape how quickly you respond. The sender may claim to be a bank, administrator, lecturer, support agent or friend. It may say your account will be closed, a payment will be reversed, a grant will expire or a parcel cannot be delivered."},
+      {"type": "text", "heading": "Common pressure cues", "body": "Authority: 'This is the account security team.' Urgency: 'Act in 10 minutes.' Fear: 'Your account will be permanently disabled.' Curiosity: 'See who viewed your profile.' Familiarity: using a known name, class or recent event. Reward: 'You have been selected for a cash benefit.'"},
+      {"type": "text", "heading": "Why these cues work", "body": "When a message creates fear, excitement or time pressure, it can make immediate action feel more important than checking. The cue itself does not prove fraud, but it is a reason to slow down and examine the request."}
+    ]
+  },
+  {
+    "id": "L-M4-2",
+    "module": "M4",
+    "order": 2,
+    "title": "Replace urgency with a routine",
+    "minutes": 4,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "Replace urgency with a routine", "body": "STOP: do not act just because the message says time is running out. CHECK: inspect what it asks you to do and whether the channel and destination make sense. VERIFY: contact the organisation or person independently."},
+      {"type": "text", "heading": "Do not overcorrect", "body": "Legitimate organisations sometimes send urgent notices. Urgency alone does not prove phishing. The decision should come from the combined evidence and independent confirmation, not one word or emotion. An email saying your mailbox will be deleted in 15 minutes is designed to rush a sign-in — open the service from a saved bookmark instead."},
+      {"type": "checkpoint", "heading": "Check yourself", "question": "Which is the safest interpretation of an urgent deadline in an unexpected message?", "options": ["It proves the message is fraudulent.", "It is a pressure cue; pause and verify the request independently.", "It means you should act quickly and investigate afterwards."], "answer": 1, "explanation": "Urgency can appear in both legitimate and fraudulent communications. Treat it as a reason to slow down and verify, not as a standalone verdict."}
+    ]
+  },
+  {
+    "id": "L-M5-1",
+    "module": "M5",
+    "order": 1,
+    "title": "Calls, OTPs and impersonation",
+    "minutes": 3,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "FTC — How To Recognize and Avoid Phishing Scams", "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams", "reviewed": "2026-11-30", "note": "Read in full; covers MFA categories, verification and reporting flows"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "What an OTP does", "body": "A one-time password or verification code is used to confirm a sign-in, transaction or account action. It is intended for the account holder to enter into the service's legitimate flow. If you give a code to someone who contacts you, that person may be able to complete the action the code was designed to approve."},
+      {"type": "text", "heading": "How vishing works", "body": "Voice phishing, often called vishing, uses a phone call or voice message to impersonate a bank, service provider, support desk, government office or someone you know. The caller may sound confident, know some personal details or claim there is an urgent problem."},
+      {"type": "text", "heading": "The non-disclosure rule", "body": "Do not read out an OTP, PIN, password or recovery code to a caller or send it in chat. Treat an unexpected request for a code as a serious warning. Do not approve a login prompt you did not initiate."}
+    ]
+  },
+  {
+    "id": "L-M5-2",
+    "module": "M5",
+    "order": 2,
+    "title": "The independent callback routine",
+    "minutes": 2,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "FTC — How To Recognize and Avoid Phishing Scams", "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams", "reviewed": "2026-11-30", "note": "Read in full; covers MFA categories, verification and reporting flows"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "The independent callback routine", "body": "End the unexpected call. Find the organisation's contact number independently, such as from its official app, a bank card or a previously verified website. Call that number yourself and ask whether the issue is real. Do not redial a number supplied by the caller."},
+      {"type": "text", "heading": "If you already shared a code", "body": "Contact the relevant service or financial institution immediately through a trusted channel. Ask them to secure the account or transaction. Change affected credentials through the genuine service, review recent activity and follow the provider's recovery instructions."},
+      {"type": "checkpoint", "heading": "Check yourself", "question": "A caller says they need the OTP sent to your phone to stop a fraudulent transaction. What should you do?", "options": ["Read the OTP because the caller says they are protecting you.", "Share only the first three digits.", "Do not disclose it; end the call and contact the bank independently."], "answer": 2, "explanation": "An OTP can authorise an action. A caller's claim of being a security agent does not make it safe to disclose. Sharing only part of a code is not a safe compromise."}
+    ]
+  },
+  {
+    "id": "L-M6-1",
+    "module": "M6",
+    "order": 1,
+    "title": "Passwords that don't repeat",
+    "minutes": 4,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "FTC — How To Recognize and Avoid Phishing Scams", "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams", "reviewed": "2026-11-30", "note": "Read in full; covers MFA categories, verification and reporting flows"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "One password should not unlock everything", "body": "If you reuse a password and one service is compromised, an attacker may try the same password on your other accounts. Use a different password for each important account, especially email, financial services and social accounts."},
+      {"type": "text", "heading": "Password managers", "body": "A password manager stores and helps generate unique passwords, reducing the need to remember each one. Protect the password manager with a strong master password and available multi-factor protection. Use a reputable manager and secure its recovery method."},
+      {"type": "text", "heading": "Multi-factor authentication", "body": "MFA adds another proof of identity beyond the password, such as an authenticator-app code, a security key or an approval prompt. It can reduce the risk from a stolen password. Prefer phishing-resistant methods such as passkeys or security keys where supported; otherwise use the strongest practical option offered by the service."}
+    ]
+  },
+  {
+    "id": "L-M6-2",
+    "module": "M6",
+    "order": 2,
+    "title": "Prompts, activity and recovery",
+    "minutes": 4,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "FTC — How To Recognize and Avoid Phishing Scams", "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams", "reviewed": "2026-11-30", "note": "Read in full; covers MFA categories, verification and reporting flows"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "Be careful with approval prompts", "body": "Do not approve a sign-in request you did not initiate. Repeated unexpected prompts may indicate someone is trying to access your account. Deny the request and review account security."},
+      {"type": "text", "heading": "Review activity and recovery options", "body": "Periodically check recent sign-ins, devices, active sessions and recovery email/phone details. If you see activity you do not recognise, use the provider's account-security process, change the password from the genuine site, sign out unfamiliar sessions where possible and secure your recovery channels."},
+      {"type": "text", "heading": "Protect the email account first", "body": "Your email account may be used to reset other accounts. Give it a unique password, enable MFA and keep its recovery options current. Avoid sharing recovery codes or storing them in an exposed place."},
+      {"type": "checkpoint", "heading": "Check yourself", "question": "Why should important accounts have unique passwords?", "options": ["A unique password makes phishing impossible.", "It limits the chance that a password exposed on one service can unlock another account.", "It means MFA is no longer useful."], "answer": 1, "explanation": "Unique passwords reduce password-reuse risk, but they do not prevent phishing or every form of account compromise. MFA remains an important additional layer."}
+    ]
+  },
+  {
+    "id": "L-M7-1",
+    "module": "M7",
+    "order": 1,
+    "title": "Judging, not just suspecting",
+    "minutes": 5,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "Your goal is accurate judgement", "body": "A good security habit is not to label every unexpected message as a scam. Some legitimate messages contain links, deadlines or institutional language. Look at context, sender, destination, requested action and whether the request can be confirmed independently."},
+      {"type": "text", "heading": "A practical decision sequence", "body": "Ask: was I expecting this? Does the sender address or account make sense? What is being requested? Does the destination match the claimed organisation? Is there pressure to disclose a secret, pay unexpectedly or bypass a normal process? Can I confirm it through a separate trusted channel?"}
+    ]
+  },
+  {
+    "id": "L-M7-2",
+    "module": "M7",
+    "order": 2,
+    "title": "Choose an action, learn from evidence",
+    "minutes": 5,
+    "sources": [
+      {"name": "CISA phishing guidance", "url": "https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf", "reviewed": "2026-11-30", "note": "Cited as reference; PDFs not directly readable in this environment"},
+      {"name": "Cisco Networking Academy — Introduction to Cybersecurity", "url": "https://skillsforall.com/course/introduction-to-cybersecurity", "reviewed": "2026-11-30", "note": "Existence and free format confirmed via NIST catalogue entry"}
+    ],
+    "blocks": [
+      {"type": "text", "heading": "Choose an action, not just a label", "body": "Possible actions include proceed through a known official channel, verify independently, report as suspicious, or do nothing until more information is available. If a message is legitimate but the link is unexpected, navigate to the service independently rather than using the link."},
+      {"type": "text", "heading": "Learn from the evidence", "body": "After each choice, show which details supported it and which details were not decisive. For example, a professional logo is weak evidence; a matching known sender and independently confirmed notice are stronger evidence. Try three mini-cases in practice: a timetable email on a known list with no credential request, a cash-reward message with a shortened link, and a classmate urgently asking for money to a new account while saying not to call."},
+      {"type": "checkpoint", "heading": "Check yourself", "question": "Which item is the strongest reason to classify a timetable notice as likely legitimate?", "options": ["It contains a logo.", "The timetable is independently visible after opening the known portal, and the message does not request sensitive information.", "It arrived during the school week."], "answer": 1, "explanation": "A logo can be copied and timing is weak evidence. Independent confirmation through a known portal is stronger. This exercise deliberately includes a legitimate notice so learners do not equate every link or institutional message with phishing."}
     ]
   }
 ]

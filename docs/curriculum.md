@@ -61,7 +61,11 @@ Rule: every lesson records `sources[]` (name + review date). No lesson text
 asserts a security fact without a source entry. (Schema extension below.)
 Implemented: `sources[]` is required by `LessonSchema`, stored in
 `lessons.sources` (migration 0004), and registered in `docs/sources.md` with
-per-source verification status.
+per-source verification status. Lesson bodies for M1–M7 rewritten from course
+pack v1.0 (`docs/anti_phishing_course_pack_M1-M8.md`); pack checkpoint items
+render as interactive `checkpoint` blocks in the lesson player. Pack scenario
+patterns SC-05/SC-06 added as S-M3-009/S-M7-005; SC-07/SC-08 remain lesson
+moments (covered by M6/M4 drills).
 
 ## Interaction catalog
 

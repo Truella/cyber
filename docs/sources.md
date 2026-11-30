@@ -20,16 +20,34 @@ this environment (no live web search; single-page fetch only; no PDF support).
 
 | Lesson | Sources |
 |---|---|
-| L-M1-1 Phishing in one sentence | S2, S1 |
-| L-M1-2 Social engineering cues | S2, S1 |
+| L-M1-1 Phishing in plain language | S2, S1 |
+| L-M1-2 What attackers want, first response | S2, S1 |
 | L-M2-1 The real domain | S2, S4, S5 |
 | L-M2-2 Common link tricks | S2, S4, S5 |
 | L-M3-1 Grants and giveaways | S2, S1 |
 | L-M3-2 Verify before you trust | S2, S1 |
+| L-M4-1 How pressure works | S2, S1 |
+| L-M4-2 Replace urgency with a routine | S2, S1 |
+| L-M5-1 Calls, OTPs and impersonation | S2, FTC |
+| L-M5-2 The independent callback routine | S2, FTC |
+| L-M6-1 Passwords that don't repeat | S2, FTC |
+| L-M6-2 Prompts, activity and recovery | S2, FTC |
+| L-M7-1 Judging, not just suspecting | S2, S1 |
+| L-M7-2 Choose an action, learn from evidence | S2, S1 |
+
+Pack tag crosswalk (course pack v1.0 tags lessons `[S1]`–`[S7]`; the pack file
+contains no key for these tags — mapping below is the editor's provisional
+resolution, to confirm against the pack's source register when available):
+pack-S1 = S1 Cisco, pack-S2 = S2 CISA, pack-S4 on M2 = S4 Jigsaw.
+Pack-S3 (M1/M3/M7/M8) reads as general background (mapped to S1/S2).
+Pack-S5 (M4), pack-S6 (M5), pack-S7 (M6) have no confirmed identity yet —
+those lessons carry the nearest verified references instead (FTC page, read
+in full, for the OTP/MFA-heavy M5–M6), and the tags stay flagged here until
+the key arrives.
 
 ## Maintenance
 
 Re-review sources when lessons change or every 6 months, whichever comes first.
 Update the `reviewed` date in `lessons.json` and rebuild the seed
-(`npm run build:seed`). M4–M7 lessons are backlog: each new lesson must ship
-with its own `sources[]` entry or content validation fails.
+(`npm run build:seed`). Every lesson must ship with its own `sources[]`
+entry or content validation fails.

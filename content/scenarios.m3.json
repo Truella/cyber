@@ -311,5 +311,44 @@
     ],
     "red_flags": [],
     "explanation": "Nothing here resembles a lure: no prize, no link, no fee, no login request. You can still confirm on the departmental notice board, but the message itself shows no warning signs."
+  },
+  {
+    "id": "S-M3-009",
+    "module": "M3",
+    "channel": "sms",
+    "difficulty": 2,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "sender": "Unknown",
+      "message": "POST: Your parcel is held at the depot. Pay N2,500 clearance fee here within 24hrs or it will be returned: http://swift-clearance-ng.com/pay"
+    },
+    "question": "You were not expecting a parcel. What is the safest response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pay the fee quickly so the parcel is not returned.",
+        "correct": false,
+        "feedback": "Unexpected fee links harvest card details. Couriers do not demand payment through random links."
+      },
+      {
+        "id": "b",
+        "text": "Ignore the link; track the parcel through the courier's known app or site.",
+        "correct": true,
+        "feedback": "Correct. You refused an unexpected payment demand and chose the courier's own channel, which you find yourself."
+      },
+      {
+        "id": "c",
+        "text": "Reply to the sender asking for proof it is real.",
+        "correct": false,
+        "feedback": "Replying confirms your number is active and keeps you talking to the attacker."
+      }
+    ],
+    "red_flags": [
+      "unexpected fee request and link",
+      "sender identity unclear",
+      "24-hour pressure"
+    ],
+    "explanation": "Delivery-fee lures combine an unexpected charge with a link and a deadline. Check deliveries through the courier app or site you already use, never through the message link."
   }
 ]

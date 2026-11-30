@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft01Icon, ArrowRight01Icon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
-import type { Lesson } from '@/lib/content';
+import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
+import type { CheckpointBlock as Checkpoint, Lesson } from '@/lib/content';
 import { addXP } from '@/lib/xp';
 import { Icon } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
@@ -12,6 +12,51 @@ import { Confetti } from '@/components/ui/Confetti';
 
 function localKey(lessonId: string) {
   return `phishwise:lesson:${lessonId}`;
+}
+
+function CheckpointBlock({ block }: { block: Checkpoint }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const correct = picked !== null && picked === block.answer;
+  return (
+    <div className="mt-3">
+      <p className="text-[15px] font-bold leading-7 text-slate-900">{block.question}</p>
+      <div className="mt-2 flex flex-col gap-2" role="group" aria-label="Checkpoint options">
+        {block.options.map((o, i) => {
+          const selected = picked === i;
+          const revealed = picked !== null;
+          return (
+            <button
+              key={i}
+              onClick={() => setPicked(i)}
+              aria-pressed={selected}
+              className={`press flex min-h-[48px] items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-sm font-semibold ${
+                revealed && i === block.answer
+                  ? 'border-emerald-600 bg-emerald-50 text-emerald-900'
+                  : revealed && selected
+                    ? 'animate-shake border-red-500 bg-red-50 text-red-900'
+                    : selected
+                      ? 'border-blue-700 bg-blue-50 text-slate-900'
+                      : 'border-slate-200 bg-white text-slate-800'
+              }`}
+            >
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-extrabold text-slate-600">
+                {String.fromCharCode(65 + i)}
+              </span>
+              <span className="flex-1">{o}</span>
+              {revealed && i === block.answer && <Icon icon={CheckmarkCircle02Icon} size={18} strokeWidth={2.4} className="text-emerald-700" />}
+              {revealed && selected && i !== block.answer && <Icon icon={Cancel01Icon} size={18} strokeWidth={2.4} className="text-red-700" />}
+            </button>
+          );
+        })}
+      </div>
+      {picked !== null && (
+        <p className={`animate-rise mt-2 rounded-xl px-3 py-2 text-sm leading-6 ${correct ? 'bg-emerald-50 text-emerald-900 ring-1 ring-inset ring-emerald-200' : 'bg-amber-50 text-amber-900 ring-1 ring-inset ring-amber-200'}`} role="status">
+          <span className="font-extrabold">{correct ? 'Correct. ' : 'Not quite. '}</span>
+          {block.explanation}
+        </p>
+      )}
+    </div>
+  );
 }
 
 export default function Player({ moduleId, lessons }: { moduleId: string; lessons: Lesson[] }) {
@@ -163,7 +208,11 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
       <Card key={`${lesson.id}-${blockIdx}`} className="animate-rise mt-3 p-5">
         <p className="text-xs font-bold text-slate-500">Part {blockIdx + 1} of {lesson.blocks.length}</p>
         <h2 className="mt-1 text-xl font-extrabold text-slate-900">{block.heading}</h2>
-        <p className="mt-2 text-[15px] leading-7 text-slate-700">{block.body}</p>
+        {block.type === 'checkpoint' ? (
+          <CheckpointBlock key={block.question} block={block} />
+        ) : (
+          <p className="mt-2 text-[15px] leading-7 text-slate-700">{block.body}</p>
+        )}
       </Card>
 
       <div className="mt-3 grid grid-cols-2 gap-2">

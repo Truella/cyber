@@ -35,7 +35,11 @@
         "feedback": "No. Forwarding spreads the trap. Warn classmates without sharing the link, and report the number."
       }
     ],
-    "red_flags": ["urgency and threat of blocking", "password request on WhatsApp", "unofficial domain lasu-portal-verify.com"],
+    "red_flags": [
+      "urgency and threat of blocking",
+      "password request on WhatsApp",
+      "unofficial domain lasu-portal-verify.com"
+    ],
     "explanation": "Phishing is a trick message that pretends to be from a trusted office to steal your details. Pressure, a password request, and an unofficial link together mean you should stop, ignore it, and confirm through the known LASU office."
   },
   {
@@ -72,7 +76,11 @@
         "feedback": "No. Sender names on SMS can be faked, and a shortened link hides the real destination."
       }
     ],
-    "red_flags": ["unexpected prize", "advance fee request", "shortened link hiding destination"],
+    "red_flags": [
+      "unexpected prize",
+      "advance fee request",
+      "shortened link hiding destination"
+    ],
     "explanation": "Social engineering pushes emotions like excitement or greed to make you act fast. A prize you never entered, plus a fee, plus an unclear link, points to fraud. Delete the message and tell a friend not to click."
   },
   {
@@ -111,7 +119,11 @@
         "feedback": "No. Do not negotiate with the caller. Any continued conversation keeps you under pressure."
       }
     ],
-    "red_flags": ["impersonates bank fraud desk", "creates panic with 10-minute threat", "asks for OTP"],
+    "red_flags": [
+      "impersonates bank fraud desk",
+      "creates panic with 10-minute threat",
+      "asks for OTP"
+    ],
     "explanation": "This is a bank-impersonation call. Callers who demand an OTP want to approve a transaction from your account. End the call at once and contact the bank only through its official line or branch."
   },
   {
@@ -191,7 +203,12 @@
         "feedback": "No. Never send passwords by email reply; criminals read those replies."
       }
     ],
-    "red_flags": ["sender domain lasu-password-reset.com", "official name as subdomain of another domain", "urgency: lose access in 24 hours", "tells you to bypass password manager"],
+    "red_flags": [
+      "sender domain lasu-password-reset.com",
+      "official name as subdomain of another domain",
+      "urgency: lose access in 24 hours",
+      "tells you to bypass password manager"
+    ],
     "explanation": "The registered domain is password-reset.com, not the LASU domain, and pressure plus a request to skip good habits reveals the trap. For lock-down, always navigate to the known official site and review logins there."
   },
   {
@@ -268,7 +285,12 @@
         "feedback": "No. Sharing receipts exposes another student's details and does not secure any space."
       }
     ],
-    "red_flags": ["sender domain lasu-fees.com, not lasu.edu.ng", "payment to personal account", "midnight deadline pressure", "asks for ATM PIN"],
+    "red_flags": [
+      "sender domain lasu-fees.com, not lasu.edu.ng",
+      "payment to personal account",
+      "midnight deadline pressure",
+      "asks for ATM PIN"
+    ],
     "explanation": "Official charges are published on the LASU portal and paid through approved channels, never into a personal account. The mismatched domain plus payment pressure and a PIN request mark this as fraud."
   },
   {
@@ -306,7 +328,11 @@
         "feedback": "No. Never request or share PINs; verify identity through a channel you already trust."
       }
     ],
-    "red_flags": ["new number claiming to be a known contact", "emotional urgency", "payment to unfamiliar Opay account"],
+    "red_flags": [
+      "new number claiming to be a known contact",
+      "emotional urgency",
+      "payment to unfamiliar Opay account"
+    ],
     "explanation": "Contact impersonation is common: a stranger borrows a familiar name and photo, then adds an emergency. Break the spell by calling the known number or asking Ada face to face in the faculty before any transfer."
   },
   {
@@ -384,5 +410,48 @@
     ],
     "red_flags": [],
     "explanation": "Parsing the URL gives host lasu.edu.ng over HTTPS, and that registered domain appears on the official-domain allowlist with no userinfo or look-alike tricks. For final assurance, type the address from the admission letter yourself."
+  },
+  {
+    "id": "S-M7-005",
+    "module": "M7",
+    "channel": "whatsapp",
+    "difficulty": 3,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "sender": "Adaeze (usual account)",
+      "messages": [
+        "Adaeze: Hey! Please help me out \ud83d\ude4f",
+        "Adaeze: Send N15,000 to GTB 0123456789 (Emeka O.) for me, I will pay you back tonight.",
+        "Adaeze: Do it now please, and please don't call me, I am in a meeting."
+      ]
+    },
+    "question": "This comes from a familiar account but asks for money to a new account and says not to call. What do you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send it \u2014 it is her usual account, so it must be her.",
+        "correct": false,
+        "feedback": "Familiar accounts get compromised or impersonated. The new account plus 'do not call' is the classic takeover pattern."
+      },
+      {
+        "id": "b",
+        "text": "Contact her through a different known channel (call her number, ask in person) before sending anything.",
+        "correct": true,
+        "feedback": "Correct. A separate trusted channel defeats both compromise and impersonation. Never let the suspicious thread be your only verification."
+      },
+      {
+        "id": "c",
+        "text": "Send half now and the rest after she confirms.",
+        "correct": false,
+        "feedback": "Partial payment still sends money to an attacker's account. Verify first, always through another channel."
+      }
+    ],
+    "red_flags": [
+      "urgent transfer to a new account",
+      "discourages calling",
+      "unusual request from familiar contact"
+    ],
+    "explanation": "Compromised-contact scams borrow trust. The tells are a new destination for money plus pressure not to verify. Confirm through another known channel before any transfer."
   }
 ]

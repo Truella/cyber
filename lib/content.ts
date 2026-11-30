@@ -9,10 +9,22 @@ export interface Module {
   published: boolean;
 }
 
-export interface LessonBlock {
+export interface TextBlock {
+  type?: 'text';
   heading: string;
   body: string;
 }
+
+export interface CheckpointBlock {
+  type: 'checkpoint';
+  heading: string;
+  question: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+export type LessonBlock = TextBlock | CheckpointBlock;
 
 export interface LessonSource {
   name: string;

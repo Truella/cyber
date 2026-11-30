@@ -40,10 +40,22 @@ export const SourceSchema = z.object({
   note: z.string().max(200).optional(),
 });
 
-export const LessonBlockSchema = z.object({
+export const TextBlockSchema = z.object({
+  type: z.literal('text').optional(),
   heading: z.string().min(1).max(120),
   body: z.string().min(1).max(2000),
 });
+
+export const CheckpointBlockSchema = z.object({
+  type: z.literal('checkpoint'),
+  heading: z.string().min(1).max(120),
+  question: z.string().min(1).max(300),
+  options: z.array(z.string().min(1).max(300)).min(2).max(4),
+  answer: z.number().int().min(0).max(3),
+  explanation: z.string().min(1).max(600),
+});
+
+export const LessonBlockSchema = z.union([TextBlockSchema, CheckpointBlockSchema]);
 
 export const LessonSchema = z.object({
   id: z.string().min(1),
