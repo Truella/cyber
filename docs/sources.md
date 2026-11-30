@@ -1,49 +1,32 @@
-# Content Source Register
+# Source Register
 
 Rule (from `docs/curriculum.md`): no lesson asserts a security fact without a
-source entry. Each lesson in `content/lessons.json` carries `sources[]` with a
-name, URL, and review date. Sources below are what each entry was checked
-against on 2026-11-30 — including what could and could not be verified from
-this environment (no live web search; single-page fetch only; no PDF support).
+source entry. Keys below are exactly the course pack v1.0 register
+(`docs/anti_phishing_course_pack_M1-M8.md`); nothing is renamed or reassigned.
+Jigsaw and OWASP appeared in an earlier provisional mapping and were removed —
+neither is in the pack register.
 
-## References
-
-| # | Source | Used for | URL | Verification status 2026-11-30 |
+| Key | Source | Used for | URL | Verification status 2026-11-30 |
 |---|---|---|---|---|
-| S1 | Cisco Networking Academy, Introduction to Cybersecurity (free ~6h awareness course, Skills for All) | Fundamentals, sequencing (M1, M3) | https://skillsforall.com/course/introduction-to-cybersecurity | Existence + free format confirmed via NIST catalogue entry below; course text not re-read here |
-| S2 | CISA phishing guidance (general-security postcard + joint phishing guidance) | Phishing indicators, links, passwords, MFA, reporting (all lessons) | https://www.cisa.gov/sites/default/files/2024-02/Update%20to%20Phishing%20General%20Security%20Postcard_01.01.2024.pdf · https://www.ic3.gov/CSA/2023/231018.pdf | Cited as reference; PDFs are not readable from this environment, full text not re-verified |
-| S3 | NIST NICE free/low-cost learning catalogue | Discovering further materials; corroborated S1 | https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content | Fetched and read in full; lists S1, educator resources, awareness training |
-| S4 | Google Jigsaw Phishing Quiz | Recognition-exercise design (M2) | https://phishingquiz.withgoogle.com/ | Cited; app is JS-rendered, content not re-read here |
-| S5 | OWASP web-security materials | URL/auth technical depth (M2) | https://owasp.org/ | Cited as reference; deep pages not re-read here |
+| S1 | Google — Avoid & report phishing emails | Phishing definition, impersonation, urgency lures, sender checks, hover-to-inspect, reporting (all modules) | https://support.google.com/mail/answer/8253?hl=en | Read in full |
+| S2 | Cisco Networking Academy — Introduction to Cybersecurity | Fundamentals, sequencing (all modules) | https://www.netacad.com/courses/introduction-to-cybersecurity | Existence and free format confirmed via NIST catalogue entry; course text not re-read here |
+| S3 | NIST NICE — Free and Low-Cost Online Cybersecurity Learning Content | Catalogue/disco­very reference (M1, M3, M7) | https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content | Read in full |
+| S4 | LASU project report, Chapters 1–4 (internal research source) | Findings, scope, module sequence (M2) | No external URL | Held project-side; figures quoted (77.2/34.7/31.7%) come from its Phase 1 sample |
+| S5 | FTC — How To Recognize and Avoid Phishing Scams | Lure patterns, MFA categories, verify/respond flows, reporting (M4) | https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams | Read in full |
+| S6 | Google — Turn on 2-Step Verification | Second-step options, phishing-resistant keys, never-share-codes rule (M5) | https://support.google.com/accounts/answer/185839 | Read in full |
+| S7 | CISA Secure Our World tip sheet | Account protection basics (M6) | https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf | PDF not readable in this environment; cited as reference |
 
-## Per-lesson mapping
+## Per-lesson mapping (matches pack tags)
 
 | Lesson | Sources |
 |---|---|
-| L-M1-1 Phishing in plain language | S2, S1 |
-| L-M1-2 What attackers want, first response | S2, S1 |
-| L-M2-1 The real domain | S2, S4, S5 |
-| L-M2-2 Common link tricks | S2, S4, S5 |
-| L-M3-1 Grants and giveaways | S2, S1 |
-| L-M3-2 Verify before you trust | S2, S1 |
-| L-M4-1 How pressure works | S2, S1 |
-| L-M4-2 Replace urgency with a routine | S2, S1 |
-| L-M5-1 Calls, OTPs and impersonation | S2, FTC |
-| L-M5-2 The independent callback routine | S2, FTC |
-| L-M6-1 Passwords that don't repeat | S2, FTC |
-| L-M6-2 Prompts, activity and recovery | S2, FTC |
-| L-M7-1 Judging, not just suspecting | S2, S1 |
-| L-M7-2 Choose an action, learn from evidence | S2, S1 |
-
-Pack tag crosswalk (course pack v1.0 tags lessons `[S1]`–`[S7]`; the pack file
-contains no key for these tags — mapping below is the editor's provisional
-resolution, to confirm against the pack's source register when available):
-pack-S1 = S1 Cisco, pack-S2 = S2 CISA, pack-S4 on M2 = S4 Jigsaw.
-Pack-S3 (M1/M3/M7/M8) reads as general background (mapped to S1/S2).
-Pack-S5 (M4), pack-S6 (M5), pack-S7 (M6) have no confirmed identity yet —
-those lessons carry the nearest verified references instead (FTC page, read
-in full, for the OTP/MFA-heavy M5–M6), and the tags stay flagged here until
-the key arrives.
+| L-M1-1, L-M1-2 | S1, S2, S3 |
+| L-M2-1, L-M2-2 | S1, S2, S4 |
+| L-M3-1, L-M3-2 | S1, S2, S3 |
+| L-M4-1, L-M4-2 | S1, S2, S5 |
+| L-M5-1, L-M5-2 | S1, S2, S6 |
+| L-M6-1, L-M6-2 | S1, S2, S7 |
+| L-M7-1, L-M7-2 | S1, S2, S3 |
 
 ## Maintenance
 

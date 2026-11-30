@@ -254,10 +254,14 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
           </summary>
           <ul className="mt-2 flex flex-col gap-1.5">
             {lesson.sources.map((s) => (
-              <li key={s.name} className="text-sm leading-6">
-                <a href={s.url} target="_blank" rel="noreferrer" className="font-bold text-blue-800 underline underline-offset-2">
-                  {s.name}
-                </a>
+              <li key={s.key} className="text-sm leading-6">
+                {s.url ? (
+                  <a href={s.url} target="_blank" rel="noreferrer" className="font-bold text-blue-800 underline underline-offset-2">
+                    [{s.key}] {s.name}
+                  </a>
+                ) : (
+                  <span className="font-bold text-slate-800">[{s.key}] {s.name}</span>
+                )}
                 <span className="block text-xs text-slate-500">Reviewed {s.reviewed}{s.note ? ` — ${s.note}` : ''}</span>
               </li>
             ))}

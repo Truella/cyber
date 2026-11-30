@@ -34,8 +34,9 @@ export const ScenarioSchema = z.object({
 });
 
 export const SourceSchema = z.object({
-  name: z.string().min(1).max(80),
-  url: z.string().url().max(300),
+  key: z.string().regex(/^S[1-9]$/),
+  name: z.string().min(1).max(120),
+  url: z.string().url().max(300).optional(),
   reviewed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   note: z.string().max(200).optional(),
 });

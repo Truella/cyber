@@ -27,8 +27,9 @@ export interface CheckpointBlock {
 export type LessonBlock = TextBlock | CheckpointBlock;
 
 export interface LessonSource {
+  key: string;
   name: string;
-  url: string;
+  url?: string;
   reviewed: string;
   note?: string;
 }
