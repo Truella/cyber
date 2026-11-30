@@ -11,6 +11,7 @@ import {
 import { Icon } from '@/components/ui/Icon';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { HeroSlideshow } from '@/components/chrome/HeroSlideshow';
 
 const STEPS = [
   {
@@ -33,33 +34,34 @@ const STEPS = [
 export default function Home() {
   return (
     <div className="py-6">
-      <section className="overflow-hidden rounded-[1.5rem] border border-blue-100 bg-gradient-to-b from-blue-50 to-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
-        <div className="p-6 sm:p-8">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase">
+      <section className="relative overflow-hidden rounded-[1.5rem] text-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
+        <HeroSlideshow />
+        <div className="relative p-6 pb-10 sm:p-8 sm:pb-12">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase ring-1 ring-white/30 backdrop-blur-sm">
             <Icon icon={ShieldCheckIcon} size={14} strokeWidth={2.2} />
             Anti-phishing training
           </p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Spot the phish before it spots you.
           </h1>
-          <p className="mt-2 max-w-md text-[15px] leading-6 text-slate-600">
+          <p className="mt-2 max-w-md text-[15px] leading-6 text-slate-200">
             Short, practical lessons and realistic scenarios that teach you to read links,
             resist pressure and verify before you tap.
           </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-            <Link href="/modules" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-base font-bold text-white shadow-[0_3px_0_#1e40af]">
+            <Link href="/modules" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-bold text-slate-900">
               Start learning
               <Icon icon={ArrowRight01Icon} size={18} strokeWidth={2.2} />
             </Link>
-            <Link href="/inspect" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 border-blue-700 bg-white px-5 py-3 text-base font-bold text-blue-800">
+            <Link href="/inspect" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-base font-bold text-white ring-1 ring-white/40 backdrop-blur-sm">
               <Icon icon={ScanIcon} size={18} strokeWidth={2} />
               Check a link
             </Link>
           </div>
-          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-semibold text-slate-600">
-            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-700" /> Free</li>
-            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-700" /> No sign-in to inspect</li>
-            <li className="inline-flex items-center gap-1.5"><Icon icon={Clock01Icon} size={15} strokeWidth={2} className="text-slate-500" /> 5–10 min sessions</li>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-semibold text-slate-200">
+            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-300" /> Free</li>
+            <li className="inline-flex items-center gap-1.5"><Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} className="text-emerald-300" /> No sign-in to inspect</li>
+            <li className="inline-flex items-center gap-1.5"><Icon icon={Clock01Icon} size={15} strokeWidth={2} className="text-slate-300" /> 5–10 min sessions</li>
           </ul>
         </div>
       </section>
