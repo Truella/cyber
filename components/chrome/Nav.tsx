@@ -11,6 +11,7 @@ import {
   ShieldCheckIcon,
 } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/ui/Icon';
+import { HeaderStats } from './HeaderStats';
 
 const TABS = [
   { href: '/', label: 'Home', icon: Home01Icon, match: (p: string) => p === '/' },
@@ -49,20 +50,29 @@ export function BottomNav() {
 export function AppHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-14 w-full max-w-2xl items-center gap-2 px-4">
-        <Link href="/" className="flex items-center gap-2" aria-label="PhishWise home">
-          <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-blue-700 text-white">
+      <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4">
+        <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="PhishWise home">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-blue-700 text-white">
             <Icon icon={ShieldCheckIcon} size={19} strokeWidth={2.2} />
           </span>
-          <span className="text-lg font-extrabold tracking-tight text-slate-900">PhishWise</span>
+          <span className="min-w-0">
+            <span className="flex items-center gap-1.5">
+              <span className="truncate text-[17px] font-extrabold tracking-tight text-slate-900">PhishWise</span>
+              <span className="rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-blue-800 uppercase">LASU</span>
+            </span>
+            <span className="block truncate text-[11px] font-medium text-slate-500">Lagos State University</span>
+          </span>
         </Link>
-        <nav aria-label="Desktop" className="ml-auto hidden items-center gap-1 sm:flex">
-          {TABS.slice(1).map((t) => (
-            <Link key={t.href} href={t.href} className="rounded-lg px-3 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900">
-              {t.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex shrink-0 items-center gap-2">
+          <nav aria-label="Desktop" className="mr-1 hidden items-center gap-1 lg:flex">
+            {TABS.slice(1).map((t) => (
+              <Link key={t.href} href={t.href} className="rounded-lg px-3 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+                {t.label}
+              </Link>
+            ))}
+          </nav>
+          <HeaderStats />
+        </div>
       </div>
     </header>
   );

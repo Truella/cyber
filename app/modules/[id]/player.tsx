@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft01Icon, ArrowRight01Icon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
 import type { Lesson } from '@/lib/content';
+import { addXP } from '@/lib/xp';
 import { Icon } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -116,6 +117,7 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
   async function markComplete() {
     setSaving(true);
     window.localStorage.setItem(`phishwise:module:${moduleId}`, 'completed');
+    addXP(20);
     await fetch('/api/progress', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

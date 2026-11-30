@@ -13,6 +13,7 @@ import {
   ScanIcon,
 } from '@hugeicons/core-free-icons';
 import { inspect } from '@/lib/inspector';
+import { addXP } from '@/lib/xp';
 import type { ScenarioPublic } from '@/lib/scenarios';
 import { Icon } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
@@ -110,7 +111,10 @@ export default function Player({ scenario }: { scenario: ScenarioPublic }) {
       if (!res.ok) setError(data.error ?? 'Could not check answer.');
       else {
         setResult(data);
-        if (data.correct) setXp((x) => x + 10);
+        if (data.correct) {
+          setXp((x) => x + 10);
+          addXP(10);
+        }
       }
     } catch {
       setError('Network error. Your answer was not saved, but you can keep practising.');

@@ -3,14 +3,20 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
+  Alert02Icon,
   ArrowRight01Icon,
   BookOpen01Icon,
+  BoltIcon,
   Call02Icon,
-  CheckmarkCircle02Icon,
   ChevronDownIcon,
+  Flag01Icon,
   Link01Icon,
+  LockKeyIcon,
   Mail01Icon,
   Message01Icon,
+  PlayIcon,
+  Target01Icon,
+  Tick01Icon,
 } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/ui/Icon';
 
@@ -33,11 +39,33 @@ export interface PracticeStep {
 export interface ModuleSection {
   id: string;
   title: string;
+  subtitle: string;
   estMinutes: number;
   status: string;
   lessons: LessonStep[];
   practice: PracticeStep[];
+  nextUp: { kind: 'lesson' | 'practice'; ref: string; label: string } | null;
 }
+
+const TILE: Record<string, string> = {
+  M1: 'bg-teal-500',
+  M2: 'bg-emerald-600',
+  M3: 'bg-amber-500',
+  M4: 'bg-sky-600',
+  M5: 'bg-indigo-600',
+  M6: 'bg-violet-600',
+  M7: 'bg-rose-600',
+};
+
+const TILE_ICON: Record<string, typeof BookOpen01Icon> = {
+  M1: BookOpen01Icon,
+  M2: Link01Icon,
+  M3: BoltIcon,
+  M4: Flag01Icon,
+  M5: Call02Icon,
+  M6: LockKeyIcon,
+  M7: Target01Icon,
+};
 
 const CHANNEL_META: Record<string, { icon: typeof Message01Icon; label: string }> = {
   whatsapp: { icon: Message01Icon, label: 'WhatsApp' },
@@ -47,14 +75,12 @@ const CHANNEL_META: Record<string, { icon: typeof Message01Icon; label: string }
   url: { icon: Link01Icon, label: 'Link' },
 };
 
-function Check({ done, label }: { done: boolean; label: string }) {
+function NodeCheck({ done, label }: { done: boolean; label: string }) {
   return done ? (
-    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white" role="img" aria-label={label}>
-      <Icon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.6} />
+    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 text-white" role="img" aria-label={label}>
+      <Icon icon={Tick01Icon} size={10} strokeWidth={3} />
     </span>
-  ) : (
-    <span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-full border-2 border-slate-200 bg-white" />
-  );
+  ) : null;
 }
 
 export function ModulesAccordion({ sections, defaultOpenId }: { sections: ModuleSection[]; defaultOpenId?: string }) {
@@ -62,88 +88,165 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
 
   return (
     <div className="mt-3 flex flex-col gap-2.5">
-      {sections.map((s) => {
+      {sections.map((s, mi) => {
         const open = openId === s.id;
-        const doneCount = s.lessons.filter((l) => l.done).length;
+        const doneCount = s.lessons.filter((l) => l.done).length + s.practice.filter((p) => p.attempted).length;
+        const totalCount = s.lessons.length + s.practice.length;
         const complete = s.status === 'completed';
-        return (
-          <div key={s.id} className={`overflow-hidden rounded-[1.25rem] border bg-white transition-colors ${open ? 'border-blue-600 shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]' : 'border-slate-200'}`}>
+        const rows = Math.max(s.lessons.length, s.practice.length);
+
+        if (!open) {
+          return (
             <button
-              onClick={() => setOpenId(open ? null : s.id)}
-              aria-expanded={open}
-              className="press flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left"
+              key={s.id}
+              onClick={() => setOpenId(s.id)}
+              aria-expanded={false}
+              className="press flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left"
             >
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${complete ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-700'}`}>
-                <Icon icon={BookOpen01Icon} size={20} strokeWidth={2} />
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${TILE[s.id] ?? 'bg-slate-600'}`}>
+                <Icon icon={TILE_ICON[s.id] ?? BookOpen01Icon} size={19} strokeWidth={2} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-bold tracking-[0.1em] text-slate-500 uppercase">
-                  {s.id} · {s.status} · {s.estMinutes} min
-                </span>
-                <span className="block truncate text-[15px] font-extrabold text-slate-900">{s.title}</span>
+                <span className="block truncate text-sm font-extrabold text-slate-900">Module {mi + 1}: {s.title}</span>
+                <span className="block truncate text-[11px] text-slate-500">{s.subtitle}</span>
               </span>
-              <span className="shrink-0 font-mono text-xs font-bold text-slate-500" aria-label={`${doneCount} of ${s.lessons.length} lessons done`}>
-                {doneCount}/{s.lessons.length}
+              <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-600" aria-label={`${doneCount} of ${totalCount} cleared`}>
+                {doneCount}/{totalCount}
               </span>
-              <Icon icon={ChevronDownIcon} size={20} strokeWidth={2.4} className={`shrink-0 text-slate-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+              <Icon icon={ChevronDownIcon} size={20} strokeWidth={2.4} className="shrink-0 text-slate-400" />
             </button>
+          );
+        }
 
-            {open && (
-              <div className="animate-rise border-t border-slate-100 px-4 py-3">
-                <ol className="relative ml-3 flex flex-col gap-2 border-l-2 border-slate-200 pl-5">
-                  {s.lessons.map((l) => (
-                    <li key={l.id} className="relative">
-                      <span aria-hidden="true" className={`absolute top-4 -left-5 h-2.5 w-2.5 -translate-x-[7px] rounded-full ${l.done ? 'bg-emerald-500' : 'bg-slate-300'}`} />
-                      <Link
-                        href={`/modules/${s.id}`}
-                        aria-label={`Open ${s.id} lesson ${l.index}: ${l.title}`}
-                        className="press flex items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2.5 ring-1 ring-inset ring-slate-200 hover:border-blue-300"
-                      >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-extrabold text-blue-800 ring-1 ring-inset ring-slate-200">
-                          {l.index}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-extrabold text-slate-900">{l.title}</span>
-                          <span className="block text-xs font-semibold text-slate-500">Lesson · {l.steps} parts · {l.minutes} min</span>
-                        </span>
-                        <Check done={l.done} label="Lesson complete" />
-                      </Link>
-                    </li>
-                  ))}
-                  {s.practice.map((p) => {
-                    const meta = CHANNEL_META[p.channel] ?? CHANNEL_META.sms;
-                    return (
-                      <li key={p.id} className="relative">
-                        <span aria-hidden="true" className={`absolute top-4 -left-5 h-2.5 w-2.5 -translate-x-[7px] rounded-full ${p.attempted ? 'bg-emerald-500' : 'bg-amber-400'}`} />
-                        <Link
-                          href={`/practice/${p.id}`}
-                          aria-label={`Open practice ${p.id}, ${meta.label}, ${p.difficulty}`}
-                          className="press flex items-center gap-3 rounded-2xl bg-amber-50/60 px-3 py-2.5 ring-1 ring-inset ring-amber-200 hover:border-amber-400"
-                        >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-slate-700 ring-1 ring-inset ring-slate-200">
-                            <Icon icon={meta.icon} size={17} strokeWidth={2} />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-extrabold text-slate-900">Practice · {meta.label}</span>
-                            <span className="block text-xs font-semibold text-slate-500">{p.difficulty} · {p.id}</span>
-                          </span>
-                          <span className="shrink-0 rounded-full bg-amber-400/90 px-2 py-0.5 text-[11px] font-extrabold text-slate-900">+10 XP</span>
-                          <Check done={p.attempted} label="Attempted" />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ol>
+        return (
+          <section key={s.id} aria-label={`Module ${mi + 1}: ${s.title}`} className="overflow-hidden rounded-2xl border-2 border-blue-600 bg-white">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 p-3.5 pb-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white ${TILE[s.id] ?? 'bg-slate-600'}`}>
+                  <Icon icon={TILE_ICON[s.id] ?? BookOpen01Icon} size={19} strokeWidth={2} />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="truncate text-sm font-extrabold text-slate-900">Module {mi + 1}: {s.title}</h2>
+                  <p className="truncate text-[11px] text-slate-500">{s.subtitle}</p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-xs font-bold text-blue-700" aria-label={`${doneCount} of ${totalCount} cleared`}>
+                  {doneCount}/{totalCount}
+                </span>
+                <button onClick={() => setOpenId(null)} aria-label={`Collapse Module ${mi + 1}`} className="press flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100">
+                  <Icon icon={ChevronDownIcon} size={22} strokeWidth={2.4} className="rotate-180" />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-3.5">
+              <div className="relative space-y-3 pl-6">
+                <div aria-hidden="true" className="absolute top-3 bottom-6 left-[7px] w-[2px] bg-slate-200" />
+                {Array.from({ length: rows }).map((_, r) => {
+                  const lesson = s.lessons[r];
+                  const drill = s.practice[r];
+                  const isNextLesson = s.nextUp?.kind === 'lesson' && s.nextUp.ref === lesson?.id;
+                  const isNextDrill = s.nextUp?.kind === 'practice' && s.nextUp.ref === drill?.id;
+                  return (
+                    <div key={r} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-3 -left-6 z-10 h-3.5 w-3.5 -translate-x-[7px] rounded-[3px] ring-4 ring-white ${
+                          lesson?.done && (!drill || drill.attempted) ? 'bg-teal-500' : isNextLesson || isNextDrill ? 'bg-blue-600 ring-blue-100' : 'bg-slate-300'
+                        }`}
+                      />
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {lesson ? (
+                          <Link
+                            href={`/modules/${s.id}`}
+                            aria-label={`Open lesson ${mi + 1}.${lesson.index}: ${lesson.title}`}
+                            className={`press flex min-h-[78px] flex-col justify-between rounded-xl border p-3 transition ${
+                              isNextLesson
+                                ? 'border-blue-300 bg-blue-50/70 ring-1 ring-blue-400/40'
+                                : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
+                            }`}
+                          >
+                            <div>
+                              <span className={`block text-[10px] font-bold tracking-tight ${isNextLesson ? 'text-blue-600' : 'text-slate-400'}`}>
+                                {mi + 1}.{lesson.index} Lesson
+                              </span>
+                              <span className={`mt-0.5 line-clamp-2 block text-xs leading-snug font-bold ${isNextLesson ? 'text-blue-950' : 'text-slate-800'}`}>
+                                {lesson.title}
+                              </span>
+                            </div>
+                            <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1">
+                              <span className={`text-[10px] ${isNextLesson ? 'font-semibold text-blue-600' : 'text-slate-400'}`}>
+                                {lesson.minutes} min
+                              </span>
+                              {lesson.done ? (
+                                <NodeCheck done label="Lesson complete" />
+                              ) : isNextLesson ? (
+                                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-white" role="img" aria-label="Up next">
+                                  <Icon icon={PlayIcon} size={10} strokeWidth={3} />
+                                </span>
+                              ) : null}
+                            </div>
+                          </Link>
+                        ) : <div aria-hidden="true" />}
+                        {drill ? (
+                          <Link
+                            href={`/practice/${drill.id}`}
+                            aria-label={`Open practice drill ${drill.id}, ${drill.difficulty}`}
+                            className={`press flex min-h-[78px] flex-col justify-between rounded-xl border p-3 transition ${
+                              isNextDrill
+                                ? 'border-blue-300 bg-blue-50/70 ring-1 ring-blue-400/40'
+                                : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
+                            }`}
+                          >
+                            <div>
+                              <span className="flex items-center justify-between">
+                                <span className={`text-[10px] font-bold tracking-tight ${isNextDrill ? 'text-blue-600' : 'text-slate-400'}`}>
+                                  {mi + 1}.{s.lessons.length + r + 1} Practice
+                                </span>
+                                <span className="rounded-sm bg-amber-400 px-1.5 py-px text-[9px] font-extrabold text-amber-950">
+                                  {drill.difficulty.toUpperCase()}
+                                </span>
+                              </span>
+                              <span className={`mt-0.5 line-clamp-2 block text-xs leading-snug font-bold ${isNextDrill ? 'text-blue-950' : 'text-slate-800'}`}>
+                                {(CHANNEL_META[drill.channel] ?? CHANNEL_META.sms).label} drill
+                              </span>
+                            </div>
+                            <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1">
+                              <span className="rounded bg-emerald-100 px-1 text-[9px] font-bold text-emerald-800">+10 XP</span>
+                              {drill.attempted ? (
+                                <NodeCheck done label="Attempted" />
+                              ) : isNextDrill ? (
+                                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-white" role="img" aria-label="Up next">
+                                  <Icon icon={PlayIcon} size={10} strokeWidth={3} />
+                                </span>
+                              ) : null}
+                            </div>
+                          </Link>
+                        ) : <div aria-hidden="true" />}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                <p className="flex min-w-0 items-center gap-1 text-[11px] text-slate-500">
+                  <Icon icon={Alert02Icon} size={14} className="shrink-0 text-blue-600" />
+                  <span className="truncate">
+                    {complete ? 'Module complete — review anytime' : s.nextUp ? `Next: ${s.nextUp.label}` : `${s.estMinutes} min module`}
+                  </span>
+                </p>
                 <Link
                   href={`/modules/${s.id}`}
                   aria-label={`Open ${s.id} module player`}
-                  className="mt-2.5 flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-slate-900 text-sm font-bold text-white"
+                  className="press flex shrink-0 items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-blue-500"
                 >
-                  Open {s.id} player <Icon icon={ArrowRight01Icon} size={16} strokeWidth={2.4} />
+                  {complete ? 'Review' : 'Continue'} <Icon icon={ArrowRight01Icon} size={14} strokeWidth={2.6} />
                 </Link>
               </div>
-            )}
-          </div>
+            </div>
+          </section>
         );
       })}
     </div>

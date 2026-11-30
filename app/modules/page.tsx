@@ -1,29 +1,35 @@
 import Link from 'next/link';
-import { ArrowRight01Icon } from '@hugeicons/core-free-icons';
+import { ArrowLeft01Icon } from '@hugeicons/core-free-icons';
 import { createClient } from '@/lib/supabase/server';
 import { getModules, getLessons } from '@/lib/content';
 import { getPracticeScenarios } from '@/lib/scenarios';
 import { Icon } from '@/components/ui/Icon';
-import { Card, PageHeader } from '@/components/ui/Card';
-import { ProgressBar } from '@/components/ui/ProgressBar';
 import { ModulesAccordion, type ModuleSection } from './accordion';
 
 export const dynamic = 'force-dynamic';
 
 const DIFFICULTY = ['', 'Starter', 'Tricky', 'Expert'];
 
+const SUBTITLES: Record<string, string> = {
+  M1: 'Bait, urgency & impersonation',
+  M2: 'Subdomains, look-alikes & shorteners',
+  M3: 'Grants, airtime & giveaways',
+  M4: 'Deadlines, threats & authority',
+  M5: 'OTP calls & impersonation',
+  M6: 'Passwords & account lock-down',
+  M7: 'Mixed real-or-fake drills',
+};
+
 export default async function ModulesPage() {
   const modules = getModules().filter((m) => m.id !== 'M0' && m.id !== 'M8');
   const statusByModule: Record<string, string> = {};
   const doneLessons = new Set<string>();
   const attempted = new Set<string>();
-  let signedIn = false;
 
   if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
       const supabase = await createClient();
       const { data: { user } } = await supabase.auth.getUser();
-      signedIn = !!user;
       if (user) {
         const [prog, pos, att] = await Promise.all([
           supabase.from('module_progress').select('module_id, status'),
@@ -41,7 +47,7 @@ export default async function ModulesPage() {
         }
         for (const row of att.data ?? []) attempted.add(row.scenario_id);
       }
-    } catch { /* offline: list without status */ }
+    } catch { /* offline */ }
   }
 
   const sections: ModuleSection[] = modules.map((m) => {
@@ -57,15 +63,23 @@ export default async function ModulesPage() {
       id: s.id,
       channel: s.channel,
       difficulty: DIFFICULTY[s.difficulty] ?? 'Practice',
-      attempted: attempted.has(s.id),
+      attempted: attempted.has(s.id) || statusByModule[m.id] === 'completed',
     }));
+    const nextLesson = lessons.find((l) => !l.done);
+    const nextPractice = practice.find((p) => !p.attempted);
     return {
       id: m.id,
       title: m.title,
+      subtitle: SUBTITLES[m.id] ?? '',
       estMinutes: m.est_minutes,
       status: statusByModule[m.id] ?? 'not started',
       lessons,
       practice,
+      nextUp: nextLesson
+        ? { kind: 'lesson' as const, ref: nextLesson.id, label: `${nextLesson.title} · ${nextLesson.minutes} min` }
+        : nextPractice
+          ? { kind: 'practice' as const, ref: nextPractice.id, label: `Practice drill · ${nextPractice.difficulty}` }
+          : null,
     };
   });
 
@@ -74,30 +88,41 @@ export default async function ModulesPage() {
     (n, s) => n + s.lessons.filter((l) => l.done).length + s.practice.filter((p) => p.attempted).length,
     0
   );
+  const pct = totalSteps === 0 ? 0 : Math.round((doneSteps / totalSteps) * 100);
   const defaultOpen = sections.find((s) => s.status !== 'completed')?.id ?? sections[0]?.id;
 
   return (
-    <div className="py-6">
-      <PageHeader
-        kicker="Learn"
-        title="Modules"
-        lede={signedIn ? 'Lessons and practice in one place — your progress saves automatically.' : 'Sign in to save progress across devices.'}
-      />
-      <Card className="mt-4 p-4">
-        <ProgressBar value={doneSteps} max={Math.max(totalSteps, 1)} label={`${doneSteps} of ${totalSteps} steps complete`} />
-      </Card>
+    <div className="py-4">
+      {/* Dark course hero (SoloLearn-style) */}
+      <section className="overflow-hidden rounded-2xl bg-slate-900 text-white shadow-[0_1px_2px_rgb(15_30_51/0.06),0_10px_28px_-16px_rgb(15_30_51/0.22)]">
+        <div className="p-4 sm:p-5">
+          <Link href="/" className="inline-flex items-center gap-0.5 text-xs font-semibold text-slate-400 hover:text-white">
+            <Icon icon={ArrowLeft01Icon} size={15} strokeWidth={2.4} /> Back to home
+          </Link>
+          <div className="mt-3 flex items-start gap-3">
+            <div aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-xl font-black tracking-tight text-slate-900">
+              PW
+            </div>
+            <div className="min-w-0">
+              <h1 className="text-xl font-extrabold leading-tight tracking-tight">Phishing Awareness</h1>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                Spot real campus scams: fake portals, bursary lures, OTP calls and malicious links.
+              </p>
+            </div>
+          </div>
+          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+            <p className="flex items-center gap-1.5 text-slate-300">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span>Cleared: <strong className="font-bold text-white">{doneSteps}/{totalSteps} ({pct}%)</strong></span>
+            </p>
+            <span className="rounded border border-blue-400/30 bg-blue-600/30 px-2 py-0.5 text-[11px] font-semibold text-blue-200">
+              LASU student training
+            </span>
+          </div>
+        </div>
+      </section>
 
       <ModulesAccordion sections={sections} defaultOpenId={defaultOpen} />
-
-      <Card className="mt-3 flex items-center gap-3 p-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-base font-extrabold text-slate-900">Baseline & final checks</p>
-          <p className="text-sm text-slate-600">M0 pre-test and M8 post-test live under Assessment.</p>
-        </div>
-        <Link href="/assessment" className="press flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white">
-          Tests <Icon icon={ArrowRight01Icon} size={16} strokeWidth={2.4} />
-        </Link>
-      </Card>
     </div>
   );
 }
