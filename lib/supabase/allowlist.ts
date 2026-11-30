@@ -1,10 +1,9 @@
 import { createClient } from '@/lib/supabase/server';
 import { DEFAULT_OFFICIAL_DOMAINS } from '@/lib/inspector';
+import { isSupabaseConfigured } from './env';
 
 export async function getOfficialDomains(): Promise<string[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) return DEFAULT_OFFICIAL_DOMAINS;
+  if (!isSupabaseConfigured()) return DEFAULT_OFFICIAL_DOMAINS;
   try {
     const supabase = await createClient();
     const { data, error } = await supabase.from('official_domains').select('domain');

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/supabase/env';
 import { getFormItems, scoreAnswers } from '@/lib/assessment';
 
 export const dynamic = 'force-dynamic';
@@ -14,7 +15,7 @@ const PostSchema = z.object({
 });
 
 export async function GET(req: NextRequest) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (!isSupabaseConfigured()) {
     return NextResponse.json({ error: 'Assessment needs Supabase. Sign in is unavailable.' }, { status: 503 });
   }
   const supabase = await createClient();
@@ -46,7 +47,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (!isSupabaseConfigured()) {
     return NextResponse.json({ error: 'Assessment needs Supabase. Sign in is unavailable.' }, { status: 503 });
   }
   const supabase = await createClient();

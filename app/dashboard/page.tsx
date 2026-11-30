@@ -10,6 +10,7 @@ import {
   TrophyIcon,
 } from '@hugeicons/core-free-icons';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/supabase/env';
 import { getModules } from '@/lib/content';
 import { Icon } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
@@ -21,9 +22,7 @@ import DeleteAccountButton from './delete-account-button';
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) {
+  if (!isSupabaseConfigured()) {
     return (
       <div className="py-6">
         <h1 className="text-2xl font-extrabold text-slate-900">Dashboard</h1>

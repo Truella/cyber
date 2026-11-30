@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { getModules, getLessons } from '@/lib/content';
 import { getPracticeScenarios } from '@/lib/scenarios';
+import { isSupabaseConfigured } from '@/lib/supabase/env';
 import type { ModuleSection } from './accordion';
 import { ModulesView } from './modules-view';
 
@@ -24,7 +25,7 @@ export default async function ModulesPage() {
   const doneLessons = new Set<string>();
   const attempted = new Set<string>();
 
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (isSupabaseConfigured()) {
     try {
       const supabase = await createClient();
       const { data: { user } } = await supabase.auth.getUser();
