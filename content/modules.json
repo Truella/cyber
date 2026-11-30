@@ -1,0 +1,11 @@
+[
+  { "id": "M0", "title": "Baseline check", "order": 0, "est_minutes": 5, "published": true },
+  { "id": "M1", "title": "What phishing and social engineering really are", "order": 1, "est_minutes": 8, "published": true },
+  { "id": "M2", "title": "Read the link, not the logo", "order": 2, "est_minutes": 10, "published": true },
+  { "id": "M3", "title": "Too good to be true: grants, airtime, giveaways", "order": 3, "est_minutes": 10, "published": true },
+  { "id": "M4", "title": "Pressure tactics", "order": 4, "est_minutes": 8, "published": true },
+  { "id": "M5", "title": "Calls, OTPs and impersonation", "order": 5, "est_minutes": 5, "published": true },
+  { "id": "M6", "title": "Lock down your accounts", "order": 6, "est_minutes": 8, "published": true },
+  { "id": "M7", "title": "Real or fake? Mixed practice", "order": 7, "est_minutes": 10, "published": true },
+  { "id": "M8", "title": "Final check and certificate", "order": 8, "est_minutes": 8, "published": true }
+]

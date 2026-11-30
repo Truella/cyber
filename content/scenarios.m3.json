@@ -1,0 +1,315 @@
+[
+  {
+    "id": "S-M3-001",
+    "module": "M3",
+    "channel": "whatsapp",
+    "difficulty": 1,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "sender": "+234 810 555 0142 (Forwarded many times)",
+      "message": "FG STUDENT GRANT 2026! Congratulations! You have been selected for N50,000 Federal Student Grant. Claim before 6pm TODAY or it goes to someone else. Click to apply: http://fg-student-grant-2026.tk/claim?user=you. Forward to 5 WhatsApp groups to unlock your slot!"
+    },
+    "question": "This WhatsApp message offers you N50,000. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Click the link fast and forward it to 5 groups so you don't lose the grant.",
+        "correct": false,
+        "feedback": "Clicking and forwarding spreads the lure and exposes your details to criminals."
+      },
+      {
+        "id": "b",
+        "text": "Treat it as a scam: ignore the link, don't forward, verify on an official site.",
+        "correct": true,
+        "feedback": "Correct. Unsolicited reward + urgency + forward-to-groups + strange link is the classic grant lure."
+      },
+      {
+        "id": "c",
+        "text": "Reply to the sender with your bank details so they can pay you directly.",
+        "correct": false,
+        "feedback": "Never send bank details to a random WhatsApp number. Real grants never ask this way."
+      }
+    ],
+    "red_flags": [
+      "Unsolicited N50,000 reward you never applied for",
+      "Urgency: claim before 6pm or lose it",
+      "Asks you to forward to 5 groups",
+      "Free domain (.tk) instead of an official .gov.ng address"
+    ],
+    "explanation": "Real federal grants are announced on official .gov.ng sites and school portals, not forwarded WhatsApp broadcasts with a countdown and a strange link."
+  },
+  {
+    "id": "S-M3-002",
+    "module": "M3",
+    "channel": "sms",
+    "difficulty": 1,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "sender": "MTN-PROMO",
+      "message": "Dear customer, MTN is doubling airtime! Recharge N1,000 get N2,000. Send your recharge PIN + phone number to 0703-000-2211 now. Offer ends tonight! -MTN NG"
+    },
+    "question": "You receive this SMS about doubling airtime. What is the right response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send your recharge PIN to the number given to double your airtime.",
+        "correct": false,
+        "feedback": "A recharge PIN is like cash. Anyone you send it to spends it, and networks never ask for it."
+      },
+      {
+        "id": "b",
+        "text": "Delete it. Recharge only with *555*PIN# and confirm promos on mtn.ng.",
+        "correct": true,
+        "feedback": "Correct. Networks never ask you to send PINs to a personal number; you load credit with the official USSD code."
+      },
+      {
+        "id": "c",
+        "text": "Call the 0703 number and read out your bank OTP to activate the bonus.",
+        "correct": false,
+        "feedback": "Never share OTPs by phone. This hands over your bank account to the sender."
+      }
+    ],
+    "red_flags": [
+      "Sender ID faked as MTN-PROMO from a personal-style message",
+      "Asks you to send recharge PIN to a 0703 mobile number",
+      "Too-good-to-be-true doubling offer",
+      "Urgency: offer ends tonight"
+    ],
+    "explanation": "Mobile networks credit bonuses automatically when you recharge normally. Any message asking you to forward a PIN to a mobile number is harvesting airtime."
+  },
+  {
+    "id": "S-M3-003",
+    "module": "M3",
+    "channel": "whatsapp",
+    "difficulty": 2,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "sender": "Cousin Blessing (forwarded)",
+      "message": "Jumia Anniversary Giveaway!! I just won iPhone 15 + N100,000. Only 200 slots left for LASU students. Register with your student login + ATM card to confirm delivery: https://jumia-anniversary-giveaway.com.ng-winner.xyz/lasu. My own don land o, hurry!"
+    },
+    "question": "A relative forwards this giveaway link. How do you handle it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fill in your student login and ATM details since your cousin already won.",
+        "correct": false,
+        "feedback": "Forwards prove nothing. Entering logins and card details on that page hands them to criminals."
+      },
+      {
+        "id": "b",
+        "text": "Check it is a lure: odd link, prize for a purchase you never made, card request.",
+        "correct": true,
+        "feedback": "Correct. The real domain is ng-winner.xyz, not Jumia, and real giveaways never ask for ATM details."
+      },
+      {
+        "id": "c",
+        "text": "Forward it to all your class groups first, then register before slots finish.",
+        "correct": false,
+        "feedback": "Forwarding first spreads the attack to classmates and still leaves you exposed."
+      }
+    ],
+    "red_flags": [
+      "Prize for a contest you never entered",
+      "Link's real domain is ng-winner.xyz, not jumia.com.ng",
+      "Asks for student login plus ATM card details",
+      "Scarcity pressure: only 200 slots left"
+    ],
+    "explanation": "Giveaway lures borrow a trusted brand name and a friend's forward to look real. Read the link from the right: the true owner here is ng-winner.xyz, and no genuine giveaway collects card details for delivery."
+  },
+  {
+    "id": "S-M3-004",
+    "module": "M3",
+    "channel": "email",
+    "difficulty": 2,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "from": "LASU Scholarship Board <lasu-scholarshipdesk@gmail.com>",
+      "subject": "Congratulations! NNPC/LASU Scholarship 2026 - Pay processing fee",
+      "body": "Dear Student, You have been shortlisted for the NNPC/LASU Scholarship worth N200,000/year. To release your award letter, pay a refundable processing fee of N5,000 to Acct 0123456789 (GTB, A. Musa) and reply with your matric number, password and receipt. Deadline: 24 hours."
+    },
+    "question": "This email says you won a scholarship but must pay N5,000 first. What is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pay the N5,000 quickly and reply with your password so they release the letter.",
+        "correct": false,
+        "feedback": "Real scholarships never demand fees into personal accounts or ask for your password."
+      },
+      {
+        "id": "b",
+        "text": "This is a fee-first lure: verify on lasu.edu.ng instead of paying or replying.",
+        "correct": true,
+        "feedback": "Correct. Advance-fee plus password request plus a Gmail sender posing as the university gives it away."
+      },
+      {
+        "id": "c",
+        "text": "It is genuine because it mentions NNPC, LASU and your matric number.",
+        "correct": false,
+        "feedback": "Mentioning real names is cheap camouflage. Check the sender address and the payment demand, not the logos."
+      }
+    ],
+    "red_flags": [
+      "Gmail sender posing as the Scholarship Board",
+      "Advance processing fee into a personal GTB account",
+      "Asks for your portal password by email",
+      "24-hour deadline to stop you verifying"
+    ],
+    "explanation": "Genuine scholarships publish shortlists on lasu.edu.ng and never ask for processing fees or passwords by email. Confirm any award through the student affairs office before paying anything."
+  },
+  {
+    "id": "S-M3-005",
+    "module": "M3",
+    "channel": "url",
+    "difficulty": 3,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "url": "https://lasu.edu.ng.bursary-claim.com/grant2026",
+      "context": "A flyer in a WhatsApp group says: LASU bursary N50,000 is out! Check if your matric number is on the list here. The page shows the LASU logo and a login form asking for matric number and portal password."
+    },
+    "question": "The link shows lasu.edu.ng at the start. Can you enter your matric and password?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, it shows lasu.edu.ng and the LASU logo, so it is the school portal.",
+        "correct": false,
+        "feedback": "The logo means nothing. Read the link from the right: the real domain is bursary-claim.com."
+      },
+      {
+        "id": "b",
+        "text": "No. The real domain is bursary-claim.com; type lasu.edu.ng yourself instead.",
+        "correct": true,
+        "feedback": "Correct. lasu.edu.ng here is only a subdomain of bursary-claim.com, a classic look-alike trick."
+      },
+      {
+        "id": "c",
+        "text": "Yes, but only enter a fake password to test whether the site is real.",
+        "correct": false,
+        "feedback": "Testing with fake details still confirms you as a target and teaches you to trust look-alike pages."
+      }
+    ],
+    "red_flags": [
+      "Subdomain trick: lasu.edu.ng appears left of the real domain",
+      "Real domain is bursary-claim.com, newly made for this lure",
+      "Login form harvesting portal passwords",
+      "Arrived via WhatsApp flyer, not the official site"
+    ],
+    "explanation": "Browsers go to the rightmost registered domain. Here that is bursary-claim.com, not LASU. For bursary news, type lasu.edu.ng into the browser yourself and navigate from there."
+  },
+  {
+    "id": "S-M3-006",
+    "module": "M3",
+    "channel": "email",
+    "difficulty": 3,
+    "is_phishing": true,
+    "form": "practice",
+    "content": {
+      "from": "Federal Youth Empowerment <youth-empowerment-grants@outlook.com>",
+      "subject": "Approved: N75,000 Student Empowerment Grant - Action Required",
+      "body": "Dear Beneficiary, Your application for the 2026 Youth Empowerment Grant (N75,000) has been APPROVED (Ref: FGN/YEG/2026/8841). Download the attached Grant_Acceptance_Form.pdf.exe, complete it, and pay N2,500 verification levy to the account inside. Confirm within 48hrs or your slot is reassigned. Quotes from beneficiaries inside!"
+    },
+    "question": "This grant approval has a reference number and testimonials. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Open the attachment, fill the form and pay the N2,500 levy before 48hrs.",
+        "correct": false,
+        "feedback": "A .pdf.exe file is a program, not a document, and the levy goes to criminals."
+      },
+      {
+        "id": "b",
+        "text": "Delete it and confirm only via a .gov.ng site you open yourself.",
+        "correct": true,
+        "feedback": "Correct. Outlook sender, executable attachment, verification levy and reference-number theatre all mark this as fraud."
+      },
+      {
+        "id": "c",
+        "text": "Reply with your ID photo and account number so they can process payment faster.",
+        "correct": false,
+        "feedback": "Sending ID and account details to an Outlook address invites identity theft."
+      }
+    ],
+    "red_flags": [
+      "Outlook address posing as a federal programme",
+      "Executable attachment disguised as a PDF (.pdf.exe)",
+      "N2,500 verification levy before payment",
+      "Reference number and testimonials used to look official"
+    ],
+    "explanation": "Official grant lists live on .gov.ng websites and school notice boards. Reference numbers and quoted beneficiaries are easy to invent, and no genuine programme sends executable forms or demands a levy first."
+  },
+  {
+    "id": "S-M3-007",
+    "module": "M3",
+    "channel": "email",
+    "difficulty": 2,
+    "is_phishing": false,
+    "form": "practice",
+    "content": {
+      "from": "Bursary Department <bursary@lasu.edu.ng>",
+      "subject": "2025/2026 Bursary Application: Portal Opens Monday",
+      "body": "Dear Students, Bursary applications for 2025/2026 open Monday 9am via the student portal at https://www.lasu.edu.ng (Student Portal > Bursary). No payment is required to apply. Deadline and criteria are published on the same page. Enquiries: visit the Bursary Office, Ojo campus, or call 01-234-5678 (Mon-Fri, 9am-4pm)."
+    },
+    "question": "Is this bursary email legitimate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes. It comes from the official domain, links to lasu.edu.ng, and asks for no fee.",
+        "correct": true,
+        "feedback": "Correct. Official sender, matching official link, no fee, and verifiable office contact all check out."
+      },
+      {
+        "id": "b",
+        "text": "No. All emails about money and bursaries are automatically scams.",
+        "correct": false,
+        "feedback": "Not every money message is fraud. This one matches the official domain and directs you to the known portal."
+      },
+      {
+        "id": "c",
+        "text": "Yes, so reply with your password to speed up the application.",
+        "correct": false,
+        "feedback": "Even with a genuine notice, never share your password. Apply through the portal yourself."
+      }
+    ],
+    "red_flags": [],
+    "explanation": "This notice lines up with how real bursary announcements behave: official lasu.edu.ng sender and link, no fee or password request, plus a physical office and phone line you can verify independently."
+  },
+  {
+    "id": "S-M3-008",
+    "module": "M3",
+    "channel": "whatsapp",
+    "difficulty": 1,
+    "is_phishing": false,
+    "form": "practice",
+    "content": {
+      "sender": "Dr. Adeyemi (CSC 201 Class Rep broadcast)",
+      "message": "Good evening all. Reminder: CSC 201 revision class holds Thursday 2pm at FSS Hall A. Attendance sheet counts toward continuous assessment. No link, no payment. Confirm with me after class if your name is missing. - Dr. Adeyemi"
+    },
+    "question": "Your class rep forwards this departmental announcement. How do you treat it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept it as a normal announcement: no reward, no link, no payment demanded.",
+        "correct": true,
+        "feedback": "Correct. Ordinary logistics with a physical venue and no request for money or logins matches a genuine notice."
+      },
+      {
+        "id": "b",
+        "text": "Report it as phishing because it arrived on WhatsApp.",
+        "correct": false,
+        "feedback": "The channel alone does not decide. Content matters: this asks for nothing sensitive."
+      },
+      {
+        "id": "c",
+        "text": "Ask the sender for a payment link so you can book your seat early.",
+        "correct": false,
+        "feedback": "Do not invent a payment step. A genuine class notice like this needs no payment."
+      }
+    ],
+    "red_flags": [],
+    "explanation": "Nothing here resembles a lure: no prize, no link, no fee, no login request. You can still confirm on the departmental notice board, but the message itself shows no warning signs."
+  }
+]
