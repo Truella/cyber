@@ -13,6 +13,12 @@ export default function Home() {
       >
         Check a link
       </Link>
+      <Link
+        href="/modules"
+        className="flex min-h-[44px] items-center justify-center rounded-md border border-zinc-300 px-5 py-3 text-base font-semibold"
+      >
+        Browse modules
+      </Link>
       <p className="text-sm text-zinc-600">Free. No sign-in needed to inspect a link.</p>
     </main>
   );

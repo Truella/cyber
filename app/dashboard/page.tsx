@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import SignOutButton from './sign-out-button';
 import DeleteAccountButton from './delete-account-button';
@@ -50,6 +51,14 @@ export default async function DashboardPage() {
       <div className="mt-4 flex flex-col gap-3">
         <SignOutButton />
         <DeleteAccountButton />
+      </div>
+      <div className="mt-4 border-t pt-4">
+        <Link
+          href="/modules"
+          className="flex min-h-[44px] items-center justify-center rounded-md bg-black px-4 py-2 text-base font-semibold text-white"
+        >
+          Continue learning
+        </Link>
       </div>
     </main>
   );
