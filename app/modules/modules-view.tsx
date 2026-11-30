@@ -118,10 +118,7 @@ export function ModulesView({ initial }: { initial: ModuleSection[] }) {
       <Card className="mt-4 p-4">
         <ProgressBar value={done} max={Math.max(total, 1)} label={`${done} of ${total} steps complete`} />
       </Card>
-      <ModulesAccordion
-        sections={sections}
-        defaultOpenId={sections.find((s) => s.status !== 'completed')?.id ?? sections[0]?.id}
-      />
+      <ModulesAccordion sections={sections} defaultOpenId={undefined} />
     </>
   );
 }
