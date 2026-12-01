@@ -8,7 +8,6 @@ import {
   ScanIcon,
   ChartBarLineIcon,
   Target01Icon,
-  ShieldCheckIcon,
 } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/ui/Icon';
 import { HeaderStats } from './HeaderStats';
@@ -54,12 +53,15 @@ export function AppHeader() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4">
         <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="Veyra home">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-blue-700 text-white">
-            <Icon icon={ShieldCheckIcon} size={19} strokeWidth={2.2} />
-          </span>
+          <img
+            src="/logos/veyra-icon.svg"
+            alt="Veyra logo"
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0"
+          />
           <span className="min-w-0">
             <span className="block truncate text-[17px] font-extrabold tracking-tight text-slate-900">Veyra</span>
-            <span className="block truncate text-[11px] font-medium text-slate-500">Phishing awareness training</span>
           </span>
         </Link>
         <div className="flex shrink-0 items-center gap-2">
