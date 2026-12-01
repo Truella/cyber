@@ -47,7 +47,7 @@ export function HeroSlideshow() {
               alt=""
               fill
               priority={index === 0}
-              sizes="(max-width: 768px) 100vw, 672px"
+              sizes="100vw"
               className="object-cover"
             />
           </motion.div>

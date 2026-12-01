@@ -51,7 +51,7 @@ export function AppHeader() {
   const isHome = pathname === '/';
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4">
+      <div className="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 lg:max-w-4xl">
         <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="Veyra home">
           <img
             src="/logos/veyra-icon.svg"

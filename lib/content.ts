@@ -15,6 +15,19 @@ export interface TextBlock {
   body: string;
 }
 
+export interface ListBlock {
+  type: 'list';
+  heading: string;
+  style: 'bullet' | 'number';
+  items: string[];
+}
+
+export interface KeyPointBlock {
+  type: 'key';
+  heading: string;
+  text: string;
+}
+
 export interface CheckpointBlock {
   type: 'checkpoint';
   heading: string;
@@ -24,7 +37,7 @@ export interface CheckpointBlock {
   explanation: string;
 }
 
-export type LessonBlock = TextBlock | CheckpointBlock;
+export type LessonBlock = TextBlock | ListBlock | KeyPointBlock | CheckpointBlock;
 
 export interface LessonSource {
   key: string;

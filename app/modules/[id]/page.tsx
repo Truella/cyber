@@ -13,9 +13,12 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
     // M0/M8 have no lessons yet (assessments in F7); other empty modules are unknown.
     if (!getModules().some((m) => m.id === id)) notFound();
   }
+  const modules = getModules();
+  const idx = modules.findIndex((m) => m.id === id);
+  const nextModuleId = idx >= 0 && idx < modules.length - 1 ? modules[idx + 1].id : null;
   return (
     <main className="mx-auto w-full max-w-md px-4 py-6">
-      <Player moduleId={id} lessons={lessons} />
+      <Player moduleId={id} lessons={lessons} nextModuleId={nextModuleId} />
     </main>
   );
 }

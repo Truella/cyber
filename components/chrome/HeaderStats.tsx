@@ -4,14 +4,13 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BoltIcon, FireIcon } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/ui/Icon';
-import { getStreak, getXP, touchToday } from '@/lib/xp';
+import { getStreak, getXP } from '@/lib/xp';
 
 export function HeaderStats() {
   const [xp, setXp] = useState(0);
   const [streak, setStreak] = useState(0);
 
   useEffect(() => {
-    touchToday();
     const refresh = () => {
       setXp(getXP());
       setStreak(getStreak());

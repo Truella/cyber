@@ -8,21 +8,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S3",
-        "name": "NIST NICE \u2014 Free and Low-Cost Online Cybersecurity Learning Content",
+        "name": "NIST NICE — Free and Low-Cost Online Cybersecurity Learning Content",
         "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -55,21 +55,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S3",
-        "name": "NIST NICE \u2014 Free and Low-Cost Online Cybersecurity Learning Content",
+        "name": "NIST NICE — Free and Low-Cost Online Cybersecurity Learning Content",
         "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -84,12 +84,12 @@
       {
         "type": "text",
         "heading": "The first response",
-        "body": "Use STOP, CHECK, VERIFY. Pause. Inspect what is being requested and where any link leads. Then contact the organisation or person using a channel you already know or independently locate \u2014 not the contact details supplied in the suspicious message."
+        "body": "Use ==STOP, CHECK, VERIFY==. Pause. Inspect what is being requested and where any link leads. Then contact the organisation or person using a channel you already know or independently locate — not the contact details supplied in the suspicious message."
       },
       {
         "type": "text",
         "heading": "A grant lure, dissected",
-        "body": "A WhatsApp message says you were selected for a student support grant of \u20a650,000 if you submit details today and forward it to five classmates. It uses a familiar university context and a reward. Do not open the link or forward it. Check whether the grant is announced on an independently reached official channel."
+        "body": "A WhatsApp message says you were selected for a student support grant of ₦50,000 if you submit details today and forward it to five classmates. It uses a familiar university context and a reward. Do not open the link or forward it. Check whether the grant is announced on an independently reached official channel."
       },
       {
         "type": "checkpoint",
@@ -114,14 +114,14 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
@@ -145,9 +145,24 @@
         "body": "In a hostname such as portal.example.com, the registered domain is example.com and portal is a subdomain. In lasu.edu.ng.account-check.com, the registered domain is account-check.com; lasu.edu.ng appears only as text to the left of it. A brand or institution name inside a longer hostname does not make that organisation the domain owner."
       },
       {
-        "type": "text",
         "heading": "Domain, subdomain and path",
-        "body": "Consider https://portal.example.com/students/login. The scheme is https. The hostname is portal.example.com. The registered domain is example.com. The path is /students/login. The path is content on the host; it does not change who controls the domain."
+        "body": "Consider https://portal.example.com/students/login."
+      },
+      {
+        "type": "list",
+        "heading": "Parts of the address",
+        "style": "bullet",
+        "items": [
+          "The scheme is https.",
+          "The hostname is portal.example.com.",
+          "The registered domain is example.com.",
+          "The path is /students/login."
+        ]
+      },
+      {
+        "type": "key",
+        "heading": "The path does not decide ownership",
+        "text": "The path is content on the host; it does not change who controls the domain."
       }
     ]
   },
@@ -160,14 +175,14 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
@@ -186,9 +201,22 @@
         "body": "HTTPS encrypts the connection between the browser and the website. It does not prove that the website is honest, officially affiliated with a brand, or safe to enter credentials into. A phishing website can also use HTTPS."
       },
       {
-        "type": "text",
+        "type": "list",
         "heading": "Other structures to notice",
-        "body": "Be cautious with unexpected URL shorteners, misspelled or look-alike names, IP-address hosts, confusing extra subdomains, and URLs containing user information before an @ symbol. Internationalised domain names can use characters that resemble Latin letters. These are inspection cues, not proof by themselves."
+        "style": "bullet",
+        "items": [
+          "Unexpected URL shorteners",
+          "Misspelled or look-alike names",
+          "IP-address hosts",
+          "Confusing extra subdomains",
+          "URLs containing user information before an @ symbol",
+          "Internationalised domain names with characters that resemble Latin letters"
+        ]
+      },
+      {
+        "type": "key",
+        "heading": "Cues, not proof",
+        "text": "These are inspection cues, not proof by themselves."
       },
       {
         "type": "text",
@@ -218,21 +246,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S3",
-        "name": "NIST NICE \u2014 Free and Low-Cost Online Cybersecurity Learning Content",
+        "name": "NIST NICE — Free and Low-Cost Online Cybersecurity Learning Content",
         "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -250,9 +278,15 @@
         "body": "Do not use the phone number, email address, link or QR code provided in the message as your only route to confirmation. Instead, open the organisation's known app, type a trusted website address yourself, use a previously saved contact, or ask the person through a separate conversation you already use."
       },
       {
-        "type": "text",
+        "type": "list",
         "heading": "Verify the request, not just the sender name",
-        "body": "Ask: is this request expected? Is this the normal process? Is the amount, deadline or action consistent with what the organisation normally communicates? Does an independently reached official source confirm it?"
+        "style": "number",
+        "items": [
+          "Ask: is this request expected?",
+          "Is this the normal process?",
+          "Is the amount, deadline or action consistent with what the organisation normally communicates?",
+          "Does an independently reached official source confirm it?"
+        ]
       }
     ]
   },
@@ -265,21 +299,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S3",
-        "name": "NIST NICE \u2014 Free and Low-Cost Online Cybersecurity Learning Content",
+        "name": "NIST NICE — Free and Low-Cost Online Cybersecurity Learning Content",
         "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -292,9 +326,19 @@
         "body": "A familiar account can be compromised or impersonated. Contact the person using a different, previously known channel. Do not rely on the same account that sent the unusual request."
       },
       {
-        "type": "text",
+        "type": "list",
         "heading": "What to do after checking",
-        "body": "If the request is confirmed through a trusted channel, continue through that channel rather than the message link. If it cannot be confirmed, do not share information, send money or forward it. Report it through the messaging platform or the organisation's published reporting route where available. A classmate forwarding a grant message plus social proof ('several people registered already') still needs independent checking."
+        "style": "bullet",
+        "items": [
+          "If the request is confirmed through a trusted channel, continue through that channel rather than the message link.",
+          "If it cannot be confirmed, do not share information, send money or forward it.",
+          "Report it through the messaging platform or the organisation's published reporting route where available."
+        ]
+      },
+      {
+        "type": "key",
+        "heading": "Social proof still needs checking",
+        "text": "A classmate forwarding a grant message plus social proof ('several people registered already') still needs independent checking."
       },
       {
         "type": "checkpoint",
@@ -319,21 +363,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S5",
-        "name": "FTC \u2014 How To Recognize and Avoid Phishing Scams",
+        "name": "FTC — How To Recognize and Avoid Phishing Scams",
         "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -346,9 +390,17 @@
         "body": "A phishing message often tries to shape how quickly you respond. The sender may claim to be a bank, administrator, lecturer, support agent or friend. It may say your account will be closed, a payment will be reversed, a grant will expire or a parcel cannot be delivered."
       },
       {
-        "type": "text",
+        "type": "list",
         "heading": "Common pressure cues",
-        "body": "Authority: 'This is the account security team.' Urgency: 'Act in 10 minutes.' Fear: 'Your account will be permanently disabled.' Curiosity: 'See who viewed your profile.' Familiarity: using a known name, class or recent event. Reward: 'You have been selected for a cash benefit.'"
+        "style": "bullet",
+        "items": [
+          "Authority: 'This is the account security team.",
+          "Urgency: 'Act in 10 minutes.",
+          "Fear: 'Your account will be permanently disabled.",
+          "Curiosity: 'See who viewed your profile.",
+          "Familiarity: using a known name, class or recent event.",
+          "Reward: 'You have been selected for a cash benefit.'"
+        ]
       },
       {
         "type": "text",
@@ -366,21 +418,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S5",
-        "name": "FTC \u2014 How To Recognize and Avoid Phishing Scams",
+        "name": "FTC — How To Recognize and Avoid Phishing Scams",
         "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -388,14 +440,19 @@
     ],
     "blocks": [
       {
-        "type": "text",
+        "type": "list",
         "heading": "Replace urgency with a routine",
-        "body": "STOP: do not act just because the message says time is running out. CHECK: inspect what it asks you to do and whether the channel and destination make sense. VERIFY: contact the organisation or person independently."
+        "style": "number",
+        "items": [
+          "STOP: do not act just because the message says time is running out.",
+          "CHECK: inspect what it asks you to do and whether the channel and destination make sense.",
+          "VERIFY: contact the organisation or person independently."
+        ]
       },
       {
         "type": "text",
         "heading": "Do not overcorrect",
-        "body": "Legitimate organisations sometimes send urgent notices. Urgency alone does not prove phishing. The decision should come from the combined evidence and independent confirmation, not one word or emotion. An email saying your mailbox will be deleted in 15 minutes is designed to rush a sign-in \u2014 open the service from a saved bookmark instead."
+        "body": "Legitimate organisations sometimes send urgent notices. Urgency alone does not prove phishing. The decision should come from the combined evidence and independent confirmation, not one word or emotion. An email saying your mailbox will be deleted in 15 minutes is designed to rush a sign-in — open the service from a saved bookmark instead."
       },
       {
         "type": "checkpoint",
@@ -420,21 +477,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S6",
-        "name": "Google \u2014 Turn on 2-Step Verification",
+        "name": "Google — Turn on 2-Step Verification",
         "url": "https://support.google.com/accounts/answer/185839",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -452,9 +509,9 @@
         "body": "Voice phishing, often called vishing, uses a phone call or voice message to impersonate a bank, service provider, support desk, government office or someone you know. The caller may sound confident, know some personal details or claim there is an urgent problem."
       },
       {
-        "type": "text",
+        "type": "key",
         "heading": "The non-disclosure rule",
-        "body": "Do not read out an OTP, PIN, password or recovery code to a caller or send it in chat. Treat an unexpected request for a code as a serious warning. Do not approve a login prompt you did not initiate."
+        "text": "Do not read out an OTP, PIN, password or recovery code to a caller or send it in chat. Treat an unexpected request for a code as a serious warning. Do not approve a login prompt you did not initiate."
       }
     ]
   },
@@ -467,21 +524,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S6",
-        "name": "Google \u2014 Turn on 2-Step Verification",
+        "name": "Google — Turn on 2-Step Verification",
         "url": "https://support.google.com/accounts/answer/185839",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -521,14 +578,14 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
@@ -568,14 +625,14 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
@@ -627,21 +684,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S3",
-        "name": "NIST NICE \u2014 Free and Low-Cost Online Cybersecurity Learning Content",
+        "name": "NIST NICE — Free and Low-Cost Online Cybersecurity Learning Content",
         "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -669,21 +726,21 @@
     "sources": [
       {
         "key": "S1",
-        "name": "Google \u2014 Avoid & report phishing emails",
+        "name": "Google — Avoid & report phishing emails",
         "url": "https://support.google.com/mail/answer/8253?hl=en",
         "reviewed": "2026-11-30",
         "note": "Read in full"
       },
       {
         "key": "S2",
-        "name": "Cisco Networking Academy \u2014 Introduction to Cybersecurity",
+        "name": "Cisco Networking Academy — Introduction to Cybersecurity",
         "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
         "reviewed": "2026-11-30",
         "note": "Existence and free format confirmed via NIST catalogue entry"
       },
       {
         "key": "S3",
-        "name": "NIST NICE \u2014 Free and Low-Cost Online Cybersecurity Learning Content",
+        "name": "NIST NICE — Free and Low-Cost Online Cybersecurity Learning Content",
         "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content",
         "reviewed": "2026-11-30",
         "note": "Read in full"
@@ -696,9 +753,18 @@
         "body": "Possible actions include proceed through a known official channel, verify independently, report as suspicious, or do nothing until more information is available. If a message is legitimate but the link is unexpected, navigate to the service independently rather than using the link."
       },
       {
-        "type": "text",
         "heading": "Learn from the evidence",
-        "body": "After each choice, show which details supported it and which details were not decisive. For example, a professional logo is weak evidence; a matching known sender and independently confirmed notice are stronger evidence. Try three mini-cases in practice: a timetable email on a known list with no credential request, a cash-reward message with a shortened link, and a classmate urgently asking for money to a new account while saying not to call."
+        "body": "After each choice, show which details supported it and which details were not decisive. For example, a professional logo is ==weak evidence==; a matching known sender and independently confirmed notice are ==stronger evidence==."
+      },
+      {
+        "type": "list",
+        "heading": "Three mini-cases to try in practice",
+        "style": "bullet",
+        "items": [
+          "A timetable email on a known list with no credential request",
+          "A cash-reward message with a shortened link",
+          "A classmate urgently asking for money to a new account while saying not to call"
+        ]
       },
       {
         "type": "checkpoint",

@@ -77,7 +77,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
 
   return (
     <div className="mt-3 flex flex-col gap-2.5">
-      {sections.map((s, mi) => {
+      {sections.map((s) => {
         const open = openId === s.id;
         const doneCount = s.lessons.filter((l) => l.done).length + s.practice.filter((p) => p.attempted).length;
         const totalCount = s.lessons.length + s.practice.length;
@@ -96,7 +96,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                 <Icon icon={TILE_ICON[s.id] ?? BookOpen01Icon} size={19} strokeWidth={2} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-extrabold text-slate-900">Module {mi + 1}: {s.title}</span>
+                <span className="block truncate text-sm font-extrabold text-slate-900">{s.title}</span>
                 <span className="block truncate text-[11px] text-slate-500">{s.subtitle}</span>
               </span>
               <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-600" aria-label={`${doneCount} of ${totalCount} cleared`}>
@@ -108,14 +108,14 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
         }
 
         return (
-          <section key={s.id} aria-label={`Module ${mi + 1}: ${s.title}`} className="overflow-hidden rounded-2xl border-2 border-blue-600 bg-white">
+          <section key={s.id} aria-label={s.title} className="overflow-hidden rounded-2xl border-2 border-blue-600 bg-white">
             <div className="flex items-center justify-between gap-2 border-b border-slate-100 p-3.5 pb-3">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
                   <Icon icon={TILE_ICON[s.id] ?? BookOpen01Icon} size={19} strokeWidth={2} />
                 </span>
                 <div className="min-w-0">
-                  <h2 className="truncate text-sm font-extrabold text-slate-900">Module {mi + 1}: {s.title}</h2>
+                  <h2 className="truncate text-sm font-extrabold text-slate-900">{s.title}</h2>
                   <p className="truncate text-[11px] text-slate-500">{s.subtitle}</p>
                 </div>
               </div>
@@ -123,7 +123,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                 <span className="rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 font-mono text-xs font-bold text-blue-700" aria-label={`${doneCount} of ${totalCount} cleared`}>
                   {doneCount}/{totalCount}
                 </span>
-                <button onClick={() => setOpenId(null)} aria-label={`Collapse Module ${mi + 1}`} className="press flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100">
+                <button onClick={() => setOpenId(null)} aria-label={`Collapse ${s.title}`} className="press flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100">
                   <Icon icon={ChevronDownIcon} size={22} strokeWidth={2.4} className="rotate-180" />
                 </button>
               </div>
@@ -148,7 +148,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                         {lesson ? (
                           <Link
                             href={`/modules/${s.id}`}
-                            aria-label={`Open lesson ${mi + 1}.${lesson.index}: ${lesson.title}`}
+                            aria-label={`Open lesson: ${lesson.title}`}
                             className={`press flex min-h-[78px] flex-col justify-between rounded-xl border p-3 transition ${
                               isNextLesson
                                 ? 'border-blue-300 bg-blue-50/70 ring-1 ring-blue-400/40'
@@ -157,7 +157,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                           >
                             <div>
                               <span className={`block text-[10px] font-bold tracking-tight ${isNextLesson ? 'text-blue-600' : 'text-slate-400'}`}>
-                                {mi + 1}.{lesson.index} Lesson
+                                Lesson
                               </span>
                               <span className={`mt-0.5 line-clamp-2 block text-xs leading-snug font-bold ${isNextLesson ? 'text-blue-950' : 'text-slate-800'}`}>
                                 {lesson.title}
@@ -187,7 +187,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                               <div>
                                 <span className="flex items-center justify-between">
                                   <span className="text-[10px] font-bold tracking-tight text-slate-400">
-                                    {mi + 1}.{s.lessons.length + r + 1} Practice
+                                    Practice
                                   </span>
                                   <span className="rounded-sm bg-amber-400 px-1.5 py-px text-[9px] font-extrabold text-amber-950">
                                     {drill.difficulty.toUpperCase()}

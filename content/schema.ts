@@ -47,6 +47,19 @@ export const TextBlockSchema = z.object({
   body: z.string().min(1).max(2000),
 });
 
+export const ListBlockSchema = z.object({
+  type: z.literal('list'),
+  heading: z.string().min(1).max(120),
+  style: z.enum(['bullet', 'number']),
+  items: z.array(z.string().min(1).max(300)).min(2).max(6),
+});
+
+export const KeyPointBlockSchema = z.object({
+  type: z.literal('key'),
+  heading: z.string().min(1).max(120),
+  text: z.string().min(1).max(500),
+});
+
 export const CheckpointBlockSchema = z.object({
   type: z.literal('checkpoint'),
   heading: z.string().min(1).max(120),
@@ -56,7 +69,7 @@ export const CheckpointBlockSchema = z.object({
   explanation: z.string().min(1).max(600),
 });
 
-export const LessonBlockSchema = z.union([TextBlockSchema, CheckpointBlockSchema]);
+export const LessonBlockSchema = z.union([TextBlockSchema, ListBlockSchema, KeyPointBlockSchema, CheckpointBlockSchema]);
 
 export const LessonSchema = z.object({
   id: z.string().min(1),

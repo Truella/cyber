@@ -9,6 +9,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Celebration } from '@/components/ui/Celebration';
+import { KeyPoint, ListBody, Prose, renderInline, splitSentences } from '@/components/learn/RichText';
 
 function localKey(lessonId: string) {
   return `phishwise:lesson:${lessonId}`;
@@ -50,21 +51,30 @@ function CheckpointBlock({ block }: { block: Checkpoint }) {
         })}
       </div>
       {picked !== null && (
-        <p className={`animate-rise mt-2 rounded-xl px-3 py-2 text-sm leading-6 ${correct ? 'bg-emerald-50 text-emerald-900 ring-1 ring-inset ring-emerald-200' : 'bg-amber-50 text-amber-900 ring-1 ring-inset ring-amber-200'}`} role="status">
-          <span className="font-extrabold">{correct ? 'Correct. ' : 'Not quite. '}</span>
-          {block.explanation}
-        </p>
+        <div className={`animate-rise mt-2 rounded-xl px-3 py-2 ring-1 ring-inset ${correct ? 'bg-emerald-50 ring-emerald-200' : 'bg-amber-50 ring-amber-200'}`} role="status">
+          <p className={`text-sm leading-6 ${correct ? 'text-emerald-900' : 'text-amber-900'}`}>
+            <span className="font-extrabold">{correct ? 'Correct. ' : 'Not quite. '}</span>
+          </p>
+          <div className={`text-sm leading-6 ${correct ? 'text-emerald-900' : 'text-amber-900'}`}>
+            {splitSentences(block.explanation).map((s, i) => (
+              <p key={i} className={i > 0 ? 'mt-1.5' : undefined}>
+                {renderInline(s, `ex${i}`)}
+              </p>
+            ))}
+          </div>
+        </div>
       )}
     </div>
   );
 }
 
-export default function Player({ moduleId, lessons }: { moduleId: string; lessons: Lesson[] }) {
+export default function Player({ moduleId, lessons, nextModuleId }: { moduleId: string; lessons: Lesson[]; nextModuleId?: string | null }) {
   const [lessonIdx, setLessonIdx] = useState(0);
   const [blockIdx, setBlockIdx] = useState(0);
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [awardedXp, setAwardedXp] = useState<number | null>(null);
   const lesson = lessons[lessonIdx] ?? null;
 
   const lessonId = lesson?.id;
@@ -166,11 +176,29 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
   async function markComplete() {
     setSaving(true);
     setSaveError(null);
+    let repeat = false;
+    try {
+      repeat = window.localStorage.getItem(`phishwise:module:${moduleId}`) === 'completed';
+    } catch { /* private mode */ }
+    if (!repeat) {
+      try {
+        const res = await fetch('/api/progress');
+        if (res.ok) {
+          const data = await res.json();
+          const rows = Array.isArray(data) ? data : (data.progress ?? data.rows ?? []);
+          repeat = (Array.isArray(rows) ? rows : []).some(
+            (r: { module_id?: string; status?: string }) => r.module_id === moduleId && r.status === 'completed',
+          );
+        }
+      } catch { /* offline or signed out — fall back to device record */ }
+    }
     try {
       window.localStorage.setItem(`phishwise:module:${moduleId}`, 'completed');
       window.dispatchEvent(new Event('phishwise:progress'));
     } catch { /* private mode */ }
-    addXP(20);
+    const award = repeat ? 5 : 20;
+    addXP(award);
+    setAwardedXp(award);
     try {
       const res = await fetch('/api/progress', {
         method: 'POST',
@@ -193,8 +221,7 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
       <Link href="/modules" className="inline-flex items-center gap-1 text-sm font-bold text-blue-800">
         <Icon icon={ArrowLeft01Icon} size={17} strokeWidth={2.4} /> Modules
       </Link>
-      <p className="mt-2 text-xs font-bold tracking-[0.12em] text-blue-700 uppercase">{moduleId}</p>
-      <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{lesson.title}</h1>
+      <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">{lesson.title}</h1>
 
       <div
         className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200"
@@ -214,17 +241,32 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
         <h2 className="text-xl font-extrabold text-slate-900">{block.heading}</h2>
         {block.type === 'checkpoint' ? (
           <CheckpointBlock key={block.question} block={block} />
+        ) : block.type === 'list' ? (
+          <ListBody items={block.items} style={block.style} />
+        ) : block.type === 'key' ? (
+          <KeyPoint text={block.text} />
         ) : (
-          <p className="mt-2 text-[15px] leading-7 text-slate-700">{block.body}</p>
+          <Prose text={block.body} />
         )}
       </Card>
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <Button variant="secondary" onClick={goBack} disabled={lessonIdx === 0 && blockIdx === 0}>
-          <Icon icon={ArrowLeft01Icon} size={18} strokeWidth={2.4} /> Back
+      <div className="mt-3 flex items-center justify-between">
+        <Button
+          variant="secondary"
+          onClick={goBack}
+          disabled={lessonIdx === 0 && blockIdx === 0}
+          aria-label="Previous"
+          className="h-12 w-12 !rounded-full !px-0"
+        >
+          <Icon icon={ArrowLeft01Icon} size={20} strokeWidth={2.4} />
         </Button>
-        <Button onClick={goNext} disabled={isLastBlock && isLastLesson}>
-          {isLastBlock && !isLastLesson ? 'Next lesson' : 'Next'} <Icon icon={ArrowRight01Icon} size={18} strokeWidth={2.4} />
+        <Button
+          onClick={goNext}
+          disabled={isLastBlock && isLastLesson}
+          aria-label={isLastBlock && !isLastLesson ? 'Next lesson' : 'Next'}
+          className="h-12 w-12 !rounded-full !px-0"
+        >
+          <Icon icon={ArrowRight01Icon} size={20} strokeWidth={2.4} />
         </Button>
       </div>
 
@@ -236,9 +278,20 @@ export default function Player({ moduleId, lessons }: { moduleId: string; lesson
               <p className="animate-pop mt-1 text-base font-extrabold text-emerald-800">
                 Module complete — well done
               </p>
-              <Link href="/practice" className="mt-3 block">
-                <Button className="w-full">Practise what you learned</Button>
-              </Link>
+              {awardedXp !== null && (
+                <p className="mt-1 text-sm font-bold text-emerald-700">
+                  +{awardedXp} XP{awardedXp < 20 ? ' · revision bonus (already completed before)' : ''}
+                </p>
+              )}
+              {nextModuleId ? (
+                <Link href={`/modules/${nextModuleId}`} className="mt-3 block">
+                  <Button className="w-full">Proceed to next module</Button>
+                </Link>
+              ) : (
+                <Link href="/modules" className="mt-3 block">
+                  <Button className="w-full">Back to modules</Button>
+                </Link>
+              )}
             </div>
           ) : (
             <>
