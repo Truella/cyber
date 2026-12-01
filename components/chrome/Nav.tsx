@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import {
   BookOpen01Icon,
   Home01Icon,
-  ScanIcon,
   ChartBarLineIcon,
   Target01Icon,
 } from '@hugeicons/core-free-icons';
@@ -16,7 +15,6 @@ const TABS = [
   { href: '/', label: 'Home', icon: Home01Icon, match: (p: string) => p === '/' },
   { href: '/modules', label: 'Learn', icon: BookOpen01Icon, match: (p: string) => p.startsWith('/modules') || p.startsWith('/assessment') },
   { href: '/practice', label: 'Practice', icon: Target01Icon, match: (p: string) => p.startsWith('/practice') },
-  { href: '/inspect', label: 'Inspect', icon: ScanIcon, match: (p: string) => p.startsWith('/inspect') },
   { href: '/dashboard', label: 'Progress', icon: ChartBarLineIcon, match: (p: string) => p.startsWith('/dashboard') || p.startsWith('/certificate') },
 ];
 
@@ -24,7 +22,7 @@ export function BottomNav() {
   const pathname = usePathname();
   return (
     <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
-      <ul className="mx-auto grid max-w-md grid-cols-5">
+      <ul className="mx-auto grid max-w-md grid-cols-4">
         {TABS.map((t) => {
           const active = t.match(pathname);
           return (

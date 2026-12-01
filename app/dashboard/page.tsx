@@ -41,8 +41,20 @@ export default async function DashboardPage() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/sign-in');
 
+  // Backfill for accounts created before the auto-create trigger existed.
+  // Insert-only: never overwrites an existing profile.
+  await supabase.from('profiles').upsert(
+    {
+      id: user.id,
+      display_name:
+        (user.user_metadata as { display_name?: string } | null)?.display_name?.slice(0, 60) ||
+        'Student',
+    },
+    { onConflict: 'id', ignoreDuplicates: true },
+  );
+
   const [{ data: profile }, { data: progress }, { data: assessments }] = await Promise.all([
-    supabase.from('profiles').select('display_name, level, role').eq('id', user.id).single(),
+    supabase.from('profiles').select('display_name, role').eq('id', user.id).single(),
     supabase.from('module_progress').select('module_id, status'),
     supabase.from('assessments').select('type, score'),
   ]);
@@ -135,7 +147,7 @@ export default async function DashboardPage() {
       </div>
 
       <Card className="mt-5 p-4">
-        <p className="text-sm text-slate-600">Signed in as <span className="font-bold text-slate-800">{user.email}</span> · {profile?.level ?? '—'} Level</p>
+        <p className="text-sm text-slate-600">Signed in as <span className="font-bold text-slate-800">{user.email}</span></p>
         <div className="mt-3 flex flex-col gap-2">
           <SignOutButton />
           <DeleteAccountButton />

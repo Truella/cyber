@@ -3,7 +3,6 @@ import {
   ArrowRight01Icon,
   CheckmarkCircle02Icon,
   Clock01Icon,
-  ScanIcon,
   ShieldCheckIcon,
 } from '@hugeicons/core-free-icons';
 import { Icon } from '@/components/ui/Icon';
@@ -29,10 +28,6 @@ export default function Home() {
             <Link href="/modules" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-base font-bold text-slate-900">
               Start learning
               <Icon icon={ArrowRight01Icon} size={18} strokeWidth={2.2} />
-            </Link>
-            <Link href="/inspect" className="press flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-base font-bold text-white ring-1 ring-white/40 backdrop-blur-sm">
-              <Icon icon={ScanIcon} size={18} strokeWidth={2} />
-              Check a link
             </Link>
           </div>
           <ul className="mt-5 flex flex-col gap-2 text-[13px] font-semibold text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-1.5">

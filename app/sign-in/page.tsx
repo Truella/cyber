@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { GoogleIcon, LockKeyIcon } from '@hugeicons/core-free-icons';
+import { LockKeyIcon } from '@hugeicons/core-free-icons';
 import { createClient } from '@/lib/supabase/client';
 import { Icon } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Alert, Field, TextInput } from '@/components/ui/Field';
+import { Alert, Field, PasswordInput, TextInput } from '@/components/ui/Field';
 
 export default function SignInPage() {
   const router = useRouter();
@@ -34,14 +34,6 @@ export default function SignInPage() {
     }
   }
 
-  async function onGoogle() {
-    const supabase = createClient();
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/dashboard` },
-    });
-  }
-
   return (
     <div className="py-6">
       <Card className="p-5 sm:p-6">
@@ -55,13 +47,10 @@ export default function SignInPage() {
             <TextInput type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
           </Field>
           <Field label="Password">
-            <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+            <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
           </Field>
           {error && <Alert>{error}</Alert>}
           <Button type="submit" loading={loading}>Sign in</Button>
-          <Button type="button" variant="secondary" onClick={onGoogle}>
-            <Icon icon={GoogleIcon} size={18} /> Continue with Google
-          </Button>
         </form>
         <p className="mt-4 text-center text-sm text-slate-600">
           New here? <Link href="/sign-up" className="font-bold text-blue-800 underline underline-offset-2">Create an account</Link>

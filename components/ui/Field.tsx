@@ -1,4 +1,8 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
+'use client';
+
+import { useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { EyeIcon, ViewOffSlashIcon } from '@hugeicons/core-free-icons';
+import { Icon } from './Icon';
 
 export const inputCls =
   'min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600';
@@ -27,6 +31,24 @@ export function Field({
 
 export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${inputCls} ${props.className ?? ''}`} />;
+}
+
+export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  const [show, setShow] = useState(false);
+  return (
+    <span className="relative block">
+      <input {...props} type={show ? 'text' : 'password'} className={`${inputCls} pr-11 ${props.className ?? ''}`} />
+      <button
+        type="button"
+        onClick={() => setShow((s) => !s)}
+        aria-label={show ? 'Hide password' : 'Show password'}
+        aria-pressed={show}
+        className="press absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+      >
+        <Icon icon={show ? ViewOffSlashIcon : EyeIcon} size={19} strokeWidth={2} />
+      </button>
+    </span>
+  );
 }
 
 export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {

@@ -77,8 +77,10 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
 
   return (
     <div className="mt-3 flex flex-col gap-2.5">
-      {sections.map((s) => {
+      {sections.map((s, i) => {
         const open = openId === s.id;
+        const locked = i > 0 && sections[i - 1].status !== 'completed';
+        const prevTitle = i > 0 ? sections[i - 1].title : '';
         const doneCount = s.lessons.filter((l) => l.done).length + s.practice.filter((p) => p.attempted).length;
         const totalCount = s.lessons.length + s.practice.length;
         const complete = s.status === 'completed';
@@ -88,20 +90,25 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
           return (
             <button
               key={s.id}
-              onClick={() => setOpenId(s.id)}
+              onClick={() => setOpenId(openId === s.id ? null : s.id)}
               aria-expanded={false}
-              className="press flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left"
+              aria-label={locked ? `${s.title} — locked. ${prevTitle ? `Complete ${prevTitle} first.` : ''}` : undefined}
+              className={`press flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left ${locked ? 'opacity-80' : ''}`}
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-                <Icon icon={TILE_ICON[s.id] ?? BookOpen01Icon} size={19} strokeWidth={2} />
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${locked ? 'bg-slate-200 text-slate-500' : 'bg-blue-50 text-blue-700'}`}>
+                <Icon icon={locked ? LockKeyIcon : (TILE_ICON[s.id] ?? BookOpen01Icon)} size={19} strokeWidth={2} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-extrabold text-slate-900">{s.title}</span>
-                <span className="block truncate text-[11px] text-slate-500">{s.subtitle}</span>
+                <span className="block truncate text-[11px] text-slate-500">
+                  {locked ? `Locked — complete ${prevTitle} first` : s.subtitle}
+                </span>
               </span>
-              <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-600" aria-label={`${doneCount} of ${totalCount} cleared`}>
-                {doneCount}/{totalCount}
-              </span>
+              {!locked && (
+                <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-600" aria-label={`${doneCount} of ${totalCount} cleared`}>
+                  {doneCount}/{totalCount}
+                </span>
+              )}
               <Icon icon={ChevronDownIcon} size={20} strokeWidth={2.4} className="shrink-0 text-slate-400" />
             </button>
           );
@@ -146,6 +153,27 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                       />
                       <div className="grid grid-cols-2 gap-2.5">
                         {lesson ? (
+                          locked ? (
+                            <div
+                              aria-label={`${lesson.title} — locked`}
+                              className="flex min-h-[78px] cursor-not-allowed flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3 opacity-70"
+                            >
+                              <div>
+                                <span className="block text-[10px] font-bold tracking-tight text-slate-400">
+                                  Lesson
+                                </span>
+                                <span className="mt-0.5 line-clamp-2 block text-xs leading-snug font-bold text-slate-800">
+                                  {lesson.title}
+                                </span>
+                              </div>
+                              <div className="mt-2 flex items-center justify-between border-t border-slate-200/60 pt-1">
+                                <span className="text-[10px] text-slate-400">
+                                  {lesson.minutes} min
+                                </span>
+                                <Icon icon={LockKeyIcon} size={14} strokeWidth={2.2} className="text-slate-400" />
+                              </div>
+                            </div>
+                          ) : (
                           <Link
                             href={`/modules/${s.id}`}
                             aria-label={`Open lesson: ${lesson.title}`}
@@ -176,6 +204,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                               ) : null}
                             </div>
                           </Link>
+                          )
                         ) : <div aria-hidden="true" />}
                         {drill ? (
                           <div
@@ -218,9 +247,16 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                 <p className="flex min-w-0 items-center gap-1 text-[11px] text-slate-500">
                   <Icon icon={ArrowRight01Icon} size={14} className="shrink-0 text-blue-600" />
                   <span className="truncate">
-                    {complete ? 'Module complete — review anytime' : s.nextUp ? `Next: ${s.nextUp.label}` : `${s.estMinutes} min module`}
+                    {locked
+                      ? `Locked — complete ${prevTitle} first`
+                      : complete ? 'Module complete — review anytime' : s.nextUp ? `Next: ${s.nextUp.label}` : `${s.estMinutes} min module`}
                   </span>
                 </p>
+                {locked ? (
+                  <span className="flex shrink-0 items-center gap-1 rounded-lg bg-slate-200 px-3.5 py-1.5 text-xs font-bold text-slate-500">
+                    <Icon icon={LockKeyIcon} size={14} strokeWidth={2.4} /> Locked
+                  </span>
+                ) : (
                 <Link
                   href={`/modules/${s.id}`}
                   aria-label={`Open ${s.id} module player`}
@@ -228,6 +264,7 @@ export function ModulesAccordion({ sections, defaultOpenId }: { sections: Module
                 >
                   {complete ? 'Review' : 'Continue'} <Icon icon={ArrowRight01Icon} size={14} strokeWidth={2.6} />
                 </Link>
+                )}
               </div>
             </div>
           </section>

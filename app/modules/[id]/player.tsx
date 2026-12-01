@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon, CheckmarkCircle02Icon } from '@hugeicons/core-free-icons';
+import { ArrowLeft01Icon, ArrowRight01Icon, Cancel01Icon, CheckmarkCircle02Icon, LockKeyIcon } from '@hugeicons/core-free-icons';
 import type { CheckpointBlock as Checkpoint, Lesson } from '@/lib/content';
 import { addXP } from '@/lib/xp';
 import { Icon } from '@/components/ui/Icon';
@@ -15,7 +15,7 @@ function localKey(lessonId: string) {
   return `phishwise:lesson:${lessonId}`;
 }
 
-function CheckpointBlock({ block }: { block: Checkpoint }) {
+function CheckpointBlock({ block, onAnswered }: { block: Checkpoint; onAnswered?: () => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   const correct = picked !== null && picked === block.answer;
   return (
@@ -28,7 +28,10 @@ function CheckpointBlock({ block }: { block: Checkpoint }) {
           return (
             <button
               key={i}
-              onClick={() => setPicked(i)}
+              onClick={() => {
+              if (picked === null) onAnswered?.();
+              setPicked(i);
+            }}
               aria-pressed={selected}
               className={`press flex min-h-[48px] items-center gap-3 rounded-xl border-2 px-3.5 py-2.5 text-left text-sm font-semibold ${
                 revealed && i === block.answer
@@ -68,17 +71,96 @@ function CheckpointBlock({ block }: { block: Checkpoint }) {
   );
 }
 
-export default function Player({ moduleId, lessons, nextModuleId }: { moduleId: string; lessons: Lesson[]; nextModuleId?: string | null }) {
+function quizKey(lessonId: string) {
+  return `phishwise:quiz:${lessonId}`;
+}
+
+function readQuiz(lessonId: string): number[] {
+  try {
+    const raw = window.localStorage.getItem(quizKey(lessonId));
+    const arr = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(arr) ? arr.filter((n): n is number => Number.isInteger(n) && n >= 0) : [];
+  } catch {
+    return [];
+  }
+}
+
+export default function Player({ moduleId, lessons, nextModuleId, prevModuleId, prevModuleTitle }: { moduleId: string; lessons: Lesson[]; nextModuleId?: string | null; prevModuleId?: string | null; prevModuleTitle?: string | null }) {
   const [lessonIdx, setLessonIdx] = useState(0);
   const [blockIdx, setBlockIdx] = useState(0);
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [awardedXp, setAwardedXp] = useState<number | null>(null);
+  const [quizDone, setQuizDone] = useState<Record<string, number[]>>({});
+  const [unlocked, setUnlocked] = useState(prevModuleId == null);
   const lesson = lessons[lessonIdx] ?? null;
+
+  // Quiz progress: which checkpoint blocks were answered, per lesson.
+  // Loaded post-hydration (like block position) to avoid SSR mismatch.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const next: Record<string, number[]> = {};
+      for (const l of lessons) next[l.id] = readQuiz(l.id);
+      if (!cancelled) setQuizDone(next);
+    })();
+    return () => { cancelled = true; };
+  }, [lessons]);
+
+  const markAnswered = useCallback((id: string, idx: number) => {
+    setQuizDone((prev) => {
+      const cur = prev[id] ?? readQuiz(id);
+      if (cur.includes(idx)) return prev;
+      const nextArr = [...cur, idx];
+      try {
+        window.localStorage.setItem(quizKey(id), JSON.stringify(nextArr));
+      } catch { /* private mode */ }
+      return { ...prev, [id]: nextArr };
+    });
+  }, []);
+
+  const quizTotal = lessons.reduce(
+    (n, l) => n + l.blocks.filter((b) => b.type === 'checkpoint').length,
+    0,
+  );
+  const quizAnswered = lessons.reduce((n, l) => {
+    const valid = (quizDone[l.id] ?? []).filter(
+      (i) => l.blocks[i]?.type === 'checkpoint',
+    );
+    return n + new Set(valid).size;
+  }, 0);
+  const quizzesComplete = quizTotal > 0 && quizAnswered >= quizTotal;
 
   const lessonId = lesson?.id;
   const blockCount = lesson?.blocks.length ?? 0;
+
+  // Sequential lock: a module opens only once the previous one is complete
+  // on this device or on the account (covers other devices when online).
+  useEffect(() => {
+    if (!prevModuleId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        if (window.localStorage.getItem(`phishwise:module:${prevModuleId}`) === 'completed') {
+          if (!cancelled) setUnlocked(true);
+          return;
+        }
+      } catch { /* private mode */ }
+      try {
+        const res = await fetch('/api/progress');
+        if (res.ok) {
+          const data = await res.json();
+          const rows = Array.isArray(data) ? data : (data.progress ?? data.rows ?? []);
+          const ok = (Array.isArray(rows) ? rows : []).some(
+            (r: { module_id?: string; status?: string }) => r.module_id === prevModuleId && r.status === 'completed',
+          );
+          if (ok && !cancelled) setUnlocked(true);
+        }
+      } catch { /* offline — device record above already checked */ }
+    })();
+    return () => { cancelled = true; };
+  }, [moduleId, prevModuleId]);
   useEffect(() => {
     if (!lessonId) return;
     let cancelled = false;
@@ -174,6 +256,12 @@ export default function Player({ moduleId, lessons, nextModuleId }: { moduleId: 
   }
 
   async function markComplete() {
+    if (!quizzesComplete) {
+      setSaveError(
+        `Answer all check-yourself questions first (${quizAnswered} of ${quizTotal} answered).`,
+      );
+      return;
+    }
     setSaving(true);
     setSaveError(null);
     let repeat = false;
@@ -216,6 +304,28 @@ export default function Player({ moduleId, lessons, nextModuleId }: { moduleId: 
     }
   }
 
+  if (!unlocked) {
+    return (
+      <div className="py-6">
+        <Link href="/modules" className="inline-flex items-center gap-1 text-sm font-bold text-blue-800">
+          <Icon icon={ArrowLeft01Icon} size={17} strokeWidth={2.4} /> Modules
+        </Link>
+        <Card className="mt-3 p-6 text-center">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+            <Icon icon={LockKeyIcon} size={24} strokeWidth={2} />
+          </span>
+          <h1 className="mt-3 text-xl font-extrabold tracking-tight text-slate-900">Locked for now</h1>
+          <p className="mx-auto mt-1 max-w-xs text-sm leading-6 text-slate-600">
+            Finish{prevModuleTitle ? ` ${prevModuleTitle}` : ' the previous module'} first to unlock this module.
+          </p>
+          <Link href="/modules" className="mt-4 block">
+            <Button className="w-full">Back to modules</Button>
+          </Link>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="py-6">
       <Link href="/modules" className="inline-flex items-center gap-1 text-sm font-bold text-blue-800">
@@ -240,7 +350,7 @@ export default function Player({ moduleId, lessons, nextModuleId }: { moduleId: 
       <Card key={`${lesson.id}-${blockIdx}`} className="animate-rise mt-3 p-5">
         <h2 className="text-xl font-extrabold text-slate-900">{block.heading}</h2>
         {block.type === 'checkpoint' ? (
-          <CheckpointBlock key={block.question} block={block} />
+          <CheckpointBlock key={block.question} block={block} onAnswered={() => markAnswered(lesson.id, blockIdx)} />
         ) : block.type === 'list' ? (
           <ListBody items={block.items} style={block.style} />
         ) : block.type === 'key' ? (
@@ -296,9 +406,17 @@ export default function Player({ moduleId, lessons, nextModuleId }: { moduleId: 
           ) : (
             <>
               <p className="text-sm font-bold text-slate-800">Finished every part? Lock it in.</p>
-              <Button onClick={markComplete} loading={saving} className="mt-2 w-full !bg-emerald-600 shadow-[0_3px_0_#065f46] hover:!bg-emerald-500">
+              <p className="mt-1 text-xs font-semibold text-slate-500">
+                Check-yourself: {quizAnswered} of {quizTotal} answered
+              </p>
+              <Button onClick={markComplete} loading={saving} disabled={!quizzesComplete} className="mt-2 w-full !bg-emerald-600 shadow-[0_3px_0_#065f46] hover:!bg-emerald-500">
                 Mark module complete
               </Button>
+              {!quizzesComplete && (
+                <p className="mt-2 text-xs font-semibold text-slate-500">
+                  Answer every check-yourself question above to unlock completion.
+                </p>
+              )}
               {saveError && (
                 <p role="status" className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-inset ring-amber-200">
                   {saveError}

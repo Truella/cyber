@@ -43,6 +43,30 @@
         "type": "text",
         "heading": "Social engineering",
         "body": "Social engineering is the broader use of manipulation to influence someone into revealing information, bypassing a safeguard or taking an action. Phishing is one common form. Attackers may exploit trust, familiarity, authority, urgency, fear, curiosity or the promise of a reward."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A classmate's WhatsApp message looks ordinary but asks you to pay a small fee through a link. What matters most?",
+        "options": [
+          "Who the message appears to come from.",
+          "What it asks you to do and whether that request can be confirmed independently.",
+          "Whether the message contains a link."
+        ],
+        "answer": 1,
+        "explanation": "B is the habit the lesson teaches: judge the request and confirm it independently. A is weak because accounts can be impersonated, and C is weak because legitimate messages also contain links."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "Which of these can a phishing attempt ask for?",
+        "options": [
+          "Only your password.",
+          "A password, bank details, an OTP, a payment, a download or a sign-in, among others.",
+          "Only money."
+        ],
+        "answer": 1,
+        "explanation": "B lists the range from the lesson. A and C are too narrow: phishing seeks information, access, money or actions through many channels."
       }
     ]
   },
@@ -102,6 +126,30 @@
         ],
         "answer": 1,
         "explanation": "A is too broad: legitimate messages can contain links. C is too narrow: phishing can be polished and can arrive through many channels. Phishing is defined by deception and the action or information being sought, not by one visual clue."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "You get an unexpected grant message. What is the safest first response?",
+        "options": [
+          "Follow the message link quickly before it expires.",
+          "Pause, inspect what is requested and where links lead, then contact the organisation through a channel you already know.",
+          "Forward it to classmates so they can check it too."
+        ],
+        "answer": 1,
+        "explanation": "B is the STOP, CHECK, VERIFY routine. A obeys the pressure, and C spreads a possibly malicious message to others."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "Why should you not verify through contact details supplied in a suspicious message?",
+        "options": [
+          "Those channels may route back to the attacker.",
+          "Those channels are always switched off.",
+          "Verification is unnecessary once you feel suspicious."
+        ],
+        "answer": 0,
+        "explanation": "A is the reason: only an independently located channel breaks the attacker's control. B overstates it, and C skips the verification the lesson requires."
       }
     ]
   },
@@ -163,6 +211,30 @@
         "type": "key",
         "heading": "The path does not decide ownership",
         "text": "The path is content on the host; it does not change who controls the domain."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "In the hostname portal.example.com, which part is the registered domain?",
+        "options": [
+          "portal.example.com",
+          "example.com",
+          "portal"
+        ],
+        "answer": 1,
+        "explanation": "B is correct: portal is a subdomain, and the registered domain is example.com. Read hostnames from right to left."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A message shows the text lasu.edu.ng but its link goes to lasu.edu.ng.account-check.com. Who controls the destination?",
+        "options": [
+          "LASU, because its name appears in the link.",
+          "Whoever controls account-check.com.",
+          "Nobody, until the link is opened."
+        ],
+        "answer": 1,
+        "explanation": "B is correct: a brand name inside a longer hostname does not transfer ownership. The registered domain, read from the right, decides who controls it."
       }
     ]
   },
@@ -234,6 +306,30 @@
         ],
         "answer": 1,
         "explanation": "The hostname ends in account-check.com. The text lasu.edu.ng is a subdomain label controlled within that hostname, not proof of a LASU-controlled domain. /login is a path. HTTPS only describes the connection encryption; it does not establish legitimacy."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A website shows a padlock and uses https. What does that prove?",
+        "options": [
+          "The website is honest and safe to enter details into.",
+          "Only that the connection between the browser and the site is encrypted.",
+          "That the site is officially affiliated with the brand it shows."
+        ],
+        "answer": 1,
+        "explanation": "B is all HTTPS guarantees. A and C confuse encryption with honesty: phishing sites routinely use HTTPS too."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "Which link deserves the most caution?",
+        "options": [
+          "https://lasu.edu.ng/news",
+          "https://lasu.edu.ng@evil.com/login",
+          "https://portal.lasu.edu.ng/students"
+        ],
+        "answer": 1,
+        "explanation": "B uses the userinfo trick: everything before the @ is credentials, and the real host is evil.com. A and C sit under the genuine lasu.edu.ng domain."
       }
     ]
   },
@@ -287,6 +383,30 @@
           "Is the amount, deadline or action consistent with what the organisation normally communicates?",
           "Does an independently reached official source confirm it?"
         ]
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "You receive a bursary notice you were not expecting. The bursary itself might be real. What should you do?",
+        "options": [
+          "Apply through the message link, since the bursary exists.",
+          "Verify the claim through a channel that does not depend on the message.",
+          "Ignore it completely; unexpected messages are always fake."
+        ],
+        "answer": 1,
+        "explanation": "B is correct: a real subject does not validate the message carrying it. A trusts an unconfirmed route, and C discards possibly genuine notices instead of verifying."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "Which of these counts as an independent confirmation route?",
+        "options": [
+          "The phone number given in the message.",
+          "A QR code printed inside the same message.",
+          "Typing the organisation's website address yourself, or using its known app."
+        ],
+        "answer": 2,
+        "explanation": "C breaks dependence on the message; A and B stay inside channels the sender controls."
       }
     ]
   },
@@ -351,6 +471,18 @@
         ],
         "answer": 2,
         "explanation": "The supplied number and reply channel are controlled by the sender and may connect you to the impersonator. Independent verification uses a separate trusted route."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A forwarded grant message says several people already registered, but nobody you trust confirmed it. What now?",
+        "options": [
+          "Register quickly before the slots run out.",
+          "Treat it as still unverified and check it independently.",
+          "Forward it so more people can confirm it."
+        ],
+        "answer": 1,
+        "explanation": "B is correct: social proof inside an unconfirmed forward is still unconfirmed. A obeys manufactured urgency, and C spreads the lure further."
       }
     ]
   },
@@ -394,10 +526,10 @@
         "heading": "Common pressure cues",
         "style": "bullet",
         "items": [
-          "Authority: 'This is the account security team.",
-          "Urgency: 'Act in 10 minutes.",
-          "Fear: 'Your account will be permanently disabled.",
-          "Curiosity: 'See who viewed your profile.",
+          "Authority: 'This is the account security team.'",
+          "Urgency: 'Act in 10 minutes.'",
+          "Fear: 'Your account will be permanently disabled.'",
+          "Curiosity: 'See who viewed your profile.'",
           "Familiarity: using a known name, class or recent event.",
           "Reward: 'You have been selected for a cash benefit.'"
         ]
@@ -406,6 +538,30 @@
         "type": "text",
         "heading": "Why these cues work",
         "body": "When a message creates fear, excitement or time pressure, it can make immediate action feel more important than checking. The cue itself does not prove fraud, but it is a reason to slow down and examine the request."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A message says 'Act in 10 minutes or your account will be permanently disabled.' Which pressure cues are these?",
+        "options": [
+          "Urgency and fear.",
+          "Curiosity and reward.",
+          "Authority and familiarity."
+        ],
+        "answer": 0,
+        "explanation": "A names both: a 10-minute deadline (urgency) plus threatened account loss (fear). Neither cue proves fraud, but both are reasons to slow down and verify."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A notice uses your real name, class and a lecturer's name, then demands an immediate payment. What does the familiarity change?",
+        "options": [
+          "Nothing: verify the request the same way.",
+          "It proves the message is genuine.",
+          "It means the link is safe to open."
+        ],
+        "answer": 0,
+        "explanation": "A is correct: attackers routinely reuse public details like names and classes. Familiarity never replaces independent verification."
       }
     ]
   },
@@ -465,6 +621,30 @@
         ],
         "answer": 1,
         "explanation": "Urgency can appear in both legitimate and fraudulent communications. Treat it as a reason to slow down and verify, not as a standalone verdict."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "What does VERIFY mean in the STOP, CHECK, VERIFY routine?",
+        "options": [
+          "Reply to the message and ask whether it is real.",
+          "Contact the organisation or person through an independent channel.",
+          "Wait one hour, then follow the message link."
+        ],
+        "answer": 1,
+        "explanation": "B is VERIFY: reach them through a channel you find yourself. A asks the attacker, and C merely delays obeying it."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "What does CHECK require before you act?",
+        "options": [
+          "Inspect what is being asked and whether the channel and destination make sense.",
+          "Scan the message for spelling mistakes only.",
+          "Check that the sender's profile photo looks real."
+        ],
+        "answer": 0,
+        "explanation": "A is CHECK as taught. B and C rely on surface polish, which phishing copies easily."
       }
     ]
   },
@@ -512,6 +692,30 @@
         "type": "key",
         "heading": "The non-disclosure rule",
         "text": "Do not read out an OTP, PIN, password or recovery code to a caller or send it in chat. Treat an unexpected request for a code as a serious warning. Do not approve a login prompt you did not initiate."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A caller who sounds like a bank agent asks you to read out the OTP just sent to your phone. What should you do?",
+        "options": [
+          "Read it out; the caller sounds professional and knows your name.",
+          "Refuse: the code is for you to enter into the service’s own flow, never to hand over.",
+          "Read out half the code as a compromise."
+        ],
+        "answer": 1,
+        "explanation": "B states the non-disclosure rule. A trusts confidence and personal details, which vishing callers fake; C is unsafe because any part of a code can complete the attacker’s action."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "What makes vishing convincing even when the story is false?",
+        "options": [
+          "A confident tone, some personal details, or a claimed urgent problem.",
+          "Loud background office noise.",
+          "The call arriving from an unknown number."
+        ],
+        "answer": 0,
+        "explanation": "A lists the impersonation toolkit from the lesson. B and C are incidental: scammers can fake office sounds, and genuine organisations also call from unfamiliar numbers."
       }
     ]
   },
@@ -566,6 +770,30 @@
         ],
         "answer": 2,
         "explanation": "An OTP can authorise an action. A caller's claim of being a security agent does not make it safe to disclose. Sharing only part of a code is not a safe compromise."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "After hanging up on a suspicious caller, what is the correct next step?",
+        "options": [
+          "Call back the number that just called you.",
+          "Find the organisation’s number independently and call it yourself.",
+          "Text the OTP to the caller so they can verify you."
+        ],
+        "answer": 1,
+        "explanation": "B is the independent callback routine: a number you locate yourself cannot be the attacker’s line. A redials the suspect, and C hands over the code."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "You already shared a code with a suspicious caller. What should you do now?",
+        "options": [
+          "Wait and see whether anything happens.",
+          "Contact the service or bank immediately through a trusted channel and secure the account.",
+          "Share a second code to cancel the first one."
+        ],
+        "answer": 1,
+        "explanation": "B limits the damage: secure the account, change credentials through the genuine service, and review activity. A gives the attacker time, and C hands over more."
       }
     ]
   },
@@ -613,6 +841,30 @@
         "type": "text",
         "heading": "Multi-factor authentication",
         "body": "MFA adds another proof of identity beyond the password, such as an authenticator-app code, a security key or an approval prompt. It can reduce the risk from a stolen password. Prefer phishing-resistant methods such as passkeys or security keys where supported; otherwise use the strongest practical option offered by the service."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "Why is reusing one password across accounts dangerous?",
+        "options": [
+          "It makes passwords harder to remember.",
+          "One leaked password lets attackers try it on your other accounts.",
+          "Password managers cannot store a reused password."
+        ],
+        "answer": 1,
+        "explanation": "B is the credential-stuffing risk the lesson describes. A is backwards, and C is false."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "How should you protect a password manager itself?",
+        "options": [
+          "With a strong master password plus multi-factor protection.",
+          "By writing the master password on paper near your desk.",
+          "It needs no protection because it is software."
+        ],
+        "answer": 0,
+        "explanation": "A matches the lesson: the vault guarding every password deserves the strongest lock. B exposes the master key, and C leaves every stored password one breach away."
       }
     ]
   },
@@ -672,6 +924,18 @@
         ],
         "answer": 1,
         "explanation": "Unique passwords reduce password-reuse risk, but they do not prevent phishing or every form of account compromise. MFA remains an important additional layer."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "You receive repeated sign-in approval prompts you did not initiate. What should you do?",
+        "options": [
+          "Approve one so the notifications stop.",
+          "Deny them and review account security from the genuine service.",
+          "Ignore them; approval prompts are harmless."
+        ],
+        "answer": 1,
+        "explanation": "B is correct: unexpected prompts can mean someone holds your password, so deny and check sessions, devices and recovery details. A grants access, and C ignores the warning."
       }
     ]
   },
@@ -714,6 +978,30 @@
         "type": "text",
         "heading": "A practical decision sequence",
         "body": "Ask: was I expecting this? Does the sender address or account make sense? What is being requested? Does the destination match the claimed organisation? Is there pressure to disclose a secret, pay unexpectedly or bypass a normal process? Can I confirm it through a separate trusted channel?"
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A class group shares a timetable PDF with a deadline in it. What makes it likely legitimate?",
+        "options": [
+          "The deadline it contains.",
+          "An expected context with no credential request, pressure or sensitive demand.",
+          "An official-looking logo at the top."
+        ],
+        "answer": 1,
+        "explanation": "B combines the strong signals: expected setting plus nothing sensitive asked. A and C are weak evidence on their own — deadlines and logos appear in scams too."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "Which habit best describes accurate judgement?",
+        "options": [
+          "Label every unexpected message a scam.",
+          "Weigh context, sender, destination, request and independent confirmation.",
+          "Trust any message written in institutional language."
+        ],
+        "answer": 1,
+        "explanation": "B is the lesson’s decision sequence. A overcorrects into treating everything as fraud, and C trusts polish over evidence."
       }
     ]
   },
@@ -777,6 +1065,18 @@
         ],
         "answer": 1,
         "explanation": "A logo can be copied and timing is weak evidence. Independent confirmation through a known portal is stronger. This exercise deliberately includes a legitimate notice so learners do not equate every link or institutional message with phishing."
+      },
+      {
+        "type": "checkpoint",
+        "heading": "Check yourself",
+        "question": "A cash-reward message with a shortened link arrives unexpectedly. What is the right action?",
+        "options": [
+          "Open the link to inspect the reward details.",
+          "Treat the shortened destination as opaque and verify through a known official channel.",
+          "Forward it to classmates to compare notes."
+        ],
+        "answer": 1,
+        "explanation": "B is correct: shorteners hide the destination, and rewards plus urgency are classic lures. A opens an unknown page, and C spreads the message."
       }
     ]
   }

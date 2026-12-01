@@ -45,7 +45,7 @@ Not: accredited course, live phishing simulation, malware scanner / safety guara
 
 Confirmed functionality:
 
-- Accounts/profile: email/Google sign-up, consent screen recorded in `profiles.consent_at`, stores only `display_name`, `level`, `consent_at`; sign-out; account + linked data deletion.
+- Accounts/profile: email sign-up, consent screen recorded in `profiles.consent_at`, stores only `display_name`, `consent_at`; sign-out; account + linked data deletion.
 - Baseline (pre): 5 scenario items, Form A/B random + stored, server-side scoring, 0–5 saved as `pre`, once only.
 - Modules M1–M7: 5–10 min micro-lessons as data; render at 360px with no horizontal scroll; `not_started`/`in_progress`/`completed`; resumable.
 - Practice engine: channels `whatsapp`, `email`, `sms`, `call`, `url`; after each answer show correct/incorrect + explanation + red flags; save `attempts`; include fraudulent and legitimate items.

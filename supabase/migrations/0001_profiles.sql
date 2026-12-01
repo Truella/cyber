@@ -16,7 +16,7 @@ create policy "own profile read" on public.profiles for select using (auth.uid()
 drop policy if exists "own profile insert" on public.profiles;
 create policy "own profile insert" on public.profiles for insert with check (auth.uid() = id);
 
-drop policy if exists "own profile update" on public.profiles for update on public.profiles;
+drop policy if exists "own profile update" on public.profiles;
 create policy "own profile update" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 
 drop policy if exists "own profile delete" on public.profiles;

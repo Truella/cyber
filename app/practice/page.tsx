@@ -27,7 +27,7 @@ export default function PracticePage() {
       <PageHeader
         kicker="Practice"
         title="Spot it in the wild"
-        lede="Realistic messages with instant feedback. Everything here is a fictional training simulation — real units never send these exact messages."
+        lede="Simulated messages with instant feedback."
       />
       <Card className="mt-4 border-amber-200 bg-amber-50/70 p-4">
         <p className="text-sm font-extrabold text-amber-900">Drills are being reworked</p>
@@ -41,12 +41,12 @@ export default function PracticePage() {
         const items = getPracticeScenarios(m.id);
         if (items.length === 0) return null;
         return (
-          <section key={m.id} aria-label={`${m.id} scenarios`} className="mt-5">
+          <section key={m.id} aria-label={`${m.title} scenarios`} className="mt-5">
             <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
                 <Icon icon={Target01Icon} size={18} strokeWidth={2} />
               </span>
-              {m.id} · {m.title}
+              {m.title}
             </h2>
             <ul className="mt-2 flex flex-col gap-2" aria-label="Drills coming soon">
               {items.map((s) => {
