@@ -5,7 +5,6 @@ import {
   BookOpen01Icon,
   CheckmarkBadge01Icon,
   Medal01Icon,
-  ScanIcon,
   Target01Icon,
   TrophyIcon,
 } from '@hugeicons/core-free-icons';
@@ -53,19 +52,17 @@ export default async function DashboardPage() {
     { onConflict: 'id', ignoreDuplicates: true },
   );
 
-  const [{ data: profile }, { data: progress }, { data: assessments }] = await Promise.all([
+  const [{ data: profile }, { data: progress }] = await Promise.all([
     supabase.from('profiles').select('display_name, role').eq('id', user.id).single(),
     supabase.from('module_progress').select('module_id, status'),
-    supabase.from('assessments').select('type, score'),
   ]);
 
   const modules = getModules().filter((m) => m.id !== 'M0' && m.id !== 'M8');
   const statusByModule: Record<string, string> = {};
   for (const row of progress ?? []) statusByModule[row.module_id] = row.status;
   const completed = modules.filter((m) => statusByModule[m.id] === 'completed');
-  const pre = assessments?.find((a) => a.type === 'pre');
-  const post = assessments?.find((a) => a.type === 'post');
   const next = modules.find((m) => statusByModule[m.id] !== 'completed');
+  const remaining = modules.length - completed.length;
 
   return (
     <div className="py-6">
@@ -77,18 +74,14 @@ export default async function DashboardPage() {
       <Card className="mt-4 overflow-hidden p-0">
         <div className="border-b border-slate-100 bg-blue-50/60 p-4">
           <ProgressBar value={completed.length} max={modules.length} label={`${completed.length} of ${modules.length} modules`} />
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-3 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-inset ring-slate-200">
-              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Pre-test</p>
-              <p className="text-2xl font-extrabold text-slate-900">{pre ? `${pre.score}/5` : '–'}</p>
-            </div>
-            <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-inset ring-slate-200">
-              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Post-test</p>
-              <p className="text-2xl font-extrabold text-slate-900">{post ? `${post.score}/5` : '–'}</p>
-            </div>
-            <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-inset ring-slate-200">
-              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Badges</p>
+              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">Completed</p>
               <p className="text-2xl font-extrabold text-slate-900">{completed.length}</p>
+            </div>
+            <div className="rounded-xl bg-white px-2 py-2.5 ring-1 ring-inset ring-slate-200">
+              <p className="text-[11px] font-bold tracking-wide text-slate-500 uppercase">To go</p>
+              <p className="text-2xl font-extrabold text-slate-900">{remaining}</p>
             </div>
           </div>
         </div>
@@ -97,15 +90,15 @@ export default async function DashboardPage() {
             <Link href={`/modules/${next.id}`}>
               <Button className="w-full min-h-[52px]">
                 <Icon icon={BookOpen01Icon} size={19} strokeWidth={2} />
-                Continue: {next.id} · {next.title}
+                Continue: {next.title}
                 <Icon icon={ArrowRight01Icon} size={18} strokeWidth={2.4} />
               </Button>
             </Link>
           ) : (
-            <Link href={post ? '/certificate' : '/assessment'}>
+            <Link href="/certificate">
               <Button className="w-full min-h-[52px]">
-                <Icon icon={post ? Medal01Icon : Target01Icon} size={19} strokeWidth={2} />
-                {post ? 'Claim your certificate' : 'Take the post-test'}
+                <Icon icon={Medal01Icon} size={19} strokeWidth={2} />
+                Claim your certificate
               </Button>
             </Link>
           )}
@@ -116,17 +109,17 @@ export default async function DashboardPage() {
         <Icon icon={CheckmarkBadge01Icon} size={19} strokeWidth={2} className="text-emerald-700" /> Module badges
       </h2>
       <ul className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-7">
-        {modules.map((m) => {
+        {modules.map((m, i) => {
           const done = statusByModule[m.id] === 'completed';
           return (
             <li key={m.id}>
               <Link
                 href={`/modules/${m.id}`}
                 className={`press flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-2xl border text-center ${done ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-slate-200 bg-white text-slate-400'}`}
-                aria-label={`${m.id} ${done ? 'completed' : 'not completed'}`}
+                aria-label={`${m.title} ${done ? 'completed' : 'not completed'}`}
               >
                 <Icon icon={done ? Medal01Icon : BookOpen01Icon} size={20} strokeWidth={2} />
-                <span className="text-xs font-extrabold">{m.id}</span>
+                <span className="text-xs font-extrabold">{i + 1}</span>
               </Link>
             </li>
           );
@@ -134,10 +127,7 @@ export default async function DashboardPage() {
       </ul>
 
       <h2 className="mt-5 text-base font-extrabold text-slate-900">Quick actions</h2>
-      <div className="mt-2 grid grid-cols-3 gap-2">
-        <Link href="/inspect" className="press flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-700">
-          <Icon icon={ScanIcon} size={20} strokeWidth={1.9} /> Inspect
-        </Link>
+      <div className="mt-2 grid grid-cols-2 gap-2">
         <Link href="/practice" className="press flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-700">
           <Icon icon={Target01Icon} size={20} strokeWidth={1.9} /> Practise
         </Link>
